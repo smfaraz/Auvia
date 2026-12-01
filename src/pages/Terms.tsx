@@ -53,7 +53,7 @@ export const Terms = () => {
     },
     {
       title: "12. Contact Information",
-      content: `If you have any questions about these Terms of Service, please contact us at admin@auviatherapy.com or call us at (945) 758-1087. Our mailing address is 3100 Premier Dr, Suite 236, Irving, TX 75063.`
+      content: `If you have any questions about these Terms of Service, please contact us at admin@auviatherapy.com or call us at (945) 758-1087. Our mailing address is 3100 Premier Dr, Suite 208, Irving, TX 75063.`
     }
   ];
 

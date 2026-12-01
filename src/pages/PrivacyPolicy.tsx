@@ -8,7 +8,7 @@ export const PrivacyPolicy = () => {
   const companyName = "Auvia Behavior Centers";
   const contactPhone = "(945) 758-1087";
   const contactEmail = "admin@auviatherapy.com";
-  const contactAddress = "3100 Premier Dr, Suite 236, Irving, TX 75063";
+  const contactAddress = "3100 Premier Dr, Suite 208, Irving, TX 75063";
   // In-page jump links: ids and labels mirror the section headings below.
   const jumpLinks = [
     ['introduction', 'Introduction'],

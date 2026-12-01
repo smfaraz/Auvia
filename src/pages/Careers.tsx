@@ -171,7 +171,7 @@ export const Careers = () => {
   const openings = [
     {
       title: "Board Certified Behavior Analyst (BCBA)",
-      location: "Irving Sanctuary (Suite 236)",
+      location: "Irving Sanctuary (Suite 208)",
       type: "Full-Time",
       description: "Lead a team of RBTs, develop personalized treatment plans, and provide family guidance in our state-of-the-art center.",
       color: "bg-brand-mint"
