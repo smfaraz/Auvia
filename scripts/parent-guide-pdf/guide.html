@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Auvia — New Family Guide: Your First 90 Days</title>
+<style>
+@font-face{font-family:Q;font-weight:500;src:url(fonts/quicksand-latin-500-normal.woff2)}
+@font-face{font-family:Q;font-weight:600;src:url(fonts/quicksand-latin-600-normal.woff2)}
+@font-face{font-family:Q;font-weight:700;src:url(fonts/quicksand-latin-700-normal.woff2)}
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:I;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+:root{--teal:#16665b;--ink:#19332f;--sage:#526963;--cream:#fbfaf6;--mint:#def0e7;--peach:#f8e8d9;--sun:#ffc93c;--coral:#f25a34;--sky:#8fd0ff;--grape:#8c7ef2;--leaf:#37c594;--logo:#60bfaa}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:I,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4{font-family:Q,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--cream);padding:16mm 18mm 22mm;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.flower{position:absolute;width:var(--s);height:var(--s);background:var(--c);z-index:0;
+ -webkit-mask:radial-gradient(circle at 50% 25%,#000 24%,#0000 25%),radial-gradient(circle at 75% 50%,#000 24%,#0000 25%),radial-gradient(circle at 50% 75%,#000 24%,#0000 25%),radial-gradient(circle at 25% 50%,#000 24%,#0000 25%),radial-gradient(circle,#000 30%,#0000 31%)}
+.spark{position:absolute;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.z{position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7mm}
+.brand{display:flex;align-items:center;gap:8px;font-family:Q;font-weight:700;font-size:15pt;color:var(--teal)}
+.brand img{width:26px;height:26px}
+.tag{font-size:7.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+.foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--sage);border-top:1.5px dashed #19332f30;padding-top:3mm;z-index:1}
+.squig{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8Q12 1 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23f25a34' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") left bottom/100% .2em no-repeat;padding-bottom:.12em}
+.kicker{display:inline-block;background:var(--peach);border-radius:99px;padding:5px 13px;font-size:7.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5mm}
+h2.sec{font-size:24pt;margin-bottom:2mm}
+.sub{color:var(--sage);font-weight:500;margin-bottom:6mm}
+.check{display:flex;gap:8px;align-items:flex-start;margin-bottom:5px}
+.check i{flex:none;width:14px;height:14px;border-radius:4px;border:2px solid currentColor;margin-top:2px;opacity:.85}
+/* cover */
+.cover{background:var(--teal);color:#fff;padding:24mm 20mm}
+.cover .brand{color:#fff}
+.cover h1{font-size:54pt;margin:22mm 0 6mm;color:#fff}
+.cover h1 .squig{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8Q12 1 22 6T42 6T62 6T82 6T102 6T118 5' fill='none' stroke='%23ffc93c' stroke-width='3.5' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");color:var(--sun)}
+.cover .lead{font-size:13.5pt;max-width:105mm;color:#ffffffe6;font-weight:500}
+.cover .kicker{background:#ffffff22;color:#fff}
+.inside{position:absolute;left:20mm;right:20mm;bottom:22mm;background:#fff;color:var(--ink);border-radius:22px;padding:8mm 9mm;z-index:1}
+.inside h3{font-size:12pt;margin-bottom:4mm;color:var(--teal)}
+.inside ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm}
+.inside li{display:flex;gap:10px;align-items:center;font-weight:600;font-size:10pt}
+.inside li b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:Q;font-size:10pt;flex:none}
+/* phases */
+.phase{border-radius:20px;padding:4.5mm 6mm;margin-bottom:3.5mm;display:grid;grid-template-columns:16mm 1fr;gap:4mm;break-inside:avoid}
+.num{width:15mm;height:15mm;border-radius:16px;background:#fff;display:grid;place-items:center;font-family:Q;font-weight:700;font-size:22pt;color:var(--ink)}
+.week{font-size:7.5pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.phase h3{font-size:15pt;margin:1px 0 2px}
+.phase p{font-size:9.2pt;margin-bottom:2mm;line-height:1.4}
+.phase .check{margin-bottom:2px}
+.phase ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px 6mm;font-size:8.5pt;font-weight:500;line-height:1.35}
+/* checklists */
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.card{border-radius:20px;padding:7mm;position:relative;break-inside:avoid}
+.card h3{font-size:14pt;margin-bottom:4mm}
+.card .check{font-weight:600;font-size:9.5pt;margin-bottom:7px}
+.notes{border:2px dashed #19332f40;border-radius:20px;padding:6mm 7mm;background:#fff}
+.notes h3{font-size:13pt;margin-bottom:3mm}
+.line{border-bottom:1.5px solid #19332f22;height:9mm}
+/* tips & faq */
+.tips{background:var(--sun);border-radius:24px;padding:7mm 8mm 5mm;position:relative;overflow:hidden;margin-bottom:6mm}
+.tips h2{font-size:18pt;margin-bottom:5mm;position:relative}
+.tip{display:flex;gap:10px;align-items:center;background:#ffffffcc;border-radius:14px;padding:2.5mm 4mm;margin-bottom:2mm;font-weight:500;font-size:9.5pt;position:relative}
+.tip b{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-family:Q;font-size:9pt;color:#fff}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:4mm 7mm}
+.faq div{break-inside:avoid;border-left:4px solid var(--leaf);padding-left:4mm}
+.faq h4{font-size:11pt;margin-bottom:1.5mm}
+.faq p{font-size:9pt;color:#2d4743}
+.cta{background:var(--teal);color:#fff;border-radius:24px;padding:6mm 9mm;margin-top:5mm;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden}
+.cta h2{font-size:18pt;color:#fff;margin-bottom:1mm}
+.cta p{color:#ffffffd9;font-size:9.5pt}
+.contact{text-align:right;font-weight:600;font-size:10pt;line-height:1.7;position:relative}
+.contact span{color:var(--sun)}
+</style></head><body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="blob" style="width:420px;height:420px;background:#ffffff12;right:-140px;top:-120px"></div>
+  <div class="flower" style="--c:var(--sun);--s:150px;right:18mm;top:52mm"></div>
+  <div class="flower" style="--c:var(--coral);--s:80px;right:16mm;top:150mm;opacity:.9"></div>
+  <div class="spark" style="--c:#fff;--s:26px;right:60mm;top:120mm"></div>
+  <div class="spark" style="--c:var(--sun);--s:18px;left:20mm;top:150mm"></div>
+  <div class="z">
+    <div class="top"><div class="brand"><img src="logo-white.svg" alt="">Auvia Behavior Centers</div><div class="tag" style="color:#ffffffb0">auviatherapy.com</div></div>
+    <h1>Your First<br><span class="squig">90 Days.</span></h1>
+    <div class="kicker">New Family Guide</div>
+    <p class="lead">Everything you need to know about starting your child's ABA therapy journey at Auvia. No surprises — just clarity, warmth, and a clear path forward.</p>
+  </div>
+  <div class="inside">
+    <h3>Inside this guide</h3>
+    <ol>
+      <li><b style="background:var(--sun)">1</b>Your 90-day roadmap</li>
+      <li><b style="background:var(--sky)">2</b>Preparation checklists</li>
+      <li><b style="background:var(--leaf);color:#fff">3</b>Tips from ABA parents</li>
+      <li><b style="background:var(--grape);color:#fff">4</b>Answers to common questions</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2. ROADMAP -->
+<section class="page">
+  <div class="blob" style="width:300px;height:300px;background:#def0e7;right:-110px;top:-90px"></div>
+  <div class="z">
+    <div class="top"><div class="brand"><img src="logo.svg" alt="">Auvia</div><div class="tag">New Family Guide</div></div>
+        <h2 class="sec">Your 90-Day <span class="squig">Roadmap</span></h2>
+    <p class="sub">Four phases. Clear milestones. A supportive team every step of the way.</p>
+
+    <div class="phase" style="background:#ffe9a8"><div class="num">1</div><div>
+      <div class="week">Week 1–2</div><h3>Initial Assessment</h3>
+      <p>Your child meets with a Board Certified Behavior Analyst (BCBA) for a comprehensive evaluation of their current skills, behaviors, and goals.</p>
+      <ul><li class="check"><i></i>Schedule your intake call with our care coordinator</li><li class="check"><i></i>Gather diagnosis paperwork and insurance card</li><li class="check"><i></i>Complete the parent questionnaire</li><li class="check"><i></i>Attend the in-person or telehealth assessment</li><li class="check"><i></i>Discuss initial observations with the BCBA</li></ul></div></div>
+
+    <div class="phase" style="background:#d2ecff"><div class="num">2</div><div>
+      <div class="week">Week 3–4</div><h3>Treatment Plan Design</h3>
+      <p>Your BCBA creates a customized Behavior Intervention Plan (BIP) and skill acquisition programs tailored specifically to your child.</p>
+      <ul><li class="check"><i></i>BCBA reviews assessment findings with your family</li><li class="check"><i></i>Collaborative goal-setting with parents/guardians</li><li class="check"><i></i>Insurance authorization submitted by our team</li><li class="check"><i></i>Therapist matching — finding your child's ideal RBT</li><li class="check"><i></i>Review and sign the treatment plan</li></ul></div></div>
+
+    <div class="phase" style="background:#c9f0df"><div class="num">3</div><div>
+      <div class="week">Week 5–6</div><h3>Therapist Introduction</h3>
+      <p>Your child meets their primary Registered Behavior Technician (RBT) and begins gentle, play-based introduction sessions.</p>
+      <ul><li class="check"><i></i>Meet your child's dedicated RBT therapist</li><li class="check"><i></i>Familiarization sessions in the therapy space</li><li class="check"><i></i>Pairing phase — building positive rapport</li><li class="check"><i></i>Parent training session #1 with your BCBA</li><li class="check"><i></i>Set communication preferences with your care team</li></ul></div></div>
+
+    <div class="phase" style="background:#ddd8fb"><div class="num">4</div><div>
+      <div class="week">Week 7–12</div><h3>Active Therapy Begins</h3>
+      <p>Full therapy sessions begin. Your child works on skill goals daily while you receive weekly progress updates and parent coaching.</p>
+      <ul><li class="check"><i></i>Full ABA schedule begins (typically 20–40 hrs/week)</li><li class="check"><i></i>Weekly data reports via the parent portal</li><li class="check"><i></i>Monthly BCBA supervision and parent conference</li><li class="check"><i></i>Celebrate first milestone achievements!</li><li class="check"><i></i>30-day progress review and goal adjustment</li></ul></div></div>
+  </div>
+  <div class="foot"><span>Auvia Behavior Centers · New Family Guide</span><span>2</span></div>
+</section>
+
+<!-- 3. CHECKLISTS -->
+<section class="page">
+  <div class="blob" style="width:280px;height:280px;background:#f8e8d9;left:-120px;bottom:-60px"></div>
+  <div class="z">
+    <div class="top"><div class="brand"><img src="logo.svg" alt="">Auvia</div><div class="tag">New Family Guide</div></div>
+    <div class="kicker">Tick as you go</div>
+    <h2 class="sec">Your Preparation <span class="squig">Checklists</span></h2>
+    <p class="sub">Be ready. Feel confident. We've got you covered.</p>
+    <div class="lists">
+      <div class="card" style="background:#d2ecff"><h3>Before Day 1</h3>
+        <div class="check"><i></i>Autism diagnosis letter from physician/psychologist</div><div class="check"><i></i>Insurance card (front and back)</div><div class="check"><i></i>Photo ID for parent/guardian</div><div class="check"><i></i>List of current medications</div><div class="check"><i></i>Previous therapy records (if applicable)</div><div class="check"><i></i>Completed intake forms (sent via email)</div><div class="check"><i></i>Emergency contact information</div></div>
+      <div class="card" style="background:#c9f0df"><h3>What to Expect at the Center</h3>
+        <div class="check"><i></i>Bright, sensory-friendly environment</div><div class="check"><i></i>Dedicated therapy room for your child</div><div class="check"><i></i>Observation window for parents</div><div class="check"><i></i>Snack area and calm-down corner</div><div class="check"><i></i>Secure entry system for child safety</div><div class="check"><i></i>Parent waiting area with Wi-Fi</div></div>
+      <div class="card" style="background:#ddd8fb"><h3>Questions to Ask Your BCBA</h3>
+        <div class="check"><i></i>What are my child's top 3 priority goals?</div><div class="check"><i></i>How will I see progress at home?</div><div class="check"><i></i>What can I do at home between sessions?</div><div class="check"><i></i>How often will the plan be updated?</div><div class="check"><i></i>How do you handle challenging behaviors?</div><div class="check"><i></i>What does a typical session look like?</div></div>
+      <div class="notes"><h3>My notes</h3><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Auvia Behavior Centers · New Family Guide</span><span>3</span></div>
+</section>
+
+<!-- 4. TIPS + FAQ + CTA -->
+<section class="page">
+  <div class="z">
+    <div class="top"><div class="brand"><img src="logo.svg" alt="">Auvia</div><div class="tag">New Family Guide</div></div>
+    <div class="tips">
+      <div class="flower" style="--c:var(--coral);--s:90px;right:-22px;top:-22px"></div>
+      <div class="spark" style="--c:#fff;--s:22px;right:28mm;top:8mm"></div>
+      <h2>5 Tips from Experienced ABA Parents</h2>
+      <div class="tip"><b style="background:var(--coral)">1</b>Celebrate every win, no matter how small. Progress in ABA is incremental — every step counts.</div>
+      <div class="tip"><b style="background:#3a9fe0">2</b>Consistency is key. Keep similar routines at home to reinforce skills your child learns in therapy.</div>
+      <div class="tip"><b style="background:var(--leaf)">3</b>Attend all parent training sessions. The skills you learn will accelerate your child's progress.</div>
+      <div class="tip"><b style="background:var(--grape)">4</b>Connect with other ABA families. Our parent community events are a wonderful source of support.</div>
+      <div class="tip"><b style="background:var(--teal)">5</b>Trust the process. ABA is evidence-based with 60+ years of research. Results come with time.</div>
+    </div>
+    <h2 class="sec" style="font-size:18pt;margin-bottom:5mm">Frequently Asked <span class="squig">Questions</span></h2>
+    <div class="faq">
+      <div><h4>How many hours of therapy does my child need?</h4><p>It varies by assessment. Most children receive 15–40 hours per week; your BCBA recommends the right intensity for your child's needs and goals.</p></div>
+      <div style="border-color:var(--sky)"><h4>Can I watch therapy sessions?</h4><p>Yes! We encourage observation through one-way windows or viewing cameras, and you'll receive regular parent training sessions.</p></div>
+      <div style="border-color:var(--sun)"><h4>What if my child has a hard time at first?</h4><p>An adjustment period is normal. The first 2 weeks of “pairing” focus entirely on building a positive relationship before any demands.</p></div>
+      <div style="border-color:var(--grape)"><h4>How long will my child need ABA?</h4><p>Every journey is unique — some meet goals in 1–2 years, others continue longer. Progress is reviewed monthly.</p></div>
+      <div style="border-color:var(--coral)"><h4>How do I know therapy is working?</h4><p>Weekly data reports track every skill goal, and monthly parent conferences show where your child is and where they're heading.</p></div>
+    </div>
+    <div class="cta">
+      <div class="flower" style="--c:var(--sun);--s:80px;left:-24px;bottom:-30px;opacity:.9"></div>
+      <div style="position:relative;padding-left:10mm"><h2>Ready to Begin?</h2><p>Our care coordinators will guide you through enrollment.<br>We typically respond within 1 business day.</p></div>
+      <div class="contact"><span>(945) 758-1087</span><br>admin@auviatherapy.com<br>auviatherapy.com/contact<br><small style="font-weight:500;opacity:.85">3100 Premier Dr, Suite 208, Irving, TX 75063</small></div>
+    </div>
+  </div>
+  <div class="foot"><span>Auvia Behavior Centers · New Family Guide</span><span>4</span></div>
+</section>
+</body></html>

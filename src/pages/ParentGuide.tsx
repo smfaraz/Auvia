@@ -165,13 +165,14 @@ export const ParentGuide = () => {
           <p className="text-lg md:text-xl lp-text font-medium leading-relaxed max-w-2xl mx-auto mb-8">
             Everything you need to know about starting your child's ABA therapy journey at Auvia. No surprises — just clarity, warmth, and a clear path forward.
           </p>
-          <button
-            onClick={() => window.print()}
+          <a
+            href="/auvia-new-family-guide.pdf"
+            download="Auvia-New-Family-Guide.pdf"
             className="lp-btn lp-btn--teal group self-center"
           >
             <Download strokeWidth={1.75} aria-hidden="true" size={20} className="group-hover:animate-bounce" />
-            Print / Save as PDF
-          </button>
+            Download the Guide (PDF)
+          </a>
         </motion.div>
 
         {/* 90-Day Timeline */}
