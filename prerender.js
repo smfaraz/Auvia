@@ -112,14 +112,6 @@ const routes = [
     image: 'https://auviatherapy.com/images/kids-hero.jpg'
   },
   {
-    path: 'locations/blaine-mn',
-    title: 'Autism Therapy in Blaine, MN | Auvia Behavior Centers',
-    description: 'Welcome to Auvia Behavior Centers in Blaine, MN. Our state-of-the-art center is a play-based developmental sanctuary built to provide early intervention and clinical excellence for children with autism.',
-    keywords: 'autism therapy Blaine, ABA therapy Blaine MN, autism center Blaine, pediatric therapist Blaine, early intervention autism',
-    canonical: 'https://auviatherapy.com/locations/blaine-mn',
-    image: 'https://auviatherapy.com/images/kids-hero.jpg'
-  },
-  {
     path: 'terms',
     title: 'Terms of Service | Auvia Behavior Centers',
     description: 'Read the Terms of Service for Auvia Behavior Centers. Understand your rights, our policies on services, appointments, insurance billing, and HIPAA compliance.',

@@ -56,8 +56,8 @@ export const MagicMascot = () => {
       return "Join the Auvia clinical family! We are actively recruiting BCBAs and RBTs. View open positions and apply at: /careers.";
     }
     // 2. Locations
-    if (query.includes('location') || query.includes('center') || query.includes('irving') || query.includes('blaine') || query.includes('where')) {
-      return "Auvia is actively operating at our Irving (TX) center. Additional locations (such as Blaine, MN) are coming soon! Please check our /locations page for the up-to-date listing of active and upcoming centers.";
+    if (query.includes('location') || query.includes('center') || query.includes('irving') || query.includes('where')) {
+      return "Auvia is currently operating at our Irving (TX) center. Please check our /locations page for the up-to-date listing of our centers.";
     }
     // 3. Insurance
     if (query.includes('insurance') || query.includes('pay') || query.includes('bcbs') || query.includes('aetna') || query.includes('cigna') || query.includes('medicaid') || query.includes('tricare')) {

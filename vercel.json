@@ -1,7 +1,8 @@
 {
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/home-based", "destination": "/services", "permanent": true }
+    { "source": "/home-based", "destination": "/services", "permanent": true },
+    { "source": "/locations/blaine-mn", "destination": "/locations", "permanent": true }
   ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }

@@ -558,7 +558,6 @@ export const InsuranceFinancialAssistance = () => {
                     <option value="austin">Austin, TX (Upcoming)</option>
                     <option value="dallas">Dallas, TX (Upcoming)</option>
                     <option value="houston">Houston, TX (Upcoming)</option>
-                    <option value="blaine">Blaine, MN (Upcoming)</option>
                   </select>
                 </div>
               </div>

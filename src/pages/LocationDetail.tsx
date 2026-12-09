@@ -125,7 +125,6 @@ export const LocationDetail = () => {
     );
   }
 
-  if (!center && locationSlug === 'blaine-mn') return <div className="auvia-location-soon min-h-screen bg-brand-cream px-6 pb-20"><div className="route-title-block max-w-4xl mx-auto"><span aria-hidden="true" className="loc-pin-drop"><i /></span><h1>Blaine, Minnesota</h1><p className="text-brand-sage text-lg mb-8">This location is listed as coming soon. Please contact the Auvia team for current availability and location details.</p><div className="flex flex-wrap gap-4"><Link className="btn-friendly-primary" to="/contact">Ask about Blaine</Link><Link className="btn-friendly-outline" to="/locations">View locations</Link></div></div></div>;
   if (!center) {
     return (
       <div className="auvia-location-soon auvia-location-missing min-h-screen bg-brand-cream flex flex-col items-center justify-center font-sans px-6 text-center">

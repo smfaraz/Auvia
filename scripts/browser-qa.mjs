@@ -92,7 +92,7 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   if (process.argv.includes('--design-check') || process.argv.includes('--design-visual-only') || process.argv.includes('--narrow-insurance')) {
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-    const routes=process.argv.includes('--narrow-insurance') ? ['/insurance'] : process.argv.includes('--design-visual-only') ? ['/','/about','/insurance','/locations','/parent-help-center'] : ['/','/services','/about','/careers','/locations','/locations/irving-tx','/locations/blaine-mn','/parent-help-center','/parent-guide','/what-is-autism','/what-is-aba','/insurance-by-state','/insurance-financial-assistance','/insurance','/contact','/privacy','/terms','/accessibility','/qa-missing-page'];
+    const routes=process.argv.includes('--narrow-insurance') ? ['/insurance'] : process.argv.includes('--design-visual-only') ? ['/','/about','/insurance','/locations','/parent-help-center'] : ['/','/services','/about','/careers','/locations','/locations/irving-tx','/parent-help-center','/parent-guide','/what-is-autism','/what-is-aba','/insurance-by-state','/insurance-financial-assistance','/insurance','/contact','/privacy','/terms','/accessibility','/qa-missing-page'];
     for (const width of process.argv.includes('--narrow-insurance') ? [320,375] : process.argv.includes('--design-visual-only') ? [320,1280] : [320,768,1280]) {
       await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===320});
       for (const route of routes) {
@@ -140,7 +140,7 @@ try {
   } else if (process.argv.includes('--audit-check')) {
     const audit = [];
     const axe = readFileSync(resolve(output,'axe.min.js'),'utf8');
-    const routes=['/','/services','/about','/careers','/locations','/locations/irving-tx','/locations/blaine-mn','/parent-help-center','/parent-guide','/what-is-autism','/what-is-aba','/insurance-by-state','/insurance-financial-assistance','/insurance','/contact','/privacy','/terms','/accessibility','/qa-missing-page'];
+    const routes=['/','/services','/about','/careers','/locations','/locations/irving-tx','/parent-help-center','/parent-guide','/what-is-autism','/what-is-aba','/insurance-by-state','/insurance-financial-assistance','/insurance','/contact','/privacy','/terms','/accessibility','/qa-missing-page'];
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     for (const width of [1440,375]) {
       await send('Emulation.setDeviceMetricsOverride',{width,height:width===375?812:1000,deviceScaleFactor:1,mobile:width===375});
@@ -251,11 +251,11 @@ try {
   assert(await evaluate("Array.from(document.querySelectorAll('nav a')).some(a=>a.textContent.trim()==='Home')"));
   assert(await evaluate("Boolean(document.querySelector('nav a[href=\"/services\"]') && document.querySelector('nav a[href=\"/parent-help-center\"]') && document.querySelector('nav a[href=\"/insurance\"]'))"));
   report.dialogs.navigation = 'direct Services, Parent Resources, Insurance links, submenu controls and Home passed';
-  const routes=['/','/services','/about','/careers','/locations','/locations/irving-tx','/locations/blaine-mn','/parent-help-center','/parent-guide','/what-is-autism','/what-is-aba','/insurance-by-state','/insurance-financial-assistance','/insurance','/contact','/privacy','/terms','/accessibility','/qa-missing-page'];
+  const routes=['/','/services','/about','/careers','/locations','/locations/irving-tx','/parent-help-center','/parent-guide','/what-is-autism','/what-is-aba','/insurance-by-state','/insurance-financial-assistance','/insurance','/contact','/privacy','/terms','/accessibility','/qa-missing-page'];
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   for(const width of [1440,1024,320,375]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height:width<=375?812:1000,deviceScaleFactor:1,mobile:width<=375});
-    for(const route of routes){await navigate(route); if(route==='/locations/blaine-mn') await delay(5100);
+    for(const route of routes){await navigate(route);
       const result=await evaluate("({heading:document.querySelector('h1')?.textContent.trim(),width:innerWidth,scrollWidth:document.documentElement.scrollWidth,footer:!!document.querySelector('footer'),headingTop:document.querySelector('h1')?.getBoundingClientRect().top,headingClipped:document.querySelector('h1')?document.querySelector('h1').scrollHeight>document.querySelector('h1').clientHeight+2:false,font:document.querySelector('h1')?getComputedStyle(document.querySelector('h1')).fontFamily:null})");
       report.routes.push({route,viewport:width,...result,overflow:result.scrollWidth>result.width+2});
       if(width===1440&&['/locations','/about','/insurance-by-state','/insurance-financial-assistance'].includes(route))await screenshot(route.slice(1));
