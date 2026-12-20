@@ -105,7 +105,7 @@ export const Locations = () => {
     <div className="public-page auvia-locations bg-brand-cream min-h-screen font-sans flex flex-col overflow-x-hidden">
       <SEO
         title="Find an ABA Center Near You | Locations"
-        description="Search for Auvia Behavior Centers across Texas and beyond. Find a sanctuary for center-based ABA therapy near your home."
+        description="Visit Auvia’s ABA center at 3100 Premier Dr, Suite 208, in Las Colinas, Irving. In-clinic and in-home ABA for ages 18 months to 16 years."
         keywords="ABA therapy locations, autism center near me, Texas ABA therapy, finding an autism clinic, local BCBA services"
         canonicalUrl="https://auviatherapy.com/locations"
         jsonLd={locationsSchema}

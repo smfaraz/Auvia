@@ -69,6 +69,7 @@ export const InsuranceFinancialAssistance = () => {
     try {
       await addDoc(collection(db, 'leads'), {
         ...formData,
+        smsConsent: Boolean(formData.consent),
         status: 'new',
         source: 'insurance_inquiry_form',
         createdAt: serverTimestamp(),
@@ -92,7 +93,7 @@ export const InsuranceFinancialAssistance = () => {
     <div className="inner-public-page public-page ic-page bg-brand-cream selection:bg-brand-teal/20 text-brand-ink pt-20 lg:pt-24 font-sans overflow-x-hidden min-h-screen">
       <SEO
         title="Insurance & Financial Assistance | Auvia Behavior Centers"
-        description="Navigating insurance coverage and financial options for ABA therapy at Auvia. We accept major Texas networks including BCBS, Aetna, Cigna, and Medicaid."
+        description="Navigating insurance coverage and financial options for ABA therapy at Auvia. We accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative."
         keywords="aba therapy cost, autism financial assistance, medicaid aba therapy, bcbs autism coverage, autism grants, financial help for autism"
         canonicalUrl="https://auviatherapy.com/insurance-financial-assistance"
       />
@@ -158,7 +159,7 @@ export const InsuranceFinancialAssistance = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row items-center gap-5 lg:gap-10">
           <p className="font-kids font-bold text-lg text-brand-ink whitespace-nowrap">We accept these insurance providers:</p>
           <div className="flex flex-wrap justify-center lg:justify-start items-center gap-3 w-full">
-             {['BCBS TX', 'AETNA', 'CIGNA', 'UNITED HEALTHCARE', 'MOLINA'].map(p => (
+             {['TEXAS MEDICAID', 'BCBS MEDICAID', 'BCBS', 'AETNA', 'CURATIVE'].map(p => (
                <span key={p} className="ic-ticker__pill">{p}</span>
              ))}
              <span className="ic-ticker__more">+ Full List</span>
@@ -177,7 +178,7 @@ export const InsuranceFinancialAssistance = () => {
           >
             <h2 className="text-section font-kids font-bold mb-6 italic-span">We simplify insurance <span className="text-brand-teal italic">for ABA therapy</span></h2>
             <p className="text-body-main text-brand-sage font-medium leading-relaxed">
-              We are proud to partner with many of the largest health insurers. Most families find that their coverage includes ABA therapy for autism spectrum disorder (ASD), and we're here to help guide you every step of the way.
+              Paperwork should not stand between your child and care. We check your benefits, explain what your plan covers in plain words, and request authorization for you, at no cost and with no obligation.
             </p>
             <p className="font-bold text-brand-ink mt-6">Here's how we support your family:</p>
           </motion.div>
@@ -246,7 +247,7 @@ export const InsuranceFinancialAssistance = () => {
                 <p className="font-bold text-brand-ink mb-4">Here's how we can help ease that burden:</p>
                 <ul className="space-y-3 text-brand-ink font-medium mb-6">
                   <li className="ic-note ic-note--sun p-4 rounded-2xl"><strong>Insurance navigation:</strong> Our team will review your benefits and explain your coverage options in full.</li>
-                  <li className="ic-note ic-note--mint p-4 rounded-2xl"><strong>Charity Care program:</strong> Families with financial hardship may be eligible for assistance. Please contact our billing team to discuss your situation confidentially.</li>
+                  <li className="ic-note ic-note--mint p-4 rounded-2xl"><strong>Plans in process:</strong> If your plan is in process, call us and we will tell you where things stand.</li>
                 </ul>
                 <button type="button" onClick={() => navigate('/contact')} className="bg-brand-teal text-white px-8 py-3.5 rounded-full font-kids font-bold hover:bg-[#0f574f]">
                   Contact us today
@@ -260,10 +261,10 @@ export const InsuranceFinancialAssistance = () => {
                 <div className="ic-chip ic-chip--white w-12 h-12 rounded-full flex items-center justify-center mb-5"><ShieldCheck strokeWidth={1.75} aria-hidden="true" size={24} /></div>
                 <h3 className="ic-topic__title font-kids font-bold mb-4">In-network insurance providers</h3>
                 <p className="text-brand-sage font-medium leading-relaxed mb-6">
-                  We are in-network with many of the largest health insurers. We currently work with Blue Cross Blue Shield, Aetna, United Healthcare, Cigna, Ascension, Optum, UMR, PHCS, and Beacon Health Options.
+                  We are in-network with Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. We accept insurance only and do not offer private pay.
                 </p>
                 <p className="text-sm text-brand-sage italic">
-                  *Your total responsibility depends on your plan's maximum out-of-pocket (MOOP) amount. We will never charge more than your MOOP.
+                  Don’t see your plan? Call us anyway. Coverage depends on your plan and on medical necessity, and we will tell you clearly what we find.
                 </p>
               </motion.div>
 
@@ -425,7 +426,7 @@ export const InsuranceFinancialAssistance = () => {
               <div className="px-6 sm:px-8 py-6">
                 <h4 className="font-kids font-bold text-xl text-brand-ink mb-3">Does Auvia provide autism assessments or diagnoses?</h4>
                 <p className="text-brand-sage font-medium leading-relaxed">
-                  We will connect you with resources to have your child evaluated and receive a formal diagnosis report.
+                  Most insurance plans need an autism diagnosis before ABA therapy. If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask.
                 </p>
               </div>
             </div>
@@ -472,7 +473,7 @@ export const InsuranceFinancialAssistance = () => {
           >
             <div className="vform-intro__icon"><HeartHandshake strokeWidth={1.75} aria-hidden="true" size={34} /></div>
             <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Prepare them for a bright <br /><span className="text-brand-teal italic">future with ABA therapy</span></h2>
-            <p className="text-brand-sage text-lg font-medium">Start ABA therapy today. Our online interest form helps us match you with a center near you.</p>
+            <p className="text-brand-sage text-lg font-medium">Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days.</p>
           </motion.div>
 
           <motion.div
@@ -486,8 +487,8 @@ export const InsuranceFinancialAssistance = () => {
               <div className="w-20 h-20 bg-brand-mint text-brand-teal rounded-full flex items-center justify-center mx-auto mb-8">
                 <CheckCircle2 strokeWidth={1.75} aria-hidden="true" size={48} />
               </div>
-              <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Request Received!</h2>
-              <p className="text-brand-sage font-medium mb-8">An admissions specialist will reach out to you within 24–48 hours.</p>
+              <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Thank you!</h2>
+              <p className="text-brand-sage font-medium mb-8">Thank you for your interest in Auvia; our team will reach out to you within 24 hours during business days.</p>
               <button
                 onClick={() => setFormSubmitted(false)}
                 className="btn-friendly-outline"
@@ -512,15 +513,7 @@ export const InsuranceFinancialAssistance = () => {
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="ia-phone" className="vform-label">Phone number*</label>
-                  <input type="tel" id="ia-phone" autoComplete="tel" name="phone" value={formData.phone} onChange={handleChange} required className="w-full outline-none" />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="ia-childDob" className="vform-label">Child's Date of Birth</label>
-                  <input type="date" id="ia-childDob" name="childDob" value={formData.childDob} onChange={handleChange} className="w-full outline-none" />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="ia-childName" className="vform-label">Child's First Name</label>
-                  <input type="text" id="ia-childName" name="childName" value={formData.childName} onChange={handleChange} className="w-full outline-none" />
+                  <input type="tel" id="ia-phone" autoComplete="tel" maxLength={20} name="phone" value={formData.phone} onChange={handleChange} required className="w-full outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label htmlFor="ia-insuranceProvider" className="vform-label">Current Insurance Provider*</label>
@@ -533,16 +526,16 @@ export const InsuranceFinancialAssistance = () => {
                     className="w-full outline-none appearance-none cursor-pointer"
                   >
                     <option value="">Please Select</option>
-                    <option value="BCBS TX">BCBS TX</option>
-                    <option value="AETNA COMMERCIAL">Aetna Commercial</option>
-                    <option value="CIGNA">Cigna</option>
-                    <option value="UNITED HEALTHCARE">UnitedHealthcare</option>
-                    <option value="WELLPOINT MEDICAID">Wellpoint Medicaid</option>
-                    <option value="AETNA MEDICAID">Aetna Medicaid</option>
-                    <option value="SUPERIOR HEALTH">Superior Health</option>
-                    <option value="MOLINA">Molina Healthcare</option>
-                    <option value="CARELON">Carelon</option>
-                    <option value="TRICARE">TRICARE</option>
+                    <option value="TEXAS MEDICAID">Texas Medicaid</option>
+                    <option value="BCBS MEDICAID">BCBS Medicaid</option>
+                    <option value="BCBS">BCBS</option>
+                    <option value="AETNA">Aetna</option>
+                    <option value="CURATIVE">Curative</option>
+                    <option value="CIGNA">Cigna (in process)</option>
+                    <option value="WELLPOINT">Wellpoint (in process)</option>
+                    <option value="TRICARE">TRICARE (in process)</option>
+                    <option value="OTHER">Other</option>
+                    <option value="NOT SURE">Not sure</option>
                   </select>
                 </div>
                 <div className="space-y-2">
@@ -554,10 +547,6 @@ export const InsuranceFinancialAssistance = () => {
                   <select id="ia-center" name="center" value={formData.center} onChange={handleChange} required className="w-full outline-none appearance-none cursor-pointer">
                     <option value="">Please Select</option>
                     <option value="irving">Irving, TX (Open)</option>
-                    <option value="allen">Allen, TX (Upcoming)</option>
-                    <option value="austin">Austin, TX (Upcoming)</option>
-                    <option value="dallas">Dallas, TX (Upcoming)</option>
-                    <option value="houston">Houston, TX (Upcoming)</option>
                   </select>
                 </div>
               </div>

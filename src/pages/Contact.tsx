@@ -59,6 +59,7 @@ export const Contact = () => {
     try {
       await addDoc(collection(db, 'leads'), {
         ...formData,
+        smsConsent: Boolean(formData.consent),
         status: 'new',
         source: 'contact_page',
         createdAt: serverTimestamp(),
@@ -91,8 +92,8 @@ export const Contact = () => {
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page ic-page pt-20 lg:pt-24 bg-brand-cream overflow-x-hidden min-h-screen">
       <SEO 
-        title="Contact Us | Start ABA Therapy"
-        description="Get in touch with Auvia Behavior Centers. Fill out our interest form, call us, or find a center near you to start your child's ABA therapy journey."
+        title="Contact Auvia Behavior Centers | Irving, TX"
+        description="Call (945) 758-1087 or visit 3100 Premier Dr, Suite 208, Irving. Open Monday to Friday, 8 AM to 4:30 PM. Se habla español."
         keywords="contact auvia, aba therapy consultation, autism assessment contact, start aba therapy"
         canonicalUrl="https://auviatherapy.com/contact"
       />
@@ -103,11 +104,11 @@ export const Contact = () => {
         <div className="route-title-block max-w-4xl mb-12 lg:mb-20 relative z-10">
           <span className="text-brand-teal text-sm font-bold uppercase tracking-widest mb-6 block font-kids">Connect with Us</span>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-10 leading-tight">
-            Let's Start a <br />
-            <span className="text-brand-teal italic">Conversation.</span>
+            Contact Auvia <br />
+            <span className="text-brand-teal italic">Behavior Centers in Irving.</span>
           </h1>
           <p className="text-xl text-brand-sage font-medium leading-relaxed max-w-2xl">
-            Whether you have questions about our programs, insurance, or just want to say hello, our friendly team is here to help your family.
+            Call (945) 758-1087 or send the form. Our team will reach out within 24 hours on business days. Prefer Spanish? Se habla español.
           </p>
         </div>
 
@@ -149,7 +150,7 @@ export const Contact = () => {
                   </div>
                   <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Message Sent!</h2>
                   <p className="text-brand-sage font-medium mb-10">
-                    Thank you for reaching out. Our friendly team will get back to you within 24 hours.
+                    Thank you for your interest in Auvia; our team will reach out to you within 24 hours during business days.
                   </p>
                   <button
                     onClick={() => setIsSuccess(false)}
@@ -205,7 +206,7 @@ export const Contact = () => {
                       <label htmlFor="contact-phone" className="vform-label">Phone Number *</label>
                       <input
                         type="tel"
-                        id="contact-phone" required autoComplete="tel" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "contact-phone-error" : undefined}
+                        id="contact-phone" required autoComplete="tel" maxLength={20} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "contact-phone-error" : undefined}
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
@@ -224,16 +225,16 @@ export const Contact = () => {
                         className="w-full outline-none appearance-none cursor-pointer"
                       >
                         <option value="">Please Select</option>
-                        <option value="BCBS TX">BCBS TX</option>
-                        <option value="AETNA COMMERCIAL">Aetna Commercial</option>
-                        <option value="CIGNA">Cigna</option>
-                        <option value="UNITED HEALTHCARE">UnitedHealthcare</option>
-                        <option value="WELLPOINT MEDICAID">Wellpoint Medicaid</option>
-                        <option value="AETNA MEDICAID">Aetna Medicaid</option>
-                        <option value="SUPERIOR HEALTH">Superior Health</option>
-                        <option value="MOLINA">Molina Healthcare</option>
-                        <option value="CARELON">Carelon</option>
-                        <option value="TRICARE">TRICARE</option>
+                        <option value="TEXAS MEDICAID">Texas Medicaid</option>
+                        <option value="BCBS MEDICAID">BCBS Medicaid</option>
+                        <option value="BCBS">BCBS</option>
+                        <option value="AETNA">Aetna</option>
+                        <option value="CURATIVE">Curative</option>
+                        <option value="CIGNA">Cigna (in process)</option>
+                        <option value="WELLPOINT">Wellpoint (in process)</option>
+                        <option value="TRICARE">TRICARE (in process)</option>
+                        <option value="OTHER">Other</option>
+                        <option value="NOT SURE">Not sure</option>
                       </select>
                     </div>
                     <div className="space-y-2">
@@ -245,7 +246,7 @@ export const Contact = () => {
                         onChange={handleChange}
                         rows={4}
                         className="w-full outline-none resize-none"
-                        placeholder="Tell us a bit about your child..."
+                        placeholder="Questions about programs, insurance or a tour (please don’t include medical details)"
                       ></textarea>
                     </div>
 
@@ -293,7 +294,7 @@ export const Contact = () => {
                   </div>
                   <div>
                     <h4 className="text-xl font-kids font-bold text-brand-ink mb-2">Call Us</h4>
-                    <p className="text-brand-sage text-sm mb-3 font-medium">Monday – Friday, 8am – 6pm.</p>
+                    <p className="text-brand-sage text-sm mb-3 font-medium">Center hours: Monday to Friday, 8 AM to 4:30 PM; closed Saturday and Sunday. In-home sessions: 8 AM to 8 PM, every day.</p>
                     <a href="tel:9457581087" className="text-brand-teal font-bold text-lg hover:text-brand-ink transition-colors font-kids">(945) 758-1087</a>
                   </div>
                 </motion.div>
@@ -303,7 +304,7 @@ export const Contact = () => {
                   </div>
                   <div>
                     <h4 className="text-xl font-kids font-bold text-brand-ink mb-2">Email Us</h4>
-                    <p className="text-brand-sage text-sm mb-3 font-medium">We'll get back to you within 24 hours.</p>
+                    <p className="text-brand-sage text-sm mb-3 font-medium">We reply within 24 hours on business days.</p>
                     <a href="mailto:admin@auviatherapy.com" className="text-brand-teal font-bold text-lg hover:text-brand-ink transition-colors font-kids">admin@auviatherapy.com</a>
                   </div>
                 </motion.div>
@@ -313,7 +314,7 @@ export const Contact = () => {
                   </div>
                   <div>
                     <h4 className="text-xl font-kids font-bold text-brand-ink mb-2">Visit Us</h4>
-                    <p className="text-brand-sage text-sm mb-3 font-medium">Our main office is in Irving.</p>
+                    <p className="text-brand-sage text-sm mb-3 font-medium">Our center is in Las Colinas; look for Suite 208 on the door.</p>
                     <p className="text-brand-ink font-bold text-sm font-kids">3100 Premier Dr, Suite 208, Irving, TX 75063</p>
                   </div>
                 </motion.div>
@@ -322,12 +323,12 @@ export const Contact = () => {
 
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="ic-referral">
               <div aria-hidden="true" className="ic-referral__badge"><Stethoscope strokeWidth={1.75} size={30} /></div>
-              <h3 className="text-2xl font-kids font-bold text-brand-ink mb-4">Physician & Pediatric Referrals</h3>
+              <h3 className="text-2xl font-kids font-bold text-brand-ink mb-4">Refer a family to Auvia</h3>
               <p className="text-brand-sage leading-relaxed mb-8 font-medium">
-                We partner closely with pediatricians, neurologists, and clinical psychologists to ensure continuous, coordinated care for children with autism.
+                For pediatricians, evaluators, schools and therapists near Irving. Send a referral and we contact the family, check their insurance, and keep you updated with their consent. Our team responds to every referral within 24 hours on business days.
               </p>
               <a href="mailto:admin@auviatherapy.com?subject=Patient%20Referral" className="ic-referral__link font-bold text-sm font-kids inline-flex items-center gap-2">
-                Submit a Patient Referral <ArrowRight strokeWidth={1.75} aria-hidden="true" size={16} />
+                Refer a family <ArrowRight strokeWidth={1.75} aria-hidden="true" size={16} />
               </a>
             </motion.div>
           </div>

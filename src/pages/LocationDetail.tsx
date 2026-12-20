@@ -84,7 +84,7 @@ export const LocationDetail = () => {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           "opens": "08:00",
-          "closes": "18:00"
+          "closes": "16:30"
         }
       ],
       "medicalSpecialty": "PediatricBehavioralTherapy",
@@ -96,20 +96,24 @@ export const LocationDetail = () => {
     if (!center) return [];
     return [
       {
-        question: `How do I start autism therapy at Auvia in ${center.city}?`,
-        answer: `Starting is simple. Click the 'Verify Insurance' button to submit your details. Our clinical intake specialists in ${center.city} will contact your insurance provider, confirm benefits, and guide you through scheduling a comprehensive clinical intake evaluation.`
+        question: `How do I book a tour of the ${center.city} center?`,
+        answer: `Visit the center, meet a BCBA and ask every question you have. Tours run Monday to Friday between 8 AM and 4:30 PM. Call (945) 758-1087 or use the form to pick a time.`
       },
       {
-        question: `What ages do you serve at the ${center.city} sanctuary?`,
-        answer: `We specialize in early intervention and serve children diagnosed with autism spectrum disorder (ASD) between the ages of 2 and 6. Our play-based environment is specifically built to support early childhood development.`
+        question: `What ages do you serve?`,
+        answer: `In-clinic ABA is for children 18 months to 10 years. In-home ABA serves children up to 16.`
       },
       {
         question: `Is the ${center.city} autism clinic in-network with my insurance?`,
-        answer: `Our ${center.city} center is in-network with major commercial providers including ${center.insurance || 'Aetna, Cigna, BCBS, and Humana'}. We handle all authorization filings directly so you can focus on your child's care.`
+        answer: `Our ${center.city} center is in-network with Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. We handle all authorization filings directly so you can focus on your child's care.`
       },
       {
-        question: `Do you offer center-based ABA therapy full-time?`,
-        answer: `Yes! Our clinical sanctuaries offer both full-time (30-40 hours/week) and part-time (15-20 hours/week) center-based care, tailored to your child's developmental and behavioral assessment results.`
+        question: `How many hours a week will my child attend?`,
+        answer: `Your BCBA recommends hours after the assessment, based on your child’s goals, and your insurance approves them.`
+      },
+      {
+        question: `Do you provide in-home ABA?`,
+        answer: `Yes. We provide in-home ABA within about 10 miles of the center, with sessions from 8 AM to 8 PM, every day of the week.`
       }
     ];
   }, [center]);
@@ -142,8 +146,8 @@ export const LocationDetail = () => {
   return (
     <div className="public-page auvia-location-detail bg-brand-cream min-h-screen font-sans flex flex-col overflow-x-hidden">
       <SEO
-        title={`Autism Therapy in ${center.city}, ${center.state} | Auvia Behavior Centers`}
-        description={`Auvia Behavior Centers in ${center.city}, ${center.state} provides compassionate, play-based ABA therapy and early intervention programs for children with autism.`}
+        title="Autism Therapy Center in Las Colinas, Irving | Auvia"
+        description="Visit Auvia’s ABA center at 3100 Premier Dr, Suite 208, Irving. Programs for ages 18 months to 16 years. Book a tour."
         keywords={`autism therapy ${center.city}, ABA therapy ${center.city} ${center.state}, autism center ${center.city}, pediatric therapist ${center.city}, early intervention autism`}
         canonicalUrl={`https://auviatherapy.com/locations/${locationSlug}`}
         jsonLd={localSchema}
@@ -157,10 +161,10 @@ export const LocationDetail = () => {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div className="route-title-block">
             <div className="loc-eyebrow inline-flex items-center gap-2 px-3 py-1 bg-brand-mint/30 text-brand-teal rounded-full text-xs font-extrabold uppercase tracking-wider mb-6">
-              <Sparkles size={14} /> Clinical Sanctuary
+              <Sparkles size={14} /> Las Colinas, Irving
             </div>
             <h1 className="text-4xl md:text-5xl font-kids font-bold text-brand-ink mb-6 leading-tight">
-              Autism Therapy & ABA Services in <span className="text-brand-teal italic">{center.city}, {center.state}</span>
+              Auvia Behavior Centers, Irving – <span className="text-brand-teal italic">ABA therapy in Las Colinas</span>
             </h1>
       <nav aria-label="Breadcrumb" className="pt-0 pb-4">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-bold text-brand-sage uppercase tracking-wider">
@@ -172,7 +176,7 @@ export const LocationDetail = () => {
         </div>
       </nav>
             <p className="text-brand-sage text-lg leading-relaxed mb-8 font-medium">
-              Welcome to Auvia Behavior Centers in {center.city}. Our state-of-the-art center is a play-based developmental sanctuary built to provide early intervention and clinical excellence for children with autism.
+              Our Irving center is at 3100 Premier Dr, Suite 208, in Las Colinas. We serve families from Irving, Coppell, Farmers Branch, Grapevine, Euless and northwest Dallas with in-clinic ABA and parent coaching. We also provide in-home ABA within about 10 miles of the center, with sessions from 8 AM to 8 PM, every day of the week.
             </p>
 
             <div className="space-y-4 mb-8">
@@ -190,7 +194,7 @@ export const LocationDetail = () => {
                   <Phone size={20} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">Contact Number</h4>
+                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">Phone</h4>
                   {center.phone ? <a href={`tel:${center.phone.replace(/[^0-9]/g, '')}`} className="text-brand-teal text-sm mt-0.5 font-bold hover:underline">
                     {center.phone}
                   </a> : <Link to="/contact" className="text-brand-teal text-sm">Ask for contact details</Link>}
@@ -202,14 +206,14 @@ export const LocationDetail = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">Hours</h4>
-                  <p className="text-gray-600 text-sm mt-0.5">Mon - Fri: 8:00 AM - 6:00 PM</p>
+                  <p className="text-gray-600 text-sm mt-0.5">Center: Monday to Friday, 8 AM to 4:30 PM; closed Saturday and Sunday. In-home sessions: 8 AM to 8 PM, every day</p>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-4">
               <Link to="/contact" className="btn-friendly-primary px-8 py-4 flex items-center gap-2">
-                Verify Insurance Coverage <ArrowRight size={18} />
+                Book a tour <ArrowRight size={18} />
               </Link>
               <a
                 href={center.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(centerAddress(center))}` : '/contact'}
@@ -244,10 +248,10 @@ export const LocationDetail = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl font-kids font-bold text-brand-ink mb-4">
-              Why Choose Our {center.city} Center?
+              Center details
             </h2>
             <p className="text-brand-sage font-medium">
-              We design evidence-based therapies around the way children naturally learn—through play, discovery, and positive reinforcement.
+              We are at 3100 Premier Dr in Las Colinas; look for Suite 208 on the door. If you need help finding us, call (945) 758-1087.
             </p>
           </div>
 
@@ -256,27 +260,27 @@ export const LocationDetail = () => {
               <div className="w-12 h-12 rounded-2xl bg-brand-sky flex items-center justify-center text-brand-teal">
                 <Blocks size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold text-brand-ink">Play-Based Therapy</h3>
+              <h3 className="text-xl font-bold text-brand-ink">Programs</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Our clinical spaces are set up as play areas, allowing child-led growth that naturally reinforces social and learning skills.
+                In-clinic ABA, in-home ABA, daily living skills and parent coaching.
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.08 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-mint flex items-center justify-center text-brand-teal font-bold text-lg">
                 <GraduationCap size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold text-brand-ink">Dedicated BCBA Team</h3>
+              <h3 className="text-xl font-bold text-brand-ink">Ages</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                Board Certified Behavior Analysts design, monitor, and adapt individual programs, assuring progress tracking on milestones.
+                18 months to 16 years (by program): in-clinic ABA from 18 months to 10 years, in-home ABA from 18 months to 16 years.
               </p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.16 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-peach/80 flex items-center justify-center text-brand-ink font-bold text-lg">
                 <Users size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold text-brand-ink">Family-Focused Support</h3>
+              <h3 className="text-xl font-bold text-brand-ink">Languages</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                We work directly with parents and families, offering training sessions to extend behavioral success from the center to your home.
+                English and Spanish. Se habla español.
               </p>
             </motion.div>
           </div>
@@ -288,14 +292,14 @@ export const LocationDetail = () => {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl font-kids font-bold text-brand-ink mb-6">
-              In-Network Insurance Support
+              Plans we accept
             </h2>
             <p className="text-brand-sage text-base leading-relaxed mb-8 font-medium">
-              We make the insurance verification process easy and stress-free. Our team coordinates directly with your insurance coordinator to confirm your coverage criteria.
+              We check your benefits, explain them and request authorization for you. Cigna, Wellpoint and TRICARE are in process.
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-8">
-              {['Blue Cross Blue Shield', 'Aetna', 'Cigna', 'UnitedHealthcare', 'Humana', 'Beacon Health'].map(ins => (
+              {['Texas Medicaid', 'BCBS Medicaid', 'BCBS', 'Aetna', 'Curative'].map(ins => (
                 <div key={ins} className="loc-insurer flex items-center gap-2">
                   <div className="w-5 h-5 rounded-full bg-brand-teal flex items-center justify-center text-white shrink-0">
                     <Check size={12} />
@@ -306,7 +310,7 @@ export const LocationDetail = () => {
             </div>
 
             <p className="text-xs text-brand-sage font-medium italic">
-              * Accepted plans may vary by location. Submit an inquiry to verify eligibility for your specific plan.
+              Book a tour: visit the center, meet a BCBA and ask every question you have. Tours run Monday to Friday between 8 AM and 4:30 PM. Call (945) 758-1087 or use the form to pick a time.
             </p>
           </div>
 
@@ -328,7 +332,7 @@ export const LocationDetail = () => {
               Frequently Asked Questions
             </h2>
             <p className="text-brand-sage font-medium">
-              Common questions from parents about our {center.city} clinic and autism services.
+              Common questions from parents about our Irving center.
             </p>
           </div>
 

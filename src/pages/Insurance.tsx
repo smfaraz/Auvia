@@ -1,6 +1,17 @@
 import '../styles/pages.css';
 import React from 'react';
-import { ShieldCheck, ArrowRight, CheckCircle2, Phone, FileText } from 'lucide-react';
+import { ShieldCheck, ArrowRight, CheckCircle2, Phone, FileText, Clock } from 'lucide-react';
+
+const PLANS = [
+  { name: 'Texas Medicaid', accepted: true },
+  { name: 'BCBS Medicaid', accepted: true },
+  { name: 'Blue Cross Blue Shield of Texas', accepted: true },
+  { name: 'Aetna (commercial)', accepted: true },
+  { name: 'Curative', accepted: true },
+  { name: 'Cigna', accepted: false },
+  { name: 'Wellpoint', accepted: false },
+  { name: 'TRICARE', accepted: false },
+];
 import { useNavigate, Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'motion/react';
 import { SEO } from '../components/SEO';
@@ -12,8 +23,8 @@ export const Insurance = () => {
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page ic-page pt-20 lg:pt-24 pb-16 lg:pb-24 bg-brand-cream overflow-x-hidden min-h-screen">
       <SEO 
-        title="Insurance Support & Verification | Auvia Behavior Centers"
-        description="Simplifying insurance for autism care. We offer complimentary insurance verification to ensure your child's ABA therapy journey starts with complete clarity."
+        title="ABA Therapy Insurance & Medicaid in Texas | Auvia"
+        description="We accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative, and check your benefits for free."
         keywords="insurance verification, autism therapy insurance, aba clinic pricing, child autism coverage, in network aba therapy"
         canonicalUrl="https://auviatherapy.com/insurance"
       />
@@ -22,13 +33,13 @@ export const Insurance = () => {
         
         <div className="ic-hero-grid">
         <div className="route-title-block max-w-4xl mb-12 lg:mb-20 relative z-10 text-center lg:text-left">
-          <span className="text-brand-teal text-xs md:text-sm font-bold uppercase tracking-widest mb-6 block font-kids">Financial Guidance</span>
+          <span className="text-brand-teal text-xs md:text-sm font-bold uppercase tracking-widest mb-6 block font-kids">Insurance and Medicaid</span>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-8 lg:mb-10 leading-tight">
-            Seamless Coverage, <br className="hidden lg:block" />
-            <span className="text-brand-teal italic">Complete Clarity.</span>
+            Insurance for ABA therapy: <br className="hidden lg:block" />
+            <span className="text-brand-teal italic">Medicaid welcome.</span>
           </h1>
           <p className="text-body-main text-brand-sage font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Navigating insurance for Applied Behavior Analysis shouldn't be a barrier to care. Our dedicated intake specialists handle benefit verifications, pre-authorizations, and claims coordination so your family can focus on what matters most.
+            Paperwork should not stand between your child and care. We check your benefits, explain what your plan covers in plain words, and request authorization for you, at no cost and with no obligation.
           </p>
         </div>
 
@@ -56,25 +67,40 @@ export const Insurance = () => {
           >
             <div className="flex items-center gap-3 mb-6">
               <ShieldCheck strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={28} />
-              <h2 className="text-section font-kids font-bold text-brand-ink">In-Network Payers</h2>
+              <h2 className="text-section font-kids font-bold text-brand-ink">Plans we accept</h2>
             </div>
             <p className="text-brand-sage text-sm mb-8 font-medium">
-              We are contracted with leading national and regional commercial payers and Medicaid programs:
+              Don’t see your plan? Call us anyway. Coverage depends on your plan and on medical necessity, and we will tell you clearly what we find.
             </p>
             <div className="ic-payers grid grid-cols-2 gap-3">
-              {['BCBS TX', 'Aetna Commercial', 'Cigna', 'UnitedHealthcare', 'Wellpoint Medicaid', 'Aetna Medicaid', 'Superior Health', 'Molina Healthcare', 'Carelon', 'TRICARE'].map((p, i) => (
+              {PLANS.map((plan, i) => (
                 <motion.div
-                  key={p}
+                  key={plan.name}
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: 0.15 + i * 0.04, ease: [0.34, 1.4, 0.64, 1] }}
                   className="ic-payer flex items-center gap-2.5"
                 >
-                  <CheckCircle2 strokeWidth={1.75} aria-hidden="true" size={16} className="text-brand-teal shrink-0" />
-                  <span className="text-brand-ink font-bold font-kids text-sm">{p}</span>
+                  {plan.accepted
+                    ? <CheckCircle2 strokeWidth={1.75} aria-hidden="true" size={16} className="text-brand-teal shrink-0" />
+                    : <Clock strokeWidth={1.75} aria-hidden="true" size={16} className="text-brand-sage shrink-0" />}
+                  <span className="text-brand-ink font-bold font-kids text-sm">
+                    {plan.name}
+                    <span className="block text-[11px] font-semibold text-brand-sage">{plan.accepted ? 'Accepted' : 'In process: call us'}</span>
+                  </span>
                 </motion.div>
               ))}
+            </div>
+            <div className="mt-8 space-y-4 text-sm">
+              <div>
+                <h3 className="font-kids font-bold text-brand-ink text-base mb-1">Does Texas Medicaid cover ABA therapy?</h3>
+                <p className="text-brand-sage font-medium leading-relaxed">Yes. Texas Medicaid has covered ABA therapy for eligible children with autism since February 2022. Your child needs an autism diagnosis and prior authorization from the plan; we handle the authorization request with you.</p>
+              </div>
+              <div>
+                <h3 className="font-kids font-bold text-brand-ink text-base mb-1">Is there a private-pay option?</h3>
+                <p className="text-brand-sage font-medium leading-relaxed">Not at this time. Auvia services are covered through the insurance plans listed above. If your plan is in process, call us and we will tell you where things stand.</p>
+              </div>
             </div>
             <div className="mt-8 pt-6 border-t-2 border-dashed border-brand-ink/15">
               <Link to="/insurance-by-state" className="ic-text-link text-brand-teal font-bold text-sm inline-flex items-center gap-2 hover:underline">
@@ -93,23 +119,24 @@ export const Insurance = () => {
             <div>
               <div className="flex items-center gap-3 mb-6">
                 <FileText strokeWidth={1.75} aria-hidden="true" size={28} />
-                <h2 className="text-section font-kids font-bold">Complimentary Verification</h2>
+                <h2 className="text-section font-kids font-bold">How the benefits check works</h2>
               </div>
               <p className="text-white/90 mb-6 leading-relaxed font-medium">
-                Our care coordinators will contact your insurance provider directly to verify your deductible status, co-pay obligations, and approved therapy hours at zero cost to you.
+                Free, with no obligation. Here is what happens:
               </p>
-              <ul className="space-y-3 mb-8 text-sm text-white/80 font-medium">
-                <li className="flex items-center gap-2">✓ No-obligation benefits review</li>
-                <li className="flex items-center gap-2">✓ Fast turnaround within 24-48 hours</li>
-                <li className="flex items-center gap-2">✓ Guidance on state autism mandates</li>
-              </ul>
+              <ol className="space-y-3 mb-8 text-sm text-white/80 font-medium">
+                <li className="flex items-start gap-2"><span className="font-bold">1.</span> Share your insurance card and your child’s diagnosis report.</li>
+                <li className="flex items-start gap-2"><span className="font-bold">2.</span> We contact your plan and confirm coverage, deductible and co-pays.</li>
+                <li className="flex items-start gap-2"><span className="font-bold">3.</span> We explain your costs before anything starts.</li>
+                <li className="flex items-start gap-2"><span className="font-bold">4.</span> We submit the authorization request and keep you updated.</li>
+              </ol>
             </div>
             <div className="ic-panel__actions flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4">
               <button 
                 onClick={() => navigate('/insurance-financial-assistance#form-section')} 
                 className="ic-btn-sun px-8 py-4 font-kids font-bold flex items-center justify-center gap-2"
               >
-                Verify My Coverage <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} />
+                Start your benefits check <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} />
               </button>
               <a 
                 href="tel:9457581087" 

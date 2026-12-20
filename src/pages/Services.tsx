@@ -29,35 +29,35 @@ export const Services = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 const pillars = [
     {
-      title: "Evidence-Based",
-      description: "ABA is widely recognized as a leading evidence-based therapy for autism, backed by decades of peer-reviewed clinical research and medical consensus.",
+      title: "It starts with your child",
+      description: "We learn what motivates your child, then teach through play and favorite activities.",
       icon: <Target strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={32} />,
-      details: ["Peer-reviewed methodology", "Scientifically supported outcomes", "Assent-based clinical care"]
+      details: ["Discovery, communication and connection", "Auvie and the Auvia characters in our learning materials", "Respect and assent: if your child says no or needs a break, we listen and adapt"]
     },
     {
-      title: "Data-Driven Precision",
-      description: "Every therapy session is tracked, measured, and analyzed by BCBAs to ensure consistent, measurable progress.",
+      title: "Goals you choose with us",
+      description: "You and your BCBA agree on goals that matter at home, at school and in the community.",
       icon: <Brain strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={32} />,
-      details: ["Real-time session data", "Individualized milestone tracking", "Dynamic protocol adjustments"]
+      details: ["Every plan written by a BCBA after a full assessment", "Delivered by trained therapists (RBTs)", "Reviewed often so it keeps fitting your child"]
     },
     {
-      title: "Compassionate & Child-Centered",
-      description: "We prioritize each child's emotional well-being, dignity, and autonomy, ensuring every interaction is rooted in empathy and joy.",
+      title: "Progress you can see",
+      description: "Therapists record data each session; your BCBA reviews it and adjusts the plan.",
       icon: <Heart strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={32} />,
-      details: ["Trauma-informed practices", "Play-based Natural Environment Teaching", "Sensory-safe learning suites"]
+      details: ["Data recorded every session", "BCBA reviews and adjusts the plan", "BCBA parent coaching in every plan"]
     }
   ];
   const services = [
     {
       title: "In-Clinic ABA Therapy",
       age: "Ages 18 Months – 10 Years",
-      tagline: "The Clinical Sanctuary",
-      description: "Our purpose-built clinical centers offer a dedicated sanctuary for full-time and part-time one-on-one therapy. Through structured play, individualized learning suites, and peer interaction, we help children build foundational communication, social, and school-readiness skills.",
+      tagline: "At our Las Colinas center",
+      description: "Your child works one-on-one with a trained therapist in our Irving center, with BCBA supervision, in a calm space built for learning through play. Social skills practice with peers, like circle time and group play, is part of every day at the center. The center is open Monday to Friday, 8 AM to 4:30 PM, at 3100 Premier Dr, Suite 208.",
       features: [
-        "1-on-1 Dedicated RBT & BCBA Care",
-        "Functional Communication Training (FCT)",
-        "Socialization & Peer Interaction",
-        "Sensory-Friendly Gross Motor Gyms"
+        "Asking for what they need",
+        "Playing and taking turns with peers",
+        "Following routines and moving between activities",
+        "Skills for preschool and school"
       ],
       image: "/images/aba-therapy-session.webp",
       color: "bg-brand-mint/20",
@@ -65,59 +65,44 @@ const pillars = [
     },
     {
       title: "In-Home ABA Therapy",
-      age: "Ages 18 Months – 14 Years",
-      tagline: "Natural Environment Teaching (NET)",
-      description: "Therapy delivered in the comfort of your home and local community. Our clinical team works directly within your family's daily routines—such as morning preparation, mealtime, and play—ensuring skills generalize seamlessly to real-life settings.",
+      age: "Ages 18 Months – 16 Years",
+      tagline: "8 AM to 8 PM, every day",
+      description: "Your therapist comes to your home and works inside your family’s real routines: mornings, mealtimes, play, bath and bedtime. Sessions can be scheduled from 8 AM to 8 PM, every day of the week, for homes within about 10 miles of our Las Colinas center (ZIP 75063).",
       features: [
-        "Daily Living Skills & Independence",
-        "Home Routine Generalization",
-        "Natural Environment Teaching (NET)",
-        "Adaptive Skill Acquisition & Regulation"
+        "Mornings, mealtimes and bedtime",
+        "Sessions 8 AM to 8 PM, every day",
+        "Irving, Coppell, Farmers Branch and nearby",
+        "BCBA supervision and coaching"
       ],
       image: "/images/kids-Therapy.webp",
       color: "bg-[#fff3cd]/40",
       icon: <Home strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={24} />
     },
     {
-      title: "Social Skills Groups & Peer Modeling",
-      age: "Ages 3 – 12 Years",
-      tagline: "Peer Connection & Collaboration",
-      description: "Structured small-group sessions designed to help children learn positive social engagement, conversational turn-taking, cooperative play, and peer empathy in a safe, guided setting.",
+      title: "Daily Living Skills",
+      age: "Part of your child’s ABA plan",
+      tagline: "Step-by-step routines",
+      description: "Everyday routines can be the hardest part of the day. Our BCBAs build step-by-step plans for the routines your family wants help with, at your child’s pace, and we teach them where they happen: at the center, or at home with in-home ABA.",
       features: [
-        "Conversational Reciprocity",
-        "Shared Attention & Cooperative Play",
-        "Perspective-Taking & Empathy",
-        "Confidence in Group Settings"
-      ],
-      image: "/images/about-kids.webp",
-      color: "bg-brand-sky",
-      icon: <Users strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={24} />
-    },
-    {
-      title: "Adaptive Daily Living & Feeding Programs",
-      age: "Early Childhood to Adolescence",
-      tagline: "Functional Independence",
-      description: "Targeted ABA interventions that empower children to master vital daily routines—including potty training, self-feeding, dressing, hygiene, and bedtime routines tailored to their individual readiness.",
-      features: [
-        "Individualized Potty Training Protocols",
-        "Food Selectivity & Feeding Interventions",
-        "Morning & Bedtime Routine Mastery",
-        "Self-Care & Personal Hygiene"
+        "Potty training",
+        "Dressing",
+        "Tooth brushing and hygiene",
+        "Bedtime and morning routines"
       ],
       image: "/images/kids-aba.webp",
       color: "bg-brand-lavender",
-      icon: <Utensils strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={24} />
+      icon: <Smile strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={24} />
     },
     {
-      title: "Caregiver Training & Family Empowerment",
-      age: "All Caregivers & Family Members",
-      tagline: "Collaborative Partnership",
-      description: "Helping children succeed is a collaborative effort. Our BCBAs provide structured one-on-one caregiver coaching, equipping parents with proven behavioral strategies to reinforce progress across home and community environments.",
+      title: "Parent Coaching",
+      age: "Included in every plan",
+      tagline: "With your child’s BCBA",
+      description: "You know your child best. Every Auvia plan includes BCBA parent coaching, scheduled at your child’s assessment, so you have clear, practical strategies for the moments that matter at home. Your BCBA decides when siblings or other caregivers join.",
       features: [
-        "1-on-1 BCBA Parent Consultations",
-        "Positive Behavior Support Strategies",
-        "Home Milestone Tracking",
-        "Transition & IEP Coordination Support"
+        "Your child’s goals and progress",
+        "Handling challenging moments calmly",
+        "Communication in daily routines",
+        "School, IEP meetings and transitions"
       ],
       image: "/images/kids-diagnosis.webp",
       color: "bg-brand-peach/30",
@@ -147,8 +132,8 @@ const pillars = [
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page bg-brand-cream min-h-screen relative overflow-x-hidden">
       <SEO
-        title="Our Services | ABA Therapy & In-Home Care"
-        description="Auvia Behavior Centers offers comprehensive center-based ABA therapy and in-home autism care. Evidence-based, data-driven, and compassionate treatment."
+        title="ABA Therapy for Children in Irving | Auvia"
+        description="Play-based ABA therapy planned by BCBAs: in-clinic, in-home, daily living skills and parent coaching in Irving, TX."
         keywords="ABA therapy services, in-home ABA therapy, center-based autism care, autism treatment programs, BCBA supervision"
         canonicalUrl="https://auviatherapy.com/services"
       />
@@ -163,15 +148,15 @@ const pillars = [
           className="route-title-block max-w-4xl"
         >
           <h1 className="text-display font-kids font-bold text-brand-ink mb-6 lg:mb-8 leading-[0.95] tracking-tighter text-center lg:text-left">
-            A New Standard <br className="hidden lg:block" />
-            <Mark className="text-brand-teal italic">in Autism Care.</Mark>
+            ABA therapy for children <br className="hidden lg:block" />
+            <Mark className="text-brand-teal italic">in Irving.</Mark>
           </h1>
 
           <p className="svc-hero__lead text-body-main font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-center lg:text-left mb-6">
-            We move beyond traditional therapy. By combining clinical precision with a nurturing environment, we empower children to communicate, connect, and thrive.
+            Applied Behavior Analysis (ABA) helps children with autism build communication, social, play and everyday skills, one small step at a time. At Auvia, every plan is written by a Board Certified Behavior Analyst (BCBA) after a full assessment, delivered by trained therapists (RBTs), and reviewed often so it keeps fitting your child.
           </p>
           <div className="svc-hero__note p-4 rounded-2xl font-bold text-sm max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
-            We will connect you with resources to have your child evaluated and receive a formal diagnosis report.
+            No diagnosis yet? Most insurance plans need an autism diagnosis before ABA therapy. We will share diagnosis resources near Irving, including options that accept Medicaid.
           </div>
         </motion.div>
 
@@ -253,11 +238,11 @@ const pillars = [
                       onClick={() => navigate('/contact')}
                       className="w-full sm:w-auto bg-brand-ink text-white px-8 lg:px-9 py-3.5 font-kids font-bold text-base lg:text-lg hover:bg-brand-teal flex items-center justify-center gap-3"
                     >
-                      Enroll Now <ArrowRight strokeWidth={2} aria-hidden="true" size={20} />
+                      Start here <ArrowRight strokeWidth={2} aria-hidden="true" size={20} />
                     </button>
                     <div className="svc-program__badge flex items-center gap-2 font-bold text-[11px] lg:text-xs uppercase tracking-widest">
                       <ShieldCheck strokeWidth={2} aria-hidden="true" size={18} />
-                      Insurance Validated
+                      Medicaid welcome
                     </div>
                   </div>
                 </div>
@@ -293,11 +278,11 @@ const pillars = [
             transition={{ duration: 0.45 }}
           >
             <span className="svc-focus__eyebrow text-xs lg:text-sm font-bold uppercase tracking-[0.2em] font-kids mb-3 lg:mb-4 block">
-              The Auvia Standard
+              How ABA works at Auvia
             </span>
             <h2 className="text-display font-kids font-bold text-brand-ink leading-tight">
-              Our Clinical <br className="hidden lg:block" />
-              <Mark className="text-brand-teal italic">Focus.</Mark>
+              Play-based, <br className="hidden lg:block" />
+              <Mark className="text-brand-teal italic">BCBA-led.</Mark>
             </h2>
           </motion.div>
 
@@ -308,7 +293,7 @@ const pillars = [
             transition={{ duration: 0.45, delay: 0.08 }}
             className="svc-focus__lead text-lg lg:text-xl font-medium leading-relaxed max-w-lg mx-auto lg:mx-0"
           >
-            We combine rigorous behavioral science with a compassionate approach to help children reach their fullest potential.
+            Sessions focus on exploring new things, building communication and enjoying time with others, so practice feels familiar and fun.
           </motion.p>
         </div>
 
@@ -366,7 +351,7 @@ const pillars = [
             <span className="svc-quote__star"><Star strokeWidth={2} aria-hidden="true" size={26} /></span>
             <span className="svc-quote__chat" aria-hidden="true"><MessageCircle strokeWidth={2} size={22} /></span>
             <h3 className="svc-quote__text font-kids font-bold text-brand-ink italic">
-              "At Auvia, we don't just treat symptoms. We build foundations for a lifetime of independence, connection, and joy."
+              BCBAs (Board Certified Behavior Analysts) design and supervise every plan. RBTs (Registered Behavior Technicians) and behavior technicians work one-on-one with your child under BCBA supervision.
             </h3>
           </div>
           <div className="svc-quote__by inline-flex flex-row items-center gap-3 sm:gap-4">
@@ -375,15 +360,15 @@ const pillars = [
               <source srcSet="/images/kids-team.webp" type="image/webp" />
               <img
                  src="/images/kids-team.webp"
-                 alt="Clinical Director"
+                 alt="Auvia care team"
                  className="w-14 h-14 lg:w-16 lg:h-16 rounded-full object-cover shrink-0"
                  loading="lazy"
                  decoding="async"
               />
             </picture>
             <div className="text-left">
-              <p className="font-bold text-brand-ink font-kids">Clinical Leadership Team</p>
-              <p className="svc-quote__role text-[11px] lg:text-sm font-bold tracking-widest uppercase">Board Certified Behavior Analysts (BCBA / BCBA-D)</p>
+              <p className="font-bold text-brand-ink font-kids">Who provides care</p>
+              <p className="svc-quote__role text-[11px] lg:text-sm font-bold tracking-widest uppercase">Auvia does not provide speech or occupational therapy, but your child’s own speech and OT therapists are welcome to hold their sessions at our center.</p>
             </div>
           </div>
         </motion.div>

@@ -39,9 +39,10 @@ export const Footer = () => {
           <div>
             <h3 className="text-brand-ink font-bold text-xs uppercase tracking-widest mb-8 font-kids">Our Programs</h3>
             <ul className="space-y-4 text-sm font-bold text-brand-sage font-kids">
-              <li><Link to="/services" className="hover:text-brand-teal transition-colors">ABA Therapy</Link></li>
-              <li><Link to="/services" className="hover:text-brand-teal transition-colors">Early Intervention</Link></li>
-              <li><Link to="/services" className="hover:text-brand-teal transition-colors">Auvia at Home</Link></li>
+              <li><Link to="/services" className="hover:text-brand-teal transition-colors">In-clinic ABA</Link></li>
+              <li><Link to="/services" className="hover:text-brand-teal transition-colors">In-home ABA</Link></li>
+              <li><Link to="/services" className="hover:text-brand-teal transition-colors">Daily living skills</Link></li>
+              <li><Link to="/services" className="hover:text-brand-teal transition-colors">Parent coaching</Link></li>
             </ul>
           </div>
 

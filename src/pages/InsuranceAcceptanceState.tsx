@@ -2,7 +2,7 @@ import '../styles/pages.css';
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import {
-  ChevronDown, ArrowRight, Search, MapPin, SearchX, BadgeCheck
+  ChevronDown, ArrowRight, Search, MapPin, SearchX, BadgeCheck, Clock
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
@@ -11,54 +11,47 @@ import { SEO } from '../components/SEO';
 const insuranceData: Record<string, any[]> = {
   "Texas": [
     {
-      name: "Blue Cross Blue Shield of Texas (BCBS TX)",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Blue_Cross_Blue_Shield_logo.svg/2560px-Blue_Cross_Blue_Shield_logo.svg.png",
+      name: "Texas Medicaid",
+      logo: "/images/insurers/texas-hhs-logo.png",
+      abbr: "TX"
+    },
+    {
+      name: "BCBS Medicaid",
+      logo: "/images/insurers/bcbs-logo.svg",
       abbr: "BCBS"
     },
     {
-      name: "Aetna Commercial",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Aetna_logo.svg/2560px-Aetna_logo.svg.png",
+      name: "Blue Cross Blue Shield of Texas (BCBS)",
+      logo: "/images/insurers/bcbs-logo.svg",
+      abbr: "BCBS"
+    },
+    {
+      name: "Aetna",
+      logo: "/images/insurers/aetna-logo.svg",
       abbr: "Aetna"
+    },
+    {
+      name: "Curative",
+      logo: "/images/insurers/curative-logo.svg",
+      abbr: "Curative"
     },
     {
       name: "Cigna",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Cigna_logo.svg/2560px-Cigna_logo.svg.png",
-      abbr: "Cigna"
+      logo: "/images/insurers/cigna-logo.svg",
+      abbr: "Cigna",
+      inProcess: true
     },
     {
-      name: "United Healthcare",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/UnitedHealthcare_logo.svg/2560px-UnitedHealthcare_logo.svg.png",
-      abbr: "UHC"
-    },
-    {
-      name: "Wellpoint Medicaid",
+      name: "Wellpoint",
       logo: "/images/insurers/wellpoint-logo.webp",
-      abbr: "WP"
+      abbr: "WP",
+      inProcess: true
     },
     {
-      name: "Aetna Medicaid",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Aetna_logo.svg/2560px-Aetna_logo.svg.png",
-      abbr: "Aetna"
-    },
-    {
-      name: "Superior Health",
-      logo: "/images/insurers/superior-health-logo.webp",
-      abbr: "SH"
-    },
-    {
-      name: "Molina Healthcare",
-      logo: "https://upload.wikimedia.org/wikipedia/en/thumb/f/fa/Molina_Healthcare_Logo.svg/1200px-Molina_Healthcare_Logo.svg.png",
-      abbr: "Molina"
-    },
-    {
-      name: "Carelon",
-      logo: "/images/insurers/carelon-logo.webp",
-      abbr: "Carelon"
-    },
-    {
-      name: "Tricare",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/TRICARE_logo.svg/2560px-TRICARE_logo.svg.png",
-      abbr: "Tricare"
+      name: "TRICARE",
+      logo: "/images/insurers/tricare-logo.svg",
+      abbr: "TRICARE",
+      inProcess: true
     }
   ]
 };
@@ -80,7 +73,7 @@ export const InsuranceAcceptanceState = () => {
     <div className="inner-public-page public-page ic-page bg-brand-cream selection:bg-brand-teal/20 text-brand-ink pt-20 lg:pt-24 font-sans min-h-screen overflow-x-hidden">
       <SEO
         title="Insurance Accepted by State | Auvia"
-        description="Search our nationwide directory of accepted insurance providers for ABA therapy. We are in-network with over 120+ providers."
+        description="See which insurance plans Auvia accepts for ABA therapy in Texas: Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative."
         keywords="aba therapy insurance, autism insurance coverage, in network aba providers, BCBS aba therapy, medicaid aba therapy"
         canonicalUrl="https://auviatherapy.com/insurance-by-state"
       />
@@ -97,7 +90,7 @@ export const InsuranceAcceptanceState = () => {
                 <span className="text-brand-teal italic">by state.</span>
               </h1>
               <p className="text-lg text-brand-sage font-medium max-w-xl leading-relaxed">
-                We are in-network with over 120+ providers nationwide. If you don't see your provider listed, contact us to verify your specific plan details.
+                These are the plans we accept in Texas, plus the plans that are in process. If you don't see your plan, call (945) 758-1087 and we will check it for you.
               </p>
             </div>
 
@@ -197,9 +190,10 @@ export const InsuranceAcceptanceState = () => {
                   <h3 className="text-lg font-bold text-brand-ink leading-tight mb-2">
                     {provider.name}
                   </h3>
-                  <div className="ic-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">
-                    <BadgeCheck strokeWidth={2} aria-hidden="true" size={14} />
-                    In-Network
+                  <div className="ic-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider" style={provider.inProcess ? { background: "#fff1c2", color: "#19332f" } : undefined}>
+                    {provider.inProcess
+                      ? <><Clock strokeWidth={2} aria-hidden="true" size={14} /> In process</>
+                      : <><BadgeCheck strokeWidth={2} aria-hidden="true" size={14} /> In-Network</>}
                   </div>
                 </div>
               </motion.div>

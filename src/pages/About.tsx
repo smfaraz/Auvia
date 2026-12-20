@@ -23,8 +23,8 @@ export const About = () => {
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page pt-24 lg:pt-28 pb-14 lg:pb-20 bg-gradient-to-br from-brand-sky/40 via-white to-brand-peach/20 overflow-x-hidden relative min-h-screen">
       <SEO
-        title="Our Mission & Clinical Values | Auvia Behavior Centers"
-        description="Learn about Auvia Behavior Centers. Discover our commitment to evidence-based ABA therapy, compassionate clinical leadership, and collaborative family partnerships."
+        title="About Auvia Behavior Centers | ABA Therapy in Irving"
+        description="Auvia makes it simple for Irving families to start ABA therapy, whatever their insurance or the language they speak at home."
         keywords="about auvia behavior centers, our mission, clinical values, compassionate ABA care, autism therapy team, BCBA leadership"
         canonicalUrl="https://auviatherapy.com/about"
       />
@@ -36,13 +36,13 @@ export const About = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="route-title-block abt-hero mb-16 lg:mb-24 relative z-10">
-          <span className="text-brand-teal text-sm font-bold uppercase tracking-widest mb-6 block font-kids">Our Story & Mission</span>
+          <span className="text-brand-teal text-sm font-bold uppercase tracking-widest mb-6 block font-kids">About Auvia Behavior Centers</span>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-10 leading-tight">
-            Elevating Pediatric Care, <br />
-            <Mark className="text-brand-teal italic">Empowering Families.</Mark>
+            Starting ABA therapy <br />
+            <Mark className="text-brand-teal italic">should be simple.</Mark>
           </h1>
           <p className="text-xl text-brand-sage font-medium leading-relaxed max-w-2xl">
-            Auvia Behavior Centers was founded on a simple yet profound belief: every child diagnosed with autism deserves compassionate, evidence-based care delivered in an environment where they feel respected, valued, and empowered to thrive.
+            Auvia was founded in Irving with one goal: make it simple for families to start quality ABA therapy, whatever their insurance and whatever language they speak at home.
           </p>
           <div className="abt-hero__collage" aria-hidden="true">
             <span className="abt-hero__disc" />
@@ -59,26 +59,26 @@ export const About = () => {
           {[
             {
               icon: <Heart size={22} strokeWidth={1.75} />,
-              title: "Child-Centered Dignity",
-              text: "We prioritize each child's emotional well-being, assent, and individual strengths with compassionate, respectful care at every touchpoint.",
+              title: "Strengths first",
+              text: "Every child has strengths to build on.",
               color: "bg-brand-mint"
             },
             {
               icon: <Users size={22} strokeWidth={1.75} />,
-              title: "Collaborative Partnerships",
-              text: "We provide structured parent guidance and regular BCBA consultations to ensure skills generalize seamlessly to everyday life at home.",
+              title: "Parents are partners",
+              text: "Parents are partners, not spectators.",
               color: "bg-brand-peach"
             },
             {
               icon: <ShieldCheck size={22} strokeWidth={1.75} />,
-              title: "Clinical Leadership",
-              text: "Our Board Certified Behavior Analysts (BCBAs) and Registered Behavior Technicians (RBTs) apply the highest peer-reviewed scientific standards.",
+              title: "Respectful and playful",
+              text: "Care should be respectful, playful and based on evidence.",
               color: "bg-brand-lavender"
             },
             {
               icon: <Award size={22} strokeWidth={1.75} />,
-              title: "Milestone Mastery",
-              text: "We measure and celebrate functional developmental milestones that unlock lifelong communication, confidence, and independence.",
+              title: "Simple to start",
+              text: "Getting started should not be complicated.",
               color: "bg-brand-sky"
             }
           ].map((value, i) => (
@@ -117,20 +117,20 @@ export const About = () => {
         >
           <div className="lg:w-[55%]">
             <h2 className="text-section font-kids font-bold text-brand-ink mb-5 leading-tight">
-              A Sensory Sanctuary <br /><Mark className="italic text-brand-teal">Designed for Growth.</Mark>
+              Our team <br /><Mark className="italic text-brand-teal">and our center.</Mark>
             </h2>
             <p className="abt-sanctuary__text mb-5 leading-relaxed font-medium text-base lg:text-lg">
-              Our state-of-the-art centers are purpose-built as therapeutic sanctuaries. Designed with sensory-considerate lighting, dedicated gross-motor areas, and individual learning suites, we create an inviting atmosphere where children are motivated to explore, communicate, and succeed.
+              Every child’s plan is written and supervised by a Board Certified Behavior Analyst (BCBA), with RBTs and behavior technicians working one-on-one under their supervision.
             </p>
             <p className="abt-sanctuary__text mb-8 leading-relaxed font-medium text-base lg:text-lg">
-              Our multidisciplinary approach coordinates with your child's pediatrician, speech-language pathologists, and occupational therapists to provide cohesive, holistic developmental care.
+              Our name: the “Au” in Auvia is the sound of wonder: “Ooo!” Our mascot Auvie is a curious little explorer, like the children we work with. Visit our calm, welcoming center at 3100 Premier Dr, Suite 208, in Las Colinas.
             </p>
             <div className="flex flex-wrap gap-4">
               <button onClick={() => navigate('/services')} className="btn-friendly-primary flex items-center gap-2">
                 Explore Our Programs <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} />
               </button>
               <button onClick={() => navigate('/contact')} className="btn-friendly-outline">
-                Schedule a Consultation
+                Book a tour
               </button>
             </div>
           </div>
