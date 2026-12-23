@@ -1,11 +1,12 @@
 import '../styles/pages.css';
 import { Live, Unapproved } from '../site/review';
 import React, { useState } from 'react';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
+import { Collapse } from '../components/Collapse';
 import {
   ChevronDown, ArrowRight, CheckCircle2,
   FlaskConical, Sparkles, Heart, Brain,
-  Zap, Microscope, Activity, UserCheck, ShieldCheck,
+  Zap, Microscope, Activity, UserCheck, Phone,
   Layers, Search, Share2, Target, Settings, BookOpen, Compass,
   BookText, ShieldAlert, Baby, Smile, Users, Star,Bath,Users2,
   Speech,Utensils,Shirt,
@@ -68,7 +69,7 @@ export const WhatIsABA = () => {
                 Start here <ArrowRight strokeWidth={1.75} aria-hidden="true" />
               </Link>
               <a href="tel:9457581087" className="lp-btn lp-btn--white">
-                <ShieldCheck strokeWidth={1.75} aria-hidden="true" size={20} className="text-brand-teal" /> Insurance Verification
+                <Phone strokeWidth={1.75} aria-hidden="true" size={20} className="text-brand-teal" /> Call (945) 758-1087
               </a>
             </motion.div>
           </motion.div>
@@ -458,22 +459,16 @@ export const WhatIsABA = () => {
             { q: "Is ABA only for young children?", a: "No. ABA can help children and teens. Auvia serves children 18 months to 16 years, depending on the program." },
             { q: "How many hours a week does ABA take?", a: "Your BCBA recommends hours after the assessment, and your insurance approves them. Hours depend on your child’s goals." },
             { q: "Will I be involved?", a: "Yes. Every Auvia plan includes BCBA coaching with parents." },
-            { q: "Does my child need a diagnosis?", a: "Most insurance plans require an autism diagnosis before ABA starts. See our guide to understanding autism and getting a diagnosis." }
+            { q: "Does my child need a diagnosis?", a: "Most insurance plans require an autism diagnosis before ABA starts. See our guide to getting an autism diagnosis.", link: "/autism-diagnosis" }
           ].map((faq, index) => (
             <div key={index} className="lp-faq">
               <h3 className="m-0"><button type="button" id={`whatisaba-question-${index}`} aria-expanded={openFAQ === index} aria-controls={`whatisaba-answer-${index}`} onClick={() => setOpenFAQ(openFAQ === index ? null : index)} className="w-full flex items-center justify-between text-left font-bold font-kids">
                 {faq.q}
                 <motion.div animate={{ rotate: openFAQ === index ? 180 : 0 }} className="text-brand-ink shrink-0 ml-2"><ChevronDown strokeWidth={2} aria-hidden="true" size={26} /></motion.div>
               </button></h3>
-              <div id={`whatisaba-answer-${index}`} role="region" aria-labelledby={`whatisaba-question-${index}`} hidden={openFAQ !== index}>
-<AnimatePresence>
-                {openFAQ === index && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-                    <div className="lp-faq__body whitespace-pre-line">{faq.a}</div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-</div>
+              <Collapse open={openFAQ === index} id={`whatisaba-answer-${index}`} role="region" aria-labelledby={`whatisaba-question-${index}`}>
+                <div className="lp-faq__body whitespace-pre-line">{faq.a}{faq.link && <> <Link to={faq.link} className="underline underline-offset-4 font-bold">Getting an autism diagnosis</Link></>}</div>
+              </Collapse>
             </div>
           ))}
         </div>

@@ -55,6 +55,11 @@
       "source": "/home-based",
       "destination": "/aba-therapy/in-home",
       "statusCode": 301
+    },
+    {
+      "source": "/auvia-new-family-guide.pdf",
+      "destination": "/first-90-days",
+      "statusCode": 302
     }
   ],
   "rewrites": [

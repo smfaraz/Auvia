@@ -61,7 +61,7 @@ export const MagicMascot = ({ noChat = false }: { noChat?: boolean }) => {
     }
     // 3. Insurance
     if (query.includes('insurance') || query.includes('pay') || query.includes('bcbs') || query.includes('aetna') || query.includes('cigna') || query.includes('medicaid') || query.includes('tricare')) {
-      return "Auvia is in-network with Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. You can request direct insurance coverage details on our /insurance-financial-assistance page.";
+      return "We accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. See the plans and how the benefits check works on our /insurance page.";
     }
     // 4. Contact Info
     if (query.includes('contact') || query.includes('phone') || query.includes('call') || query.includes('number') || query.includes('email')) {

@@ -188,3 +188,11 @@ a.card { color: inherit; transition: transform .28s cubic-bezier(.34,1.4,.64,1),
 .unapproved-source { padding-block: 32px 8px; border-top: 3px dashed #19332f33; }
 .unapproved-source .unapproved-head { margin-bottom: 8px; }
 .unapproved-preview { display: block; position: relative; overflow: hidden; }
+
+/* Open/close panels (Collapse.tsx) */
+.collapse-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; transition: grid-template-rows .35s ease, opacity .3s, visibility 0s .35s; }
+.collapse-panel.is-open { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition: grid-template-rows .35s ease, opacity .3s, visibility 0s; }
+.collapse-panel > div { overflow: hidden; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .collapse-panel, .collapse-panel.is-open { transition: none; } }
+main .home-faq > .collapse-panel, main .home-faq > .collapse-panel > div { padding: 0; }
+main .home-faq > .collapse-panel > div > div { padding: 0 24px 24px; font-size: 1.0625rem; }

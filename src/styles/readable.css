@@ -50,3 +50,6 @@ p + .form-card--bare .auvie-spot--form { top: -112px; }
 main .field select { font-size: 1rem; padding-left: 12px; padding-right: 4px; letter-spacing: -.005em; text-overflow: ellipsis; }
 @media (max-width: 1023px) { .hero .form-card:has(> .auvie-spot--form) { margin-top: 88px; } }
 @media (min-width: 1024px) { main .field select { font-size: 15px; padding-left: 10px; } }
+/* Phone numbers stay on one line inside buttons */
+main a[href^='tel:'][class*='rounded'], main a[href^='tel:'][class*='btn'] { white-space: nowrap; }
+.ic-panel--teal div:has(> a[href^='tel:']) { flex-wrap: wrap; }

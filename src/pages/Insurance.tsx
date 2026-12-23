@@ -100,11 +100,6 @@ export const Insurance = () => {
                 <p className="text-brand-sage font-medium leading-relaxed">Not at this time. Auvia services are covered through the insurance plans listed above. If your plan is in process, call us and we will tell you where things stand.</p>
               </div>
             </div>
-            <div className="mt-8 pt-6 border-t-2 border-dashed border-brand-ink/15">
-              <Link to="/insurance" className="ic-text-link text-brand-teal font-bold text-sm inline-flex items-center gap-2 hover:underline">
-                View state-by-state insurance acceptance <ArrowRight strokeWidth={1.75} aria-hidden="true" size={16} />
-              </Link>
-            </div>
           </motion.div>
 
           <motion.div

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Story, Scene, AreaPicture, STANDARD_SCENES } from '../story';
 import { Seo, Hero, Section, Faqs, Band, CallLink, StartLink, LinkCard, postIsLive } from '../ui';
 import type React from 'react';
 import { siteFaqs, whatIsAbaFaqs, whatIsAutismFaqs } from '../faqs';
@@ -81,15 +82,15 @@ export function AutismDiagnosis() {
         lead={<p>If you think your child may have autism, an evaluation is the first step, and most insurance plans need a diagnosis before ABA therapy can start. Here is how to get one.</p>} />
       <Section title="Four steps to a diagnosis" id="steps">
         <ol className="steps steps-row">
-          <li><h3>Talk to your pediatrician.</h3><p>Share what you have noticed and ask for a referral for an autism evaluation. Not sure what to look for? Read about the <Link className="prose-link" to="/what-is-autism">signs parents often notice</Link>.</p></li>
-          <li><h3>Find an evaluator.</h3><p>Developmental pediatricians, child psychologists and some clinics evaluate for autism. Ask whether they accept your insurance, including Medicaid, and whether they offer evaluations in Spanish.</p></li>
-          <li><h3>Ask the right questions.</h3><p>How long is the wait? Will I get a written report? Does the report include a diagnosis and recommendations?</p></li>
-          <li><h3>Call us while you wait.</h3><p>We can check your benefits early so therapy can start sooner once you have the report.</p></li>
+          <li><Scene name="coach" /><h3>Talk to your pediatrician.</h3><p>Share what you have noticed and ask for a referral for an autism evaluation. Not sure what to look for? Read about the <Link className="prose-link" to="/what-is-autism">signs parents often notice</Link>.</p></li>
+          <li><Scene name="search" /><h3>Find an evaluator.</h3><p>Developmental pediatricians, child psychologists and some clinics evaluate for autism. Ask whether they accept your insurance, including Medicaid, and whether they offer evaluations in Spanish.</p></li>
+          <li><Scene name="questions" /><h3>Ask the right questions.</h3><p>How long is the wait? Will I get a written report? Does the report include a diagnosis and recommendations?</p></li>
+          <li><Scene name="phone" /><h3>Call us while you wait.</h3><p>We can check your benefits early so therapy can start sooner once you have the report.</p></li>
         </ol>
       </Section>
-      <Section title="We can share diagnosis resources" id="resources">
-        <div className="card card-pink"><p>Call <a className="prose-link" href={`tel:${PHONE_TEL}`}>{PHONE}</a> and we will share diagnosis resources near Irving, including options that accept Medicaid and options in Spanish.</p></div>
-      </Section>
+      <Story title="We can share diagnosis resources" id="resources" scene="letter" tone="sun">
+        <p>Call <a className="prose-link" href={`tel:${PHONE_TEL}`}>{PHONE}</a> and we will share diagnosis resources near Irving, including options that accept Medicaid and options in Spanish.</p>
+      </Story>
       <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
@@ -118,7 +119,6 @@ export function First90() {
           </table>
         </div>
         <p style={{ marginTop: 16 }}>Every child moves at their own pace; your BCBA will explain what progress looks like for your child.</p>
-        <p style={{ marginTop: 10 }}><a className="prose-link" href="/auvia-new-family-guide.pdf" download>Download the new family guide (PDF)</a></p>
       </Section>
       <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
@@ -173,10 +173,10 @@ export function Referrals() {
       </Hero>
       <Section id="details">
         <div className="grid-2">
-          <div className="card"><h2 style={{ fontSize: '1.4rem' }}>Who we serve</h2><p style={{ marginTop: 8 }}>In-clinic ABA for children 18 months to 10 years and in-home ABA for children 18 months to 16 years, plus daily living skills and BCBA parent coaching. <Link className="prose-link" to="/aba-therapy">Our programs</Link></p></div>
-          <div className="card"><h2 style={{ fontSize: '1.4rem' }}>Plans accepted, including Texas Medicaid</h2><p style={{ marginTop: 8 }}>Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. <Link className="prose-link" to="/insurance">Plans we accept</Link></p></div>
-          <div className="card card-yellow"><h2 style={{ fontSize: '1.4rem' }}>How to refer</h2><p style={{ marginTop: 8 }}>The secure referral form or a call to <a className="prose-link" href={`tel:${PHONE_TEL}`}>{PHONE}</a>.</p></div>
-          <div className="card card-green"><h2 style={{ fontSize: '1.4rem' }}>What we send back</h2><p style={{ marginTop: 8 }}>Confirmation that we contacted the family and the start of care, with the family’s consent.</p></div>
+          <div className="card"><Scene name="play" /><h2 style={{ fontSize: '1.4rem' }}>Who we serve</h2><p style={{ marginTop: 8 }}>In-clinic ABA for children 18 months to 10 years and in-home ABA for children 18 months to 16 years, plus daily living skills and BCBA parent coaching. <Link className="prose-link" to="/aba-therapy">Our programs</Link></p></div>
+          <div className="card"><Scene name="card" /><h2 style={{ fontSize: '1.4rem' }}>Plans accepted, including Texas Medicaid</h2><p style={{ marginTop: 8 }}>Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. <Link className="prose-link" to="/insurance">Plans we accept</Link></p></div>
+          <div className="card card-yellow"><Scene name="phone" /><h2 style={{ fontSize: '1.4rem' }}>How to refer</h2><p style={{ marginTop: 8 }}>The secure referral form or a call to <a className="prose-link" href={`tel:${PHONE_TEL}`}>{PHONE}</a>.</p></div>
+          <div className="card card-green"><Scene name="letter" /><h2 style={{ fontSize: '1.4rem' }}>What we send back</h2><p style={{ marginTop: 8 }}>Confirmation that we contacted the family and the start of care, with the family’s consent.</p></div>
         </div>
         <p style={{ marginTop: 18, fontWeight: 600 }}>Our team responds to every referral within 24 hours on business days.</p>
       </Section>
@@ -259,20 +259,20 @@ export function Resources() {
         lead={<p>Clear, practical guides for families in Irving and nearby cities, from your first questions about autism to your first months of ABA therapy.</p>} />
       <Section title="Start here" id="start">
         <div className="grid-3">
-          <LinkCard to="/what-is-aba" title="What is ABA therapy?" tone="yellow">How ABA works, who provides it and what to expect.</LinkCard>
-          <LinkCard to="/what-is-autism" title="Understanding autism" tone="green">Common signs, screening and next steps.</LinkCard>
-          <LinkCard to="/autism-diagnosis" title="Getting an autism diagnosis near Irving" tone="pink">Steps, questions to ask and options with Medicaid.</LinkCard>
-          <LinkCard to="/get-started" title="How to start ABA at Auvia" tone="sky">Four steps from first call to first session.</LinkCard>
-          <LinkCard to="/first-90-days" title="Your child’s first 90 days">What happens week by week.</LinkCard>
-          <LinkCard to="/insurance" title="Insurance and Medicaid">Plans we accept and how the benefits check works.</LinkCard>
-          <LinkCard to="/faq" title="Parent FAQ">Answers to the questions families ask most.</LinkCard>
+          <LinkCard scene="play" to="/what-is-aba" title="What is ABA therapy?" tone="yellow">How ABA works, who provides it and what to expect.</LinkCard>
+          <LinkCard scene="search" to="/what-is-autism" title="Understanding autism" tone="green">Common signs, screening and next steps.</LinkCard>
+          <LinkCard scene="questions" to="/autism-diagnosis" title="Getting an autism diagnosis near Irving" tone="pink">Steps, questions to ask and options with Medicaid.</LinkCard>
+          <LinkCard scene="stairs" to="/get-started" title="How to start ABA at Auvia" tone="sky">Four steps from first call to first session.</LinkCard>
+          <LinkCard scene="chart" to="/first-90-days" title="Your child’s first 90 days">What happens week by week.</LinkCard>
+          <LinkCard scene="card" to="/insurance" title="Insurance and Medicaid">Plans we accept and how the benefits check works.</LinkCard>
+          <LinkCard scene="books" to="/faq" title="Parent FAQ">Answers to the questions families ask most.</LinkCard>
         </div>
       </Section>
       {(medicaidLive || dxLive) && (
         <Section title="Latest articles" id="articles">
           <div className="grid-2">
-            {medicaidLive && <LinkCard to="/blog/texas-medicaid-aba-therapy" title="Does Texas Medicaid Cover ABA Therapy? A Parent’s Guide" tone="green" />}
-            {dxLive && <LinkCard to="/blog/after-autism-diagnosis-next-steps" title="Your Child Was Just Diagnosed With Autism: 7 Next Steps" tone="pink" />}
+            {medicaidLive && <LinkCard scene="clipboard" to="/blog/texas-medicaid-aba-therapy" title="Does Texas Medicaid Cover ABA Therapy? A Parent’s Guide" tone="green" />}
+            {dxLive && <LinkCard scene="plan" to="/blog/after-autism-diagnosis-next-steps" title="Your Child Was Just Diagnosed With Autism: 7 Next Steps" tone="pink" />}
           </div>
         </Section>
       )}
@@ -300,10 +300,11 @@ export function AreasWeServe() {
       <Hero path={path} title="ABA therapy for families in Irving, Coppell, Farmers Branch and nearby cities"
         lead={<p>Auvia Behavior Centers is in Las Colinas, Irving, at 3100 Premier Dr, Suite 208, close to SH-114. We welcome families from across the area at our center, and in-home ABA serves homes within about 10 miles of the center.</p>} />
       <div className="wrap"><div className="grid-2">
-        <LinkCard to="/irving-aba-center" title="Our center in Las Colinas" tone="yellow">In-clinic ABA for children 18 months to 10 years, with social skills practice built into every day, and parent coaching, Monday to Friday, 8 AM to 4:30 PM.</LinkCard>
-        <LinkCard to="/aba-therapy/in-home" title="In-home ABA within about 10 miles" tone="green">In-home ABA for children 18 months to 16 years, with sessions from 8 AM to 8 PM, every day of the week.</LinkCard>
+        <LinkCard scene="arrive" to="/irving-aba-center" title="Our center in Las Colinas" tone="yellow">In-clinic ABA for children 18 months to 10 years, with social skills practice built into every day, and parent coaching, Monday to Friday, 8 AM to 4:30 PM.</LinkCard>
+        <LinkCard scene="home" to="/aba-therapy/in-home" title="In-home ABA within about 10 miles" tone="green">In-home ABA for children 18 months to 16 years, with sessions from 8 AM to 8 PM, every day of the week.</LinkCard>
       </div></div>
       <Section title="Cities and neighborhoods we serve" id="cities">
+        <AreaPicture />
         <div className="grid-2">
           <div className="card"><h3>Irving, including Las Colinas and Valley Ranch</h3><p>Our center is here, and most Irving homes fall inside our in-home area.</p></div>
           <div className="card"><h3>Coppell</h3><p>In-clinic ABA at our center or in-home ABA.</p></div>
@@ -314,8 +315,8 @@ export function AreasWeServe() {
         </div>
       </Section>
       <div className="wrap"><div className="grid-2">
-        <LinkCard to="/insurance" title="Insurance for families across the area" tone="sky">We accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. We check your benefits for you.</LinkCard>
-        <LinkCard to="/es" title="Help in English and Spanish" tone="yellow">Our intake team speaks Spanish, so you can call or fill out the form in Spanish.</LinkCard>
+        <LinkCard scene="card" to="/insurance" title="Insurance for families across the area" tone="sky">We accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. We check your benefits for you.</LinkCard>
+        <LinkCard scene="coach" to="/es" title="Help in English and Spanish" tone="yellow">Our intake team speaks Spanish, so you can call or fill out the form in Spanish.</LinkCard>
       </div></div>
       <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
@@ -341,7 +342,7 @@ export function ClinicalStandards() {
         lead={<p>Families trust us with their children, and we take that seriously. These are the standards behind every Auvia plan and every page on this website.</p>} />
       <Section id="standards">
         <div className="grid-2">
-          {items.map(([h, p], i) => <div key={h} className={`card ${tones[i]}`}><h2 style={{ fontSize: '1.4rem' }}>{h}</h2><p style={{ marginTop: 8 }}>{p}</p></div>)}
+          {items.map(([h, p], i) => <div key={h} className={`card ${tones[i]}`}><Scene name={STANDARD_SCENES[i]} /><h2 style={{ fontSize: '1.4rem' }}>{h}</h2><p style={{ marginTop: 8 }}>{p}</p></div>)}
         </div>
       </Section>
       <Band title="Questions about how we work?" text={`Call ${PHONE}.`} noStart />

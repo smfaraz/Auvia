@@ -1,5 +1,6 @@
 import type React from 'react';
 import { Link } from 'react-router-dom';
+import { Scene } from '../story';
 import { Seo, Crumbs, Band, postIsLive } from '../ui';
 import { NotFoundSite } from './NotFoundSite';
 import { ROUTE_MAP } from '../routes';
@@ -18,6 +19,7 @@ function Post({ path, children }: { path: string; children: React.ReactNode }) {
       <Seo path={path} />
       <section className="hero"><div className="wrap">
         <article className="article body">
+          <Scene name={/diagnos/.test(path) ? "plan" : "card"} />
           <Crumbs path={path} />
           <h1>{meta.article!.headline}</h1>
           <p className="note">{es ? 'Autor: Equipo de Auvia Behavior Centers · Irving, Texas' : 'Byline: Auvia Behavior Centers team · Irving, Texas'} · <time dateTime={meta.article!.datePublished}>{fmt(meta.article!.datePublished, meta.lang)}</time></p>

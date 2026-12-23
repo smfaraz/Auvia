@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import {
   FileText, CheckCircle, ArrowRight, Calendar, Users, Target, Heart,
-  BookOpen, Clock, Star, ChevronDown, ChevronUp, Phone, Mail, Download
+  BookOpen, Clock, Star, ChevronDown, ChevronUp, Phone, Mail
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../site/ui';
@@ -172,14 +172,9 @@ export const ParentGuide = () => {
           <p className="text-lg md:text-xl lp-text font-medium leading-relaxed max-w-2xl mx-auto mb-8">
             What to expect in your child’s first 90 days of ABA, week by week, and how you take part. Every child moves at their own pace; your BCBA will explain what progress looks like for your child.
           </p>
-          <a
-            href="/auvia-new-family-guide.pdf"
-            download="Auvia-New-Family-Guide.pdf"
-            className="lp-btn lp-btn--teal group self-center"
-          >
-            <Download strokeWidth={1.75} aria-hidden="true" size={20} className="group-hover:animate-bounce" />
-            Download the Guide (PDF)
-          </a>
+          <Link to="/get-started" className="lp-btn lp-btn--teal group self-center">
+            Start here <ArrowRight strokeWidth={1.75} aria-hidden="true" size={20} />
+          </Link>
         </motion.div>
         </Live>
 
@@ -355,7 +350,7 @@ export const ParentGuide = () => {
                 <Phone strokeWidth={1.75} aria-hidden="true" size={20} /> (945) 758-1087
               </a>
             </div>
-            <p className="text-sm mt-6">We typically respond within 1 business day.</p>
+            <p className="text-sm mt-6">Our team will reach out within 24 hours on business days.</p>
           </div>
         </motion.div>
         </Live>

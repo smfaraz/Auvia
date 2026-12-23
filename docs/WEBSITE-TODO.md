@@ -8,6 +8,7 @@ README and LAUNCH-SEO.md). Updated December 22, 2026.
 - [ ] Approve or remove the sections on `/unapproved-sections` (hidden from the live site until then).
 - [ ] Review and approve the 16 extra Spanish pages (only 8 Spanish pages were in the approved copy).
 - [x] Approve keeping the current photos until real center photos arrive (LAUNCH-SEO.md, "Image plan"). Approved by Auvia, December 22, 2026.
+- [ ] New Family Guide PDF: taken down December 23, 2026 because it has claims that are not in the approved copy (telehealth, parent portal, weekly reports, 15–40 hours, viewing windows, community events). The old file is in git history; put a corrected version back once Auvia approves it.
 - [ ] Story behind the Auvia name (replaces "Our name" on /about) and the owner story.
 - [x] Fonts, as in the guide: headings use Fredoka until the Rabie files arrive, paragraphs are 17px (December 23, 2026). Small text, menus and forms use Inter so they are easy to read.
 - [ ] Real center photos: entrance, therapy room, calm room, play room, learning materials, in-home kit, coaching space, and the two blog images.

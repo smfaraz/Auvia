@@ -8,6 +8,7 @@ import { ACCEPTED_PLANS, PHONE, PHONE_TEL, REVIEWED_LINE_EN, REVIEWED_LINE_ES, M
 import type { Faq } from './faqs';
 import { trackCall } from './analytics';
 import { AuvieSpot } from '../components/auvie/Auvie';
+import { Scene, type SceneName } from '../components/auvie/scenes';
 
 export function langOf(pathname: string): Lang {
   return pathname === '/es' || pathname.startsWith('/es/') ? 'es' : 'en';
@@ -215,9 +216,10 @@ export function Mascot({ className = 'mascot' }: { className?: string }) {
 }
 
 /** Card linking to a page; used for program and resource lists. */
-export function LinkCard({ to, title, children, tone }: { to: string; title: string; children?: React.ReactNode; tone?: 'yellow' | 'green' | 'pink' | 'sky' }) {
+export function LinkCard({ to, title, children, tone, scene }: { to: string; title: string; children?: React.ReactNode; tone?: 'yellow' | 'green' | 'pink' | 'sky'; scene?: SceneName }) {
   return (
     <Link to={to} className={`card ${tone ? `card-${tone}` : ''}`} style={{ display: 'block', textDecoration: 'none' }}>
+      {scene && <Scene name={scene} />}
       <h3>{title} <span aria-hidden="true">→</span></h3>
       {children && <p>{children}</p>}
     </Link>

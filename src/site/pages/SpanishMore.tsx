@@ -2,6 +2,7 @@
 // (the handoff approved Spanish copy only for the 8 pages in SpanishPages.tsx).
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Story, Trail, Scene, AreaPicture, ROUTINE_SCENES, STANDARD_SCENES } from '../story';
 import { Seo, Hero, Section, Faqs, Band, CallLink, StartLink, TourLink, LinkCard } from '../ui';
 import { LeadForm } from '../LeadForm';
 import { ReferralForm } from '../ReferralForm';
@@ -29,39 +30,37 @@ export function EnElCentro() {
         lead={<p>Para niños de 18 meses a 10 años. Su hijo trabaja uno a uno con un terapeuta capacitado en nuestro centro de Irving, con supervisión de un BCBA, en un espacio tranquilo para aprender jugando. El centro abre de lunes a viernes, de 8 a. m. a 4:30 p. m., en 3100 Premier Dr, Suite 208.</p>}>
         <div className="btn-row"><StartLink lang={L} /><TourLink lang={L} /></div>
       </Hero>
-      <Section title="Cómo es la terapia ABA en el centro de Auvia" id="como-es">
-        <div className="card"><p>La terapia ABA en el centro reúne terapia, juego y otros niños en un solo lugar. Cada plan empieza con una evaluación de un Analista de Conducta Certificado (BCBA), quien conoce lo que le gusta a su hijo, lo que le resulta fácil y lo que todavía le cuesta. El BCBA escribe las metas con usted, y un Técnico de Conducta Registrado (RBT) o técnico de conducta trabaja uno a uno con su hijo en cada sesión. El BCBA supervisa las sesiones, revisa los datos y ajusta el plan a medida que su hijo crece.</p></div>
-      </Section>
-      <Section title="En qué trabaja su hijo" id="metas">
-        <div className="card card-yellow"><ul className="ticks">
+      <Story title="Cómo es la terapia ABA en el centro de Auvia" id="como-es" scene="clipboard">
+        <p>La terapia ABA en el centro reúne terapia, juego y otros niños en un solo lugar. Cada plan empieza con una evaluación de un Analista de Conducta Certificado (BCBA), quien conoce lo que le gusta a su hijo, lo que le resulta fácil y lo que todavía le cuesta. El BCBA escribe las metas con usted, y un Técnico de Conducta Registrado (RBT) o técnico de conducta trabaja uno a uno con su hijo en cada sesión. El BCBA supervisa las sesiones, revisa los datos y ajusta el plan a medida que su hijo crece.</p>
+      </Story>
+      <Story title="En qué trabaja su hijo" id="metas" scene="ball" tone="sun" flip>
+        <ul className="ticks">
           <li>Pedir lo que necesita, con palabras, señas, imágenes o un dispositivo</li>
           <li>Jugar y tomar turnos con otros niños</li>
           <li>Seguir rutinas y pasar de una actividad a otra</li>
           <li>Manejar los cambios y las emociones fuertes</li>
           <li>Esperar, compartir y unirse a un grupo</li>
           <li>Habilidades para el preescolar y la escuela, como escuchar un cuento o seguir una instrucción sencilla</li>
-        </ul></div>
-      </Section>
+        </ul>
+      </Story>
       <Section title="Un día típico" id="dia">
-        <div className="card">
-          <ol className="dots" style={{ listStyle: 'decimal' }}>
-            <li>Llegada y un inicio tranquilo</li>
-            <li>Aprendizaje a través del juego con Auvie y sus amigos, los personajes de Auvia en nuestros materiales</li>
-            <li>Círculo, refrigerio y tiempo social</li>
-            <li>Juego en grupo con otros niños</li>
-            <li>Tiempo tranquilo</li>
-            <li>Un breve resumen para usted a la hora de recogerlo</li>
-          </ol>
-          <p style={{ marginTop: 14 }}>La duración de las sesiones y las horas por semana siguen el plan de su hijo y lo que apruebe su seguro.</p>
-        </div>
+        <Trail items={[
+          ['arrive', 'Llegada y un inicio tranquilo'],
+          ['play', 'Aprendizaje a través del juego con Auvie y sus amigos, los personajes de Auvia en nuestros materiales'],
+          ['circle', 'Círculo, refrigerio y tiempo social'],
+          ['ball', 'Juego en grupo con otros niños'],
+          ['quiet', 'Tiempo tranquilo'],
+          ['pickup', 'Un breve resumen para usted a la hora de recogerlo'],
+        ]} />
+        <p style={{ marginTop: 40, textAlign: 'center', fontWeight: 600 }}>La duración de las sesiones y las horas por semana siguen el plan de su hijo y lo que apruebe su seguro.</p>
       </Section>
-      <Section title="Por qué las familias eligen el centro" id="por-que">
-        <div className="card card-green"><p>Otros niños con quienes practicar cada día, para que las metas sociales pasen en el juego real. Un equipo en un solo lugar, para que su BCBA vea a su hijo en acción. Una rutina predecible que ayuda a muchos niños a prepararse para el preescolar o la escuela. Y si su hijo ya recibe terapia del habla u ocupacional, sus terapeutas pueden dar esas sesiones en nuestro centro, para que la atención quede en un lugar conocido.</p></div>
-      </Section>
+      <Story title="Por qué las familias eligen el centro" id="por-que" scene="circle" tone="mint">
+        <p>Otros niños con quienes practicar cada día, para que las metas sociales pasen en el juego real. Un equipo en un solo lugar, para que su BCBA vea a su hijo en acción. Una rutina predecible que ayuda a muchos niños a prepararse para el preescolar o la escuela. Y si su hijo ya recibe terapia del habla u ocupacional, sus terapeutas pueden dar esas sesiones en nuestro centro, para que la atención quede en un lugar conocido.</p>
+      </Story>
       <Section title="Sus primeras semanas en el centro" id="primeras-semanas">
         <div className="grid-2">
-          <div className="card card-pink"><p>En las primeras dos semanas, su hijo conoce a su terapeuta con mucho juego, para que el centro se sienta seguro y divertido. La enseñanza de las primeras metas empieza en las semanas tres y cuatro, y su primera sesión con el BCBA es en el primer mes. Nuestra guía de <Link className="prose-link" to="/es/primeros-90-dias">los primeros 90 días</Link> explica cada etapa.</p></div>
-          <div className="card"><h3>Cómo llegar</h3><p>Estamos en 3100 Premier Dr en Las Colinas, cerca de la SH-114; busque la Suite 208 en la puerta. Las visitas son de lunes a viernes, entre 8 a. m. y 4:30 p. m., para que vea los salones, conozca a un BCBA y haga todas sus preguntas.</p></div>
+          <div className="card card-pink"><Scene name="play" /><p>En las primeras dos semanas, su hijo conoce a su terapeuta con mucho juego, para que el centro se sienta seguro y divertido. La enseñanza de las primeras metas empieza en las semanas tres y cuatro, y su primera sesión con el BCBA es en el primer mes. Nuestra guía de <Link className="prose-link" to="/es/primeros-90-dias">los primeros 90 días</Link> explica cada etapa.</p></div>
+          <div className="card"><Scene name="arrive" /><h3>Cómo llegar</h3><p>Estamos en 3100 Premier Dr en Las Colinas, cerca de la SH-114; busque la Suite 208 en la puerta. Las visitas son de lunes a viernes, entre 8 a. m. y 4:30 p. m., para que vea los salones, conozca a un BCBA y haga todas sus preguntas.</p></div>
         </div>
       </Section>
       <Faqs items={inClinicFaqsEs} title="Preguntas sobre la terapia en el centro" id="preguntas" />
@@ -82,16 +81,16 @@ export function RutinasDiarias() {
         <div className="btn-row"><StartLink lang={L} /><CallLink where="es-rutinas" lang={L} /></div>
       </Hero>
       <Section title="Rutinas con las que ayudamos" id="rutinas">
-        <ul className="chips">{routines.map((r, i) => <li key={r} className={`chip ${['chip-yellow', 'chip-green', 'chip-pink', 'chip-sky'][i % 4]}`} style={{ minHeight: 44, fontSize: '1rem' }}>{r}</li>)}</ul>
+        <ul className="routines">{routines.map((r, i) => <li key={r}><Scene name={ROUTINE_SCENES[i]} /><span>{r}</span></li>)}</ul>
       </Section>
-      <Section title="Cómo enseñamos las rutinas" id="como">
-        <div className="card"><p>Dividimos cada rutina en pasos pequeños y claros. Su hijo aprende un paso a la vez, con imágenes, práctica y mucho ánimo, hasta que la rutina completa sale sola. Empezamos con la rutina que más ayudaría a su familia, y la enseñamos donde pasa: en el centro, o en casa con la <Link className="prose-link" to="/es/terapia-en-casa">terapia ABA en casa</Link>.</p></div>
-      </Section>
+      <Story title="Cómo enseñamos las rutinas" id="como" scene="stairs" tone="sky">
+        <p>Dividimos cada rutina en pasos pequeños y claros. Su hijo aprende un paso a la vez, con imágenes, práctica y mucho ánimo, hasta que la rutina completa sale sola. Empezamos con la rutina que más ayudaría a su familia, y la enseñamos donde pasa: en el centro, o en casa con la <Link className="prose-link" to="/es/terapia-en-casa">terapia ABA en casa</Link>.</p>
+      </Story>
       <Section id="ejemplos">
         <div className="grid-3">
-          <div className="card card-yellow"><h3>Ir al baño</h3><p>Es una meta común para las familias. Su BCBA revisa si su hijo está listo, prepara un horario sencillo y enseña cada paso, desde notar las ganas de ir hasta lavarse las manos. Usted recibe el mismo plan para usarlo en casa.</p></div>
-          <div className="card card-green"><h3>Rutinas de la noche y la mañana</h3><p>Mañanas más fáciles y noches más tranquilas ayudan a toda la familia. Su BCBA puede preparar un horario con imágenes, enseñar cada paso y planear los momentos difíciles, como apagar una pantalla o salir a tiempo a la escuela.</p></div>
-          <div className="card card-pink"><h3>Salidas a la comunidad</h3><p>Cortarse el pelo, ir al médico, al supermercado o a un restaurante puede ser difícil para algunos niños. Cuando apoya el plan de su hijo, su BCBA puede incluir estas salidas, practicadas en pasos pequeños, empezando con visitas cortas y fáciles.</p></div>
+          <div className="card card-yellow"><Scene name="potty" /><h3>Ir al baño</h3><p>Es una meta común para las familias. Su BCBA revisa si su hijo está listo, prepara un horario sencillo y enseña cada paso, desde notar las ganas de ir hasta lavarse las manos. Usted recibe el mismo plan para usarlo en casa.</p></div>
+          <div className="card card-green"><Scene name="bed" /><h3>Rutinas de la noche y la mañana</h3><p>Mañanas más fáciles y noches más tranquilas ayudan a toda la familia. Su BCBA puede preparar un horario con imágenes, enseñar cada paso y planear los momentos difíciles, como apagar una pantalla o salir a tiempo a la escuela.</p></div>
+          <div className="card card-pink"><Scene name="shop" /><h3>Salidas a la comunidad</h3><p>Cortarse el pelo, ir al médico, al supermercado o a un restaurante puede ser difícil para algunos niños. Cuando apoya el plan de su hijo, su BCBA puede incluir estas salidas, practicadas en pasos pequeños, empezando con visitas cortas y fáciles.</p></div>
         </div>
       </Section>
       <Faqs items={dailyLivingFaqsEs} title="Preguntas sobre rutinas diarias" id="preguntas" />
@@ -110,18 +109,18 @@ export function SesionesPadres() {
         lead={<p>Usted conoce a su hijo mejor que nadie. Cada plan de Auvia incluye sesiones con un BCBA para padres, con la frecuencia que se define en la evaluación, para que tenga estrategias claras y prácticas para los momentos importantes en casa.</p>}>
         <div className="btn-row"><StartLink lang={L} /><CallLink where="es-padres" lang={L} /></div>
       </Hero>
-      <Section title="Por qué importan las sesiones para padres" id="por-que">
-        <div className="card"><p>Su hijo pasa la mayor parte del tiempo con su familia. Cuando usted conoce las estrategias que su hijo practica en terapia, las habilidades crecen en casa, en la tienda y con los abuelos. Las sesiones también le dan un espacio para hacer preguntas, compartir logros y planear juntos las próximas metas.</p></div>
-      </Section>
+      <Story title="Por qué importan las sesiones para padres" id="por-que" scene="home" tone="peach">
+        <p>Su hijo pasa la mayor parte del tiempo con su familia. Cuando usted conoce las estrategias que su hijo practica en terapia, las habilidades crecen en casa, en la tienda y con los abuelos. Las sesiones también le dan un espacio para hacer preguntas, compartir logros y planear juntos las próximas metas.</p>
+      </Story>
       <Section id="detalles">
         <div className="grid-2">
-          <div className="card card-yellow"><h3>Qué vemos</h3><ul className="ticks" style={{ marginTop: 12 }}>
+          <div className="card card-yellow"><Scene name="clipboard" /><h3>Qué vemos</h3><ul className="ticks" style={{ marginTop: 12 }}>
             <li>Las metas y los avances de su hijo</li><li>Cómo manejar con calma los momentos difíciles</li><li>Cómo incluir la comunicación en las rutinas diarias</li>
             <li>La preparación para la escuela, las reuniones del IEP y los cambios</li><li>El sueño, las comidas y las salidas</li><li>Cuidarse usted también</li>
           </ul></div>
-          <div className="card"><h3>Cómo funciona</h3><p>La frecuencia se define en la evaluación de su hijo, y su BCBA decide cuándo participan los hermanos u otros cuidadores. Su BCBA le muestra una estrategia, la practica con usted y en la siguiente sesión revisan qué funcionó y qué ajustar.</p></div>
-          <div className="card card-green"><h3>Cómo es una sesión</h3><p>Las sesiones suelen empezar con lo que pasó desde la última vez: logros, momentos difíciles y preguntas. Luego su BCBA le muestra una estrategia, como dar opciones claras antes de un cambio de actividad, y la practica con usted, muchas veces con su hijo. Usted se lleva un plan sencillo para practicar.</p></div>
-          <div className="card card-pink"><h3>Para la escuela y el IEP</h3><p>Cuando su hijo se prepara para el preescolar o la escuela, las sesiones le ayudan a preparar las reuniones del IEP, compartir estrategias útiles con los maestros y planear los cambios de rutina, como un nuevo salón o un nuevo año escolar.</p></div>
+          <div className="card"><Scene name="plan" /><h3>Cómo funciona</h3><p>La frecuencia se define en la evaluación de su hijo, y su BCBA decide cuándo participan los hermanos u otros cuidadores. Su BCBA le muestra una estrategia, la practica con usted y en la siguiente sesión revisan qué funcionó y qué ajustar.</p></div>
+          <div className="card card-green"><Scene name="coach" /><h3>Cómo es una sesión</h3><p>Las sesiones suelen empezar con lo que pasó desde la última vez: logros, momentos difíciles y preguntas. Luego su BCBA le muestra una estrategia, como dar opciones claras antes de un cambio de actividad, y la practica con usted, muchas veces con su hijo. Usted se lleva un plan sencillo para practicar.</p></div>
+          <div className="card card-pink"><Scene name="school" /><h3>Para la escuela y el IEP</h3><p>Cuando su hijo se prepara para el preescolar o la escuela, las sesiones le ayudan a preparar las reuniones del IEP, compartir estrategias útiles con los maestros y planear los cambios de rutina, como un nuevo salón o un nuevo año escolar.</p></div>
         </div>
       </Section>
       <Faqs items={parentCoachingFaqsEs} title="Preguntas sobre las sesiones para padres" id="preguntas" />
@@ -149,12 +148,12 @@ export function Primeros90() {
         <div className="btn-row"><StartLink lang={L} /><CallLink where="es-90" lang={L} /></div>
       </Hero>
       <Section title="Semana a semana" id="semanas">
+        <div className="picture-strip"><Scene name="clipboard" /><Scene name="play" /><Scene name="stairs" /><Scene name="chart" /></div>
         <div className="table-card"><table>
           <caption className="sr-only">Los primeros 90 días, semana a semana</caption>
           <thead><tr><th scope="col">Semanas</th><th scope="col">Qué pasa</th><th scope="col">Qué hace usted</th></tr></thead>
           <tbody>{rows.map((r) => <tr key={r[0]}><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
         </table></div>
-        <p className="note" style={{ marginTop: 16 }}>La guía para nuevas familias en PDF está disponible en inglés: <a className="prose-link" href="/auvia-new-family-guide.pdf" download>descargar la guía (PDF)</a>.</p>
       </Section>
       <Band title={`Llame al ${PHONE} o llene el formulario.`} text="Nuestro equipo se comunicará con usted dentro de 24 horas en días hábiles." lang={L} />
     </>
@@ -172,17 +171,17 @@ export function Nosotros() {
       </Hero>
       <Section title="Lo que creemos" id="creemos">
         <div className="grid-4">
-          <div className="card card-yellow"><p>Cada niño tiene fortalezas para construir</p></div>
-          <div className="card card-green"><p>Los padres son parte del equipo, no espectadores</p></div>
-          <div className="card card-pink"><p>La atención debe ser respetuosa, divertida y basada en evidencia</p></div>
-          <div className="card card-sky"><p>Empezar no debería ser complicado</p></div>
+          <div className="card card-yellow"><Scene name="stairs" /><p>Cada niño tiene fortalezas para construir</p></div>
+          <div className="card card-green"><Scene name="coach" /><p>Los padres son parte del equipo, no espectadores</p></div>
+          <div className="card card-pink"><Scene name="play" /><p>La atención debe ser respetuosa, divertida y basada en evidencia</p></div>
+          <div className="card card-sky"><Scene name="phone" /><p>Empezar no debería ser complicado</p></div>
         </div>
       </Section>
       <Section id="equipo">
         <div className="grid-3">
-          <div className="card"><h3>Nuestro nombre</h3><p>El “Au” de Auvia es el sonido del asombro: “¡Ooo!”. Nuestra mascota Auvie es un pequeño explorador curioso, como los niños con quienes trabajamos.</p></div>
-          <div className="card"><h3>Nuestro equipo</h3><p>El plan de cada niño lo escribe y supervisa un Analista de Conducta Certificado (BCBA), con RBT y técnicos de conducta que trabajan uno a uno bajo su supervisión.</p></div>
-          <div className="card"><h3>Nuestro centro</h3><p>{ADDRESS}. <Link className="prose-link" to="/es/centro-irving">Visite nuestro centro de Irving</Link>.</p></div>
+          <div className="card"><Scene name="search" /><h3>Nuestro nombre</h3><p>El “Au” de Auvia es el sonido del asombro: “¡Ooo!”. Nuestra mascota Auvie es un pequeño explorador curioso, como los niños con quienes trabajamos.</p></div>
+          <div className="card"><Scene name="clipboard" /><h3>Nuestro equipo</h3><p>El plan de cada niño lo escribe y supervisa un Analista de Conducta Certificado (BCBA), con RBT y técnicos de conducta que trabajan uno a uno bajo su supervisión.</p></div>
+          <div className="card"><Scene name="arrive" /><h3>Nuestro centro</h3><p>{ADDRESS}. <Link className="prose-link" to="/es/centro-irving">Visite nuestro centro de Irving</Link>.</p></div>
         </div>
       </Section>
       <Band title="Estamos listos cuando usted lo esté." text={CTA} lang={L} />
@@ -201,10 +200,10 @@ export function Referencias() {
       </Hero>
       <Section id="detalles">
         <div className="grid-2">
-          <div className="card"><h3>A quién atendemos</h3><p>Terapia ABA en el centro para niños de 18 meses a 10 años y en casa para niños de 18 meses a 16 años, además de rutinas diarias y sesiones para padres con un BCBA. <Link className="prose-link" to="/es/terapia-aba">Nuestros programas</Link></p></div>
-          <div className="card"><h3>Planes aceptados, incluido Medicaid de Texas</h3><p>Medicaid de Texas, BCBS Medicaid, BCBS, Aetna y Curative. Cigna, Wellpoint y TRICARE están en proceso. <Link className="prose-link" to="/es/seguro-medicaid">Planes que aceptamos</Link></p></div>
-          <div className="card card-yellow"><h3>Cómo referir</h3><p>Con el formulario seguro de referencias o llamando al {tel}.</p></div>
-          <div className="card card-green"><h3>Qué le enviamos</h3><p>La confirmación de que contactamos a la familia y del inicio de la atención, con el consentimiento de la familia.</p></div>
+          <div className="card"><Scene name="play" /><h3>A quién atendemos</h3><p>Terapia ABA en el centro para niños de 18 meses a 10 años y en casa para niños de 18 meses a 16 años, además de rutinas diarias y sesiones para padres con un BCBA. <Link className="prose-link" to="/es/terapia-aba">Nuestros programas</Link></p></div>
+          <div className="card"><Scene name="card" /><h3>Planes aceptados, incluido Medicaid de Texas</h3><p>Medicaid de Texas, BCBS Medicaid, BCBS, Aetna y Curative. Cigna, Wellpoint y TRICARE están en proceso. <Link className="prose-link" to="/es/seguro-medicaid">Planes que aceptamos</Link></p></div>
+          <div className="card card-yellow"><Scene name="phone" /><h3>Cómo referir</h3><p>Con el formulario seguro de referencias o llamando al {tel}.</p></div>
+          <div className="card card-green"><Scene name="letter" /><h3>Qué le enviamos</h3><p>La confirmación de que contactamos a la familia y del inicio de la atención, con el consentimiento de la familia.</p></div>
         </div>
         <p style={{ marginTop: 22, fontWeight: 700 }}>Nuestro equipo responde a cada referencia dentro de 24 horas en días hábiles.</p>
       </Section>
@@ -308,7 +307,7 @@ export function Empleos() {
         <div className="grid-3">
           {JOB_ROLES.map((r, i) => (
             <div key={r.id} className={`card ${['card-yellow', 'card-green', 'card-pink'][i]}`} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <h3>{ROLE_ES[r.id]}</h3>
+              <Scene name={(['clipboard', 'play', 'circle'] as const)[i]} /><h3>{ROLE_ES[r.id]}</h3>
               <p>Tiempo completo o parcial</p>
               <p>Irving, TX (Las Colinas)</p>
               <button type="button" className="btn btn-blue" style={{ marginTop: 'auto', alignSelf: 'flex-start' }} onClick={() => apply(r.id)}>Aplicar<span className="sr-only"> a {ROLE_ES[r.id]}</span></button>
@@ -318,8 +317,8 @@ export function Empleos() {
       </Section>
       <Section id="apoyo">
         <div className="grid-2">
-          <div className="card"><h3>Cómo le apoyamos</h3><p>Supervisión y capacitación de un BCBA.</p></div>
-          <div className="card card-sky"><h3>Personas bilingües</h3><p>Se anima a aplicar a personas bilingües (inglés y español).</p></div>
+          <div className="card"><Scene name="coach" /><h3>Cómo le apoyamos</h3><p>Supervisión y capacitación de un BCBA.</p></div>
+          <div className="card card-sky"><Scene name="books" /><h3>Personas bilingües</h3><p>Se anima a aplicar a personas bilingües (inglés y español).</p></div>
         </div>
       </Section>
       <Section id="formulario"><div style={{ maxWidth: 720 }}><SolicitudEs role={role} onRole={setRole} /></div></Section>
@@ -334,20 +333,24 @@ export function QueEsAba() {
       <Seo path={path} />
       <Hero path={path} reviewed title="¿Qué es la terapia ABA? Una guía sencilla para padres"
         lead={<p>El análisis aplicado de la conducta (ABA) es una terapia que ayuda a los niños a aprender habilidades de comunicación, sociales, de juego y de la vida diaria, dividiéndolas en pasos pequeños y claros y haciendo que aprender sea agradable. Un Analista de Conducta Certificado (BCBA) diseña el plan de cada niño, terapeutas capacitados lo aplican y los avances se miden en cada sesión.</p>} />
-      <Section title="Cómo funciona la terapia ABA" id="como"><div className="card"><p>La terapia ABA observa lo que pasa antes y después de una conducta, y usa eso para enseñar nuevas habilidades. Por ejemplo, un terapeuta puede poner un juguete favorito un poco fuera del alcance, esperar a que su hijo lo pida a su manera y dárselo con un elogio. Con muchos momentos pequeños como este, su hijo aprende que comunicarse funciona. El mismo enfoque ayuda a tomar turnos, seguir rutinas, vestirse o manejar los cambios.</p></div></Section>
+      <Story title="Cómo funciona la terapia ABA" id="como" scene="play">
+        <p>La terapia ABA observa lo que pasa antes y después de una conducta, y usa eso para enseñar nuevas habilidades. Por ejemplo, un terapeuta puede poner un juguete favorito un poco fuera del alcance, esperar a que su hijo lo pida a su manera y dárselo con un elogio. Con muchos momentos pequeños como este, su hijo aprende que comunicarse funciona. El mismo enfoque ayuda a tomar turnos, seguir rutinas, vestirse o manejar los cambios.</p>
+      </Story>
       <Section title="Quién ofrece la terapia ABA" id="quien">
         <div className="grid-3">
-          <div className="card card-yellow"><h3>Analista de Conducta Certificado (BCBA)</h3><p>Un clínico con maestría y certificación nacional que evalúa a su hijo, escribe el plan y supervisa cada sesión. En Texas, los analistas de conducta también deben tener licencia del estado.</p></div>
-          <div className="card card-green"><h3>Técnico de Conducta Registrado (RBT)</h3><p>Un terapeuta certificado que trabaja uno a uno con su hijo bajo la supervisión del BCBA.</p></div>
-          <div className="card card-pink"><h3>Técnico de conducta</h3><p>Un terapeuta capacitado que trabaja bajo la supervisión del BCBA mientras gana experiencia.</p></div>
+          <div className="card card-yellow"><Scene name="clipboard" /><h3>Analista de Conducta Certificado (BCBA)</h3><p>Un clínico con maestría y certificación nacional que evalúa a su hijo, escribe el plan y supervisa cada sesión. En Texas, los analistas de conducta también deben tener licencia del estado.</p></div>
+          <div className="card card-green"><Scene name="ball" /><h3>Técnico de Conducta Registrado (RBT)</h3><p>Un terapeuta certificado que trabaja uno a uno con su hijo bajo la supervisión del BCBA.</p></div>
+          <div className="card card-pink"><Scene name="books" /><h3>Técnico de conducta</h3><p>Un terapeuta capacitado que trabaja bajo la supervisión del BCBA mientras gana experiencia.</p></div>
         </div>
       </Section>
-      <Section title="Cómo es la terapia ABA en Auvia" id="auvia"><div className="card"><p>Las sesiones se basan en el juego. Su hijo aprende con sus actividades favoritas, y los personajes de Auvia aparecen en nuestros materiales, para que practicar se sienta conocido y divertido. Las sesiones se enfocan en explorar cosas nuevas, comunicarse y disfrutar el tiempo con otros. Si su hijo dice que no o necesita un descanso, lo escuchamos y nos adaptamos.</p></div></Section>
+      <Story title="Cómo es la terapia ABA en Auvia" id="auvia" scene="circle" tone="mint" flip>
+        <p>Las sesiones se basan en el juego. Su hijo aprende con sus actividades favoritas, y los personajes de Auvia aparecen en nuestros materiales, para que practicar se sienta conocido y divertido. Las sesiones se enfocan en explorar cosas nuevas, comunicarse y disfrutar el tiempo con otros. Si su hijo dice que no o necesita un descanso, lo escuchamos y nos adaptamos.</p>
+      </Story>
       <Section id="detalles">
         <div className="grid-3">
-          <div className="card"><h3>Cómo se miden los avances</h3><p>Los terapeutas registran datos en cada sesión. Su BCBA los revisa, ajusta el plan y se los explica en las sesiones para padres. Cada niño avanza a su propio ritmo.</p></div>
-          <div className="card"><h3>Dónde se hace</h3><p>En Auvia, la terapia ABA se hace en nuestro centro de Las Colinas para niños de 18 meses a 10 años, y en casa para niños de 18 meses a 16 años.</p></div>
-          <div className="card"><h3>¿El seguro la cubre?</h3><p>La mayoría de los planes que cubren el autismo incluyen ABA, normalmente con autorización previa. En Texas, Medicaid cubre ABA para niños y jóvenes de 20 años o menos que califican. Auvia acepta Medicaid de Texas, BCBS Medicaid, BCBS, Aetna y Curative.</p></div>
+          <div className="card"><Scene name="chart" /><h3>Cómo se miden los avances</h3><p>Los terapeutas registran datos en cada sesión. Su BCBA los revisa, ajusta el plan y se los explica en las sesiones para padres. Cada niño avanza a su propio ritmo.</p></div>
+          <div className="card"><Scene name="home" /><h3>Dónde se hace</h3><p>En Auvia, la terapia ABA se hace en nuestro centro de Las Colinas para niños de 18 meses a 10 años, y en casa para niños de 18 meses a 16 años.</p></div>
+          <div className="card"><Scene name="card" /><h3>¿El seguro la cubre?</h3><p>La mayoría de los planes que cubren el autismo incluyen ABA, normalmente con autorización previa. En Texas, Medicaid cubre ABA para niños y jóvenes de 20 años o menos que califican. Auvia acepta Medicaid de Texas, BCBS Medicaid, BCBS, Aetna y Curative.</p></div>
         </div>
         <p style={{ marginTop: 22 }}>¿Listo para empezar? Vea <Link className="prose-link" to="/es/como-empezar">cómo empezar la terapia ABA en Auvia</Link>.</p>
       </Section>
@@ -364,22 +367,26 @@ export function QueEsAutismo() {
       <Seo path={path} />
       <Hero path={path} reviewed title="Entender el autismo: señales, pruebas y próximos pasos"
         lead={<p>El trastorno del espectro autista (autismo) afecta cómo un niño se comunica, juega y vive el mundo. Cada niño con autismo es diferente, con sus propias fortalezas y necesidades. Esta página explica las señales comunes, cómo funcionan las pruebas y el diagnóstico, y dónde buscar apoyo cerca de Irving.</p>} />
-      <Section title="¿Qué tan común es el autismo?" id="comun"><div className="card"><p>Los CDC calculan que cerca de 1 de cada 31 niños de 8 años en sus comunidades de seguimiento fueron identificados con autismo en 2022. El autismo se presenta en todos los grupos raciales, étnicos y económicos.</p></div></Section>
+      <Story title="¿Qué tan común es el autismo?" id="comun" scene="map">
+        <p>Los CDC calculan que cerca de 1 de cada 31 niños de 8 años en sus comunidades de seguimiento fueron identificados con autismo en 2022. El autismo se presenta en todos los grupos raciales, étnicos y económicos.</p>
+      </Story>
       <Section title="Señales que muchos padres notan" id="senales" intro={<p>Las señales suelen aparecer en la primera infancia. Cada niño es diferente, y tener una de estas señales no significa que un niño tenga autismo.</p>}>
         <div className="grid-2">
-          <div className="card card-yellow"><h3>Comunicación</h3><p>Pocas palabras o gestos para su edad, no responder a su nombre o no señalar para mostrarle cosas.</p></div>
-          <div className="card card-green"><h3>Juego social</h3><p>Poco contacto visual, preferir jugar solo o no unirse a juegos de ida y vuelta como “¿dónde está?”.</p></div>
-          <div className="card card-pink"><h3>Rutinas e intereses</h3><p>Necesitar rutinas muy parecidas (por ejemplo, ver los mismos videos), molestarse con cambios pequeños o un interés muy intenso en ciertos objetos o temas.</p></div>
-          <div className="card card-sky"><h3>Movimiento y sentidos</h3><p>Repetir movimientos como aletear las manos o girar, o reacciones fuertes a sonidos, texturas o luces.</p></div>
+          <div className="card card-yellow"><Scene name="kitchen" /><h3>Comunicación</h3><p>Pocas palabras o gestos para su edad, no responder a su nombre o no señalar para mostrarle cosas.</p></div>
+          <div className="card card-green"><Scene name="ball" /><h3>Juego social</h3><p>Poco contacto visual, preferir jugar solo o no unirse a juegos de ida y vuelta como “¿dónde está?”.</p></div>
+          <div className="card card-pink"><Scene name="stairs" /><h3>Rutinas e intereses</h3><p>Necesitar rutinas muy parecidas (por ejemplo, ver los mismos videos), molestarse con cambios pequeños o un interés muy intenso en ciertos objetos o temas.</p></div>
+          <div className="card card-sky"><Scene name="teen" /><h3>Movimiento y sentidos</h3><p>Repetir movimientos como aletear las manos o girar, o reacciones fuertes a sonidos, texturas o luces.</p></div>
         </div>
       </Section>
       <Section id="pruebas">
         <div className="grid-2">
-          <div className="card"><h3>Pruebas con el pediatra</h3><p>La Academia Americana de Pediatría recomienda hacer pruebas de autismo a todos los niños en las consultas de los 18 y 24 meses. Si tiene una preocupación a cualquier edad, pida a su pediatra una prueba del desarrollo. No tiene que esperar a la siguiente consulta.</p></div>
-          <div className="card"><h3>Cómo se obtiene un diagnóstico</h3><p>Una prueba de detección no es un diagnóstico. Si la prueba muestra preocupaciones, su pediatra puede referirle a una evaluación completa. La mayoría de los seguros piden un diagnóstico por escrito antes de la terapia ABA. Nuestra guía para <Link className="prose-link" to="/es/diagnostico-autismo">obtener un diagnóstico de autismo cerca de Irving</Link> le explica cada paso.</p></div>
+          <div className="card"><Scene name="clipboard" /><h3>Pruebas con el pediatra</h3><p>La Academia Americana de Pediatría recomienda hacer pruebas de autismo a todos los niños en las consultas de los 18 y 24 meses. Si tiene una preocupación a cualquier edad, pida a su pediatra una prueba del desarrollo. No tiene que esperar a la siguiente consulta.</p></div>
+          <div className="card"><Scene name="search" /><h3>Cómo se obtiene un diagnóstico</h3><p>Una prueba de detección no es un diagnóstico. Si la prueba muestra preocupaciones, su pediatra puede referirle a una evaluación completa. La mayoría de los seguros piden un diagnóstico por escrito antes de la terapia ABA. Nuestra guía para <Link className="prose-link" to="/es/diagnostico-autismo">obtener un diagnóstico de autismo cerca de Irving</Link> le explica cada paso.</p></div>
         </div>
       </Section>
-      <Section title="Apoyo mientras espera" id="apoyo"><div className="card card-green"><p>Para niños menores de 3 años, el programa de Intervención Temprana en la Infancia de Texas (ECI) ofrece servicios para retrasos en el desarrollo; llame a la Oficina del Ombudsman de HHS al 1-877-787-8999 y elija la opción 3 para hacer una referencia. Para niños de 3 años o más, su distrito escolar puede evaluar a su hijo para servicios de educación especial. Esa evaluación es para servicios escolares; los seguros no la aceptan como el diagnóstico de autismo que se necesita para la terapia ABA.</p></div></Section>
+      <Story title="Apoyo mientras espera" id="apoyo" scene="school" tone="mint">
+        <p>Para niños menores de 3 años, el programa de Intervención Temprana en la Infancia de Texas (ECI) ofrece servicios para retrasos en el desarrollo; llame a la Oficina del Ombudsman de HHS al 1-877-787-8999 y elija la opción 3 para hacer una referencia. Para niños de 3 años o más, su distrito escolar puede evaluar a su hijo para servicios de educación especial. Esa evaluación es para servicios escolares; los seguros no la aceptan como el diagnóstico de autismo que se necesita para la terapia ABA.</p>
+      </Story>
       <Faqs items={whatIsAutismFaqsEs} title="Preguntas de los padres sobre el autismo" id="preguntas" />
       <section className="section-tight" style={{ paddingTop: 0 }}><div className="wrap"><p className="note">Esta página es información general para padres y no reemplaza el consejo del médico de su hijo.</p></div></section>
       <Band title={`Llame al ${PHONE} o llene el formulario.`} text="Nuestro equipo se comunicará con usted dentro de 24 horas en días hábiles, en español o en inglés." lang={L} />
@@ -396,13 +403,13 @@ export function Recursos() {
         lead={<p>Guías claras y prácticas para familias de Irving y ciudades cercanas, desde sus primeras preguntas sobre el autismo hasta sus primeros meses de terapia ABA.</p>} />
       <Section title="Empiece aquí" id="guias">
         <div className="grid-3">
-          <LinkCard to="/es/que-es-aba" title="¿Qué es la terapia ABA?" tone="yellow">Cómo funciona, quién la ofrece y qué esperar.</LinkCard>
-          <LinkCard to="/es/que-es-autismo" title="Entender el autismo" tone="green">Señales comunes, pruebas y próximos pasos.</LinkCard>
-          <LinkCard to="/es/diagnostico-autismo" title="Cómo obtener un diagnóstico de autismo" tone="pink">Pasos, preguntas y opciones con Medicaid.</LinkCard>
-          <LinkCard to="/es/como-empezar" title="Cómo empezar la terapia ABA en Auvia" tone="sky">Cuatro pasos desde la primera llamada.</LinkCard>
-          <LinkCard to="/es/primeros-90-dias" title="Los primeros 90 días">Qué pasa semana a semana.</LinkCard>
-          <LinkCard to="/es/seguro-medicaid" title="Seguro y Medicaid">Planes que aceptamos y cómo revisamos sus beneficios.</LinkCard>
-          <LinkCard to="/es/preguntas-frecuentes" title="Preguntas frecuentes">Respuestas a lo que más preguntan las familias.</LinkCard>
+          <LinkCard scene="play" to="/es/que-es-aba" title="¿Qué es la terapia ABA?" tone="yellow">Cómo funciona, quién la ofrece y qué esperar.</LinkCard>
+          <LinkCard scene="search" to="/es/que-es-autismo" title="Entender el autismo" tone="green">Señales comunes, pruebas y próximos pasos.</LinkCard>
+          <LinkCard scene="questions" to="/es/diagnostico-autismo" title="Cómo obtener un diagnóstico de autismo" tone="pink">Pasos, preguntas y opciones con Medicaid.</LinkCard>
+          <LinkCard scene="stairs" to="/es/como-empezar" title="Cómo empezar la terapia ABA en Auvia" tone="sky">Cuatro pasos desde la primera llamada.</LinkCard>
+          <LinkCard scene="chart" to="/es/primeros-90-dias" title="Los primeros 90 días">Qué pasa semana a semana.</LinkCard>
+          <LinkCard scene="card" to="/es/seguro-medicaid" title="Seguro y Medicaid">Planes que aceptamos y cómo revisamos sus beneficios.</LinkCard>
+          <LinkCard scene="books" to="/es/preguntas-frecuentes" title="Preguntas frecuentes">Respuestas a lo que más preguntan las familias.</LinkCard>
         </div>
       </Section>
       <Band title="¿Tiene una pregunta que no está aquí?" text={<>Llame al {PHONE}. Le atendemos en español.</>} lang={L} />
@@ -419,11 +426,12 @@ export function AreasAtendemos() {
         lead={<p>Auvia Behavior Centers está en Las Colinas, Irving, en 3100 Premier Dr, Suite 208, cerca de la SH-114. Recibimos a familias de toda la zona en nuestro centro, y la terapia ABA en casa atiende hogares a unas 10 millas del centro.</p>} />
       <Section id="opciones">
         <div className="grid-2">
-          <LinkCard to="/es/centro-irving" title="Nuestro centro en Las Colinas" tone="yellow">Terapia ABA en el centro para niños de 18 meses a 10 años, con práctica de habilidades sociales cada día, y sesiones para padres, de lunes a viernes, de 8 a. m. a 4:30 p. m.</LinkCard>
-          <LinkCard to="/es/terapia-en-casa" title="Terapia ABA en casa a unas 10 millas" tone="green">Para niños de 18 meses a 16 años, con sesiones de 8 a. m. a 8 p. m., todos los días.</LinkCard>
+          <LinkCard scene="arrive" to="/es/centro-irving" title="Nuestro centro en Las Colinas" tone="yellow">Terapia ABA en el centro para niños de 18 meses a 10 años, con práctica de habilidades sociales cada día, y sesiones para padres, de lunes a viernes, de 8 a. m. a 4:30 p. m.</LinkCard>
+          <LinkCard scene="home" to="/es/terapia-en-casa" title="Terapia ABA en casa a unas 10 millas" tone="green">Para niños de 18 meses a 16 años, con sesiones de 8 a. m. a 8 p. m., todos los días.</LinkCard>
         </div>
       </Section>
       <Section title="Ciudades y vecindarios que atendemos" id="ciudades">
+        <AreaPicture lang={L} />
         <div className="grid-2">
           <div className="card"><h3>Irving, incluidos Las Colinas y Valley Ranch</h3><p>Nuestro centro está aquí, y la mayoría de los hogares de Irving están dentro de nuestra área de terapia en casa.</p></div>
           <div className="card"><h3>Coppell</h3><p>Terapia ABA en nuestro centro o en casa.</p></div>
@@ -456,7 +464,7 @@ export function EstandaresClinicos() {
       <Hero path={path} reviewed title="Nuestros estándares clínicos"
         lead={<p>Las familias nos confían a sus hijos, y lo tomamos en serio. Estos son los estándares detrás de cada plan de Auvia y de cada página de este sitio.</p>} />
       <Section id="estandares">
-        <div className="grid-2">{items.map(([h, p], i) => <div key={h} className={`card ${tones[i]}`}><h3>{h}</h3><p>{p}</p></div>)}</div>
+        <div className="grid-2">{items.map(([h, p], i) => <div key={h} className={`card ${tones[i]}`}><Scene name={STANDARD_SCENES[i]} /><h3>{h}</h3><p>{p}</p></div>)}</div>
       </Section>
       <Band title="¿Preguntas sobre cómo trabajamos?" text={<>Llame al {PHONE}.</>} lang={L} noStart />
     </>

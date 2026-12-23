@@ -2,6 +2,7 @@ import React, { useState, useEffect, useId } from 'react';
 import { Live, Unapproved } from '../site/review';
 import { LeadForm } from '../site/LeadForm';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'motion/react';
+import { Collapse } from '../components/Collapse';
 import {
   ArrowRight, Heart, Users, ChevronDown,
   ShieldCheck, Zap, FileText, Activity, HeartHandshake,
@@ -50,24 +51,13 @@ const FAQItem = ({ faq, variants }: { key?: number; faq: { q: string; a: string 
         </motion.div>
       </button>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
-            id={answerId}
-            className="overflow-hidden"
-          >
+      <Collapse open={isOpen} id={answerId}>
             <div className="px-8 pb-8 text-brand-sage text-lg leading-relaxed max-w-3xl">
               <div className="pt-4 border-t border-gray-50">
                 {faq.a}
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </Collapse>
     </motion.div>
   );
 };

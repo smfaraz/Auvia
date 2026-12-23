@@ -1,7 +1,8 @@
 import '../styles/pages.css';
 import { Live, Unapproved } from '../site/review';
 import React, { useState } from 'react';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
+import { Collapse } from '../components/Collapse';
 import {
   ChevronDown, ArrowRight, CheckCircle2,
   Users, Activity, ShieldCheck, Heart, Star, Phone, Sparkles, Brain, MessageCircle, Eye, Compass, Stethoscope, Layers, Lightbulb
@@ -481,17 +482,11 @@ export const WhatIsAutism = () => {
                   <ChevronDown strokeWidth={2} aria-hidden="true" size={26} />
                 </motion.div>
               </button></h3>
-              <div id={`whatisautism-answer-${index}`} role="region" aria-labelledby={`whatisautism-question-${index}`} hidden={openFAQ !== index}>
-<AnimatePresence>
-                {openFAQ === index && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-                    <div className="lp-faq__body">
+              <Collapse open={openFAQ === index} id={`whatisautism-answer-${index}`} role="region" aria-labelledby={`whatisautism-question-${index}`}>
+                <div className="lp-faq__body">
                       {faq.answer}
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-</div>
+              </Collapse>
             </div>
           ))}
         </div>
