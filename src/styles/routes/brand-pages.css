@@ -66,7 +66,7 @@ main[data-route='/services'] {
   .svc-program--3 { --svc-bg: #ddd6ff; --svc-pop: var(--leaf); --svc-flower: var(--sun); }
   .svc-program--4 { --svc-bg: #ffd3c4; --svc-pop: var(--grape); --svc-flower: #fff; }
   .svc-program--stack { padding: 40px 40px 44px; align-items: stretch; }
-  .svc-program__num { position: absolute; z-index: 12; top: -28px; left: 44px; width: 66px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--sun); border: 3px solid var(--svc-bg); box-shadow: 0 0 0 2px var(--ink); font: 800 1.5rem/1 var(--font-kids); letter-spacing: -.02em; rotate: -8deg; }
+  .svc-program__num { position: absolute; z-index: 12; top: -28px; left: 44px; width: 66px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--sun); border: 3px solid var(--svc-bg); box-shadow: 0 0 0 2px var(--ink); font: 700 1.5rem/1 var(--font-kids); letter-spacing: 0; rotate: -8deg; }
   .svc-program--3 .svc-program__num { left: auto; right: 44px; rotate: 8deg; }
   .svc-program__age { background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
   .svc-program__text { color: var(--body-on-colour); }
@@ -175,9 +175,9 @@ main[data-route='/services'] {
     .svc-program__age { margin-bottom: 12px; padding: 7px 14px; gap: 8px; }
     .svc-program__age svg { width: 18px; height: 18px; }
     .svc-program h2 { margin-bottom: 8px; }
-    .svc-program__text { font-size: .9375rem; line-height: 1.6; margin-bottom: 16px; }
+    .svc-program__text { font-size: 1.0625rem; line-height: 1.6; margin-bottom: 16px; }
     .svc-features { margin-bottom: 18px; }
-    .svc-feature { align-items: flex-start; gap: 7px; padding: 8px; border-radius: 14px; min-height: 0; font-size: .78rem; line-height: 1.25; }
+    .svc-feature { align-items: flex-start; gap: 7px; padding: 8px; border-radius: 14px; min-height: 0; font-size: 13px; line-height: 1.25; }
     .svc-feature__tick { width: 20px; height: 20px; }
     .svc-feature__tick svg { width: 12px; height: 12px; }
     .svc-focus { padding-top: 64px; }
@@ -194,7 +194,7 @@ main[data-route='/services'] {
     .svc-quote__star { width: 52px; top: -28px; left: 22px; }
     .svc-quote__chat { width: 42px; right: 26px; }
     .svc-quote__by { margin: 38px 0 0 8px; border-radius: 26px; padding: 10px 16px 10px 10px; max-width: calc(100% - 16px); }
-    .svc-quote__role { letter-spacing: .06em; font-size: 10px; }
+    .svc-quote__role { letter-spacing: .06em; font-size: 13px; }
   }
 }
 
@@ -231,7 +231,7 @@ main[data-route='/about'] {
   }
 
   /* Values: tilted, staggered sticker cards with outline numerals */
-  .bp-card__num { position: absolute; top: 18px; right: 20px; font: 800 3.25rem/1 var(--font-kids); letter-spacing: -.04em; color: #fff; text-shadow: 2px 2px 0 var(--ink); pointer-events: none; transition: color .2s; }
+  .bp-card__num { position: absolute; top: 18px; right: 20px; font: 700 3.25rem/1 var(--font-kids); letter-spacing: 0; color: #fff; text-shadow: 2px 2px 0 var(--ink); pointer-events: none; transition: color .2s; }
   @media (min-width: 1024px) {
     .abt-values { padding-bottom: 34px; }
     .abt-values .bp-card:nth-child(odd) { rotate: -1.6deg; }
@@ -338,7 +338,7 @@ main[data-route='/careers'] {
     .car-benefits .bp-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 16px 16px 18px; border-radius: 22px; box-shadow: 0 5px 0 var(--ink); }
     .car-benefits .bp-card .bp-card__icon { grid-row: 1 / span 2; width: 48px; height: 48px; margin: 0; }
     .car-benefits .bp-card h3 { font-size: 1.1875rem; margin: 2px 0 4px; }
-    .car-benefits .bp-card__text { font-size: .875rem; line-height: 1.5; }
+    .car-benefits .bp-card__text { font-size: 1rem; line-height: 1.5; }
     .bp-card__ghost { display: none; }
   }
 
@@ -426,7 +426,7 @@ main[data-route='/careers'] {
     .car-culture .car-value__icon { width: 38px; height: 38px; }
     .car-culture .car-value__icon svg { width: 19px; height: 19px; }
     .car-value h4 { font-size: 1rem; line-height: 1.2; }
-    .car-value .car-culture__text { font-size: .8125rem; line-height: 1.45; }
+    .car-value .car-culture__text { font-size: 1rem; line-height: 1.45; }
     .car-culture__photo { padding: 9px 9px 40px; }
     .car-culture__tape { width: 88px; height: 26px; top: -13px; }
     .car-empty__shape--a { width: 46px; top: -20px; }

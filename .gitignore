@@ -12,3 +12,5 @@ coverage/
 
 .local-backup-before-restoration/
 .vercel
+
+dist-ssr

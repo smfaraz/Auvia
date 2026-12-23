@@ -1,0 +1,55 @@
+/* Type, from the Doctor Marketing guide: brand font Rabie (Fredoka until the files arrive), body text 17px.
+   For easy reading: headings use Fredoka at its real semibold weight with normal spacing; anything small
+   (labels, menus, chips, buttons, tables) uses Inter, and nothing people need to read is under 13px. */
+:where(main:not([data-route^='/admin'])) { font-size: 1.0625rem; }
+:where(main:not([data-route^='/admin'])) :where(p, li, dd, td):not(:where(.text-xs, .uppercase, .reviewed, [class*='text-lg'], [class*='text-xl'], [class*='text-2xl'], [class*='text-3xl'], [class*='text-4xl'], [class*='text-body-large'], .font-kids)) { font-size: 1.0625rem; }
+main:not([data-route^='/admin']), .auvia-navigation, footer, .auvie-chat-dialog { --text-xs: 0.8125rem; --text-xs--line-height: 1.5; }
+
+.auvia-navigation :is(a, button, span),
+main:not([data-route^='/admin']) :is(button, .btn, .chip, .status, .req, label, legend, th, .home-hero__badge, .ic-ticker__pill, .lp-tag, .lp-link, .lp-btn, .lp-phase__week, .btn-friendly-primary, .btn-friendly-outline),
+footer :is(li, a, .font-kids),
+.field > label, .fieldset > legend, .table-card th,
+.auvie-buddy__chat, .auvie-buddy__bubble, .lang-switch__item, .sticky-bar .btn { font-family: var(--font-sans); }
+
+.field > label, .fieldset > legend, .chip, .table-card th { font-weight: 600; }
+.faq summary { font-family: var(--font-sans); font-weight: 600; font-size: 1.05rem; line-height: 1.45; }
+.auvie-buddy__bubble { font-size: .9rem; font-weight: 600; }
+footer h3 { font-family: var(--font-sans) !important; }
+.home-interest__steps li > span { color: var(--color-brand-ink); font-size: 14px; }
+.home-interest__steps li > span { background: #fff; }
+.reviewed { padding-block: 6px; line-height: 1.4; }
+
+/* Fredoka has no real italic: browsers fake it by slanting the letters, which is harder to read. The colour and
+   the hand-drawn underline already make these words stand out. */
+main:not([data-route^='/admin']) :is(h1, h2, h3, h4), main:not([data-route^='/admin']) :is(h1, h2, h3, h4) * { font-style: normal; }
+
+/* Phones: Auvie stays clear of titles, and takes less room by the Chat button */
+@media (max-width: 767px) {
+  .auvie-spot--perch { top: -70px; }
+  .auvie-buddy__dock { width: 54px; height: 58px; }
+}
+
+/* Auvie and his speech bubble get their own space above the closing panel, so they never sit on the last question */
+.wrap:has(> .auvie-spot--band) { margin-top: 88px; }
+@media (max-width: 767px) {
+  .wrap:has(> .auvie-spot--band) { margin-top: 76px; }
+  .auvie-spot--perch { top: -78px; }
+  .wrap > .auvie-spot--perch { top: -100px; }
+}
+
+/* Older text classes that set their own smaller size: bring paragraphs up to the guide's 17px */
+main:not([data-route^='/admin']) :is(p, li):is(.text-body-main, .text-body-normal-normal, .text-body-normal-normal-main, .text-body-normal-normal-sm, .svc-hero__lead, .lp-lead, .bp-card__text) { font-size: 1.0625rem; }
+main .route-title-block > p.text-lg { font-size: 1.0625rem; }
+@media (min-width: 1024px) { main:not([data-route^='/admin']) p:is(.lp-lead, .svc-hero__lead) { font-size: 1.125rem; } }
+main p.text-xs { --text-xs: .875rem; font-size: .875rem; }
+/* A form that follows a line of text: Auvie gets a gap to stand in instead of covering the words */
+p + .form-card--bare:has(> .auvie-spot--form) { margin-top: 150px; }
+p + .form-card--bare .auvie-spot--form { top: -112px; }
+@media (max-width: 767px) { p + .form-card--bare:has(> .auvie-spot--form) { margin-top: 128px; } p + .form-card--bare .auvie-spot--form { top: -78px; } }
+/* Dropdowns: room for the whole prompt */
+main .field select { font-size: 1rem; padding-left: 12px; padding-right: 4px; letter-spacing: -.005em; text-overflow: ellipsis; }
+@media (max-width: 1023px) { .hero .form-card:has(> .auvie-spot--form) { margin-top: 88px; } }
+@media (min-width: 1024px) { main .field select { font-size: 15px; padding-left: 10px; } }
+/* Phone numbers stay on one line inside buttons */
+main a[href^='tel:'][class*='rounded'], main a[href^='tel:'][class*='btn'] { white-space: nowrap; }
+.ic-panel--teal div:has(> a[href^='tel:']) { flex-wrap: wrap; }

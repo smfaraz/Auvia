@@ -44,22 +44,22 @@ function loadScene() {
 
 type Option = { label: string; to: string };
 const OPTIONS: Record<string, Option> = {
-  form: { label: 'Start the interest form', to: '/#interest-form' },
-  centers: { label: 'Find a center near me', to: '/locations' },
-  insurance: { label: 'Check my insurance', to: '/insurance-financial-assistance' },
-  states: { label: 'Plans accepted in my state', to: '/insurance-by-state' },
-  services: { label: 'See therapy services', to: '/services' },
+  form: { label: 'Start the interest form', to: '/get-started#start-form' },
+  centers: { label: 'Find a center near me', to: '/irving-aba-center' },
+  insurance: { label: 'Check my insurance', to: '/insurance' },
+  states: { label: 'Plans accepted in my state', to: '/insurance' },
+  services: { label: 'See therapy services', to: '/aba-therapy' },
   autism: { label: 'Learn about autism', to: '/what-is-autism' },
   aba: { label: 'Learn about ABA therapy', to: '/what-is-aba' },
-  guide: { label: 'Read the new family guide', to: '/parent-guide' },
+  guide: { label: 'Read the new family guide', to: '/first-90-days' },
   careers: { label: 'See careers at Auvia', to: '/careers' },
   team: { label: 'Talk to the care team', to: '/contact' },
 };
 
 const ROUTE_PROMPTS: [string, string[]][] = [
-  ['/locations', ['team', 'insurance', 'services']],
+  ['/irving-aba-center', ['team', 'insurance', 'services']],
   ['/insurance', ['states', 'insurance', 'team']],
-  ['/services', ['centers', 'insurance', 'form']],
+  ['/aba-therapy', ['centers', 'insurance', 'form']],
   ['/what-is-autism', ['aba', 'centers', 'team']],
   ['/what-is-aba', ['services', 'insurance', 'form']],
   ['/parent', ['autism', 'aba', 'guide']],

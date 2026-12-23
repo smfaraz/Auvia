@@ -1,100 +1,109 @@
 import '../styles/pages.css';
+import { Live, Unapproved } from '../site/review';
 import React, { useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import {
   FileText, CheckCircle, ArrowRight, Calendar, Users, Target, Heart,
-  BookOpen, Clock, Star, ChevronDown, ChevronUp, Phone, Mail, Download
+  BookOpen, Clock, Star, ChevronDown, ChevronUp, Phone, Mail
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 export const ParentGuide = () => {
   const [openSection, setOpenSection] = useState<number | null>(null);
 
   const timeline = [
     {
-      week: "Week 1–2",
-      phase: "Initial Assessment",
+      week: "Before start",
+      phase: "Getting ready",
       color: "lp-c-sun",
       textColor: "text-brand-teal",
       borderColor: "border-brand-peach/30",
       icon: <Target strokeWidth={1.75} aria-hidden="true" size={26} />,
-      description: "Your child meets with a Board Certified Behavior Analyst (BCBA) for a comprehensive evaluation of their current skills, behaviors, and goals.",
+      description: "Benefits check, tour, BCBA assessment, and your child’s plan sent to your insurance for authorization.",
       steps: [
-        "Schedule your intake call with our care coordinator",
-        "Gather diagnosis paperwork and insurance card",
-        "Complete the parent questionnaire about your child's strengths & needs",
-        "Attend the in-person or telehealth assessment session",
-        "Discuss initial observations with the BCBA"
+        "Share reports",
+        "Tell us your top goals"
       ]
     },
     {
-      week: "Week 3–4",
-      phase: "Treatment Plan Design",
+      week: "Weeks 1–2",
+      phase: "Getting to know each other",
       color: "lp-c-sky",
       textColor: "text-brand-teal",
       borderColor: "border-brand-teal/30",
-      icon: <FileText strokeWidth={1.75} aria-hidden="true" size={26} />,
-      description: "Your BCBA creates a customized Behavior Intervention Plan (BIP) and skill acquisition programs tailored specifically to your child.",
+      icon: <Users strokeWidth={1.75} aria-hidden="true" size={26} />,
+      description: "Your child meets their therapist, with lots of play so they feel safe.",
       steps: [
-        "BCBA reviews assessment findings with your family",
-        "Collaborative goal-setting session with parents/guardians",
-        "Insurance authorization is submitted by our team",
-        "Therapist matching begins — finding your child's ideal RBT",
-        "Review and sign the treatment plan"
+        "Share what your child loves",
+        "Ask questions"
       ]
     },
     {
-      week: "Week 5–6",
-      phase: "Therapist Introduction",
+      week: "Weeks 3–4",
+      phase: "Teaching begins",
       color: "lp-c-leaf",
       textColor: "text-brand-ink",
       borderColor: "border-brand-mint/40",
-      icon: <Users strokeWidth={1.75} aria-hidden="true" size={26} />,
-      description: "Your child meets their primary Registered Behavior Technician (RBT) and begins gentle, play-based introduction sessions.",
+      icon: <FileText strokeWidth={1.75} aria-hidden="true" size={26} />,
+      description: "Teaching begins on the first goals, and data collection starts.",
       steps: [
-        "Meet your child's dedicated RBT therapist",
-        "Familiarization sessions in the therapy environment",
-        "Pairing phase — building positive rapport with your child",
-        "Parent training session #1 with your BCBA",
-        "Establish communication preferences with your care team"
+        "Your first parent coaching session"
       ]
     },
     {
-      week: "Week 7–12",
-      phase: "Active Therapy Begins",
+      week: "Weeks 5–8",
+      phase: "Routines settle",
       color: "lp-c-grape",
       textColor: "text-white",
       borderColor: "border-brand-ink/20",
-      icon: <Star strokeWidth={1.75} aria-hidden="true" size={26} />,
-      description: "Full therapy sessions begin. Your child works on skill acquisition goals daily while you receive weekly progress updates and parent coaching.",
+      icon: <Clock strokeWidth={1.75} aria-hidden="true" size={26} />,
+      description: "Routines settle; your BCBA reviews the data and adjusts the plan.",
       steps: [
-        "Full ABA session schedule begins (typically 20–40 hrs/week)",
-        "Weekly data reports shared via parent portal",
-        "Monthly BCBA supervision and parent conference",
-        "Celebrate first milestone achievements!",
-        "30-day progress review and goal adjustment"
+        "Practice one strategy at home each week"
+      ]
+    },
+    {
+      week: "Weeks 9–12",
+      phase: "Progress review",
+      color: "lp-c-sun",
+      textColor: "text-brand-teal",
+      borderColor: "border-brand-peach/30",
+      icon: <Star strokeWidth={1.75} aria-hidden="true" size={26} />,
+      description: "A progress review with you, and next goals agreed together.",
+      steps: [
+        "Second-month coaching",
+        "Tell us what has changed at home"
+      ]
+    },
+    {
+      week: "Ongoing",
+      phase: "Growing together",
+      color: "lp-c-sky",
+      textColor: "text-brand-teal",
+      borderColor: "border-brand-teal/30",
+      icon: <Heart strokeWidth={1.75} aria-hidden="true" size={26} />,
+      description: "Regular plan updates and reauthorization with your insurance.",
+      steps: [
+        "Keep sharing wins and worries"
       ]
     }
   ];
 
   const checklistItems = {
     "Before Day 1": [
-      "Autism diagnosis letter from physician/psychologist",
-      "Insurance card (front and back)",
-      "Photo ID for parent/guardian",
-      "List of current medications",
-      "Previous therapy records (if applicable)",
-      "Completed intake forms (sent via email)",
-      "Emergency contact information"
+      "Your child’s autism diagnosis report",
+      "Your insurance card",
+      "Any reports from other therapists or school, if you have them",
+      "Your top goals for your child"
     ],
     "What to Expect at the Center": [
-      "Bright, sensory-friendly environment",
-      "Dedicated therapy room for your child",
-      "Observation window for parents",
-      "Snack area and calm-down corner",
-      "Secure entry system for child safety",
-      "Parent waiting area with Wi-Fi"
+      "Arrival and a calm start",
+      "Play-based learning with Auvie and friends",
+      "Circle time, snack and social time",
+      "Group play with peers",
+      "Quiet time",
+      "A short update for you at pick-up"
     ],
     "Questions to Ask Your BCBA": [
       "What are my child's top 3 priority goals?",
@@ -109,43 +118,40 @@ export const ParentGuide = () => {
   const faqs = [
     {
       q: "How many hours of therapy does my child need?",
-      a: "This varies based on your child's assessment. Most children receive between 15–40 hours per week. Your BCBA will recommend the appropriate intensity based on your child's individual needs and goals."
+      a: "Your BCBA recommends hours after the assessment, based on your child’s goals, and your insurance approves them."
     },
     {
-      q: "Can I watch therapy sessions?",
-      a: "Yes! We encourage parent observation through our one-way observation windows or viewing cameras. Parental involvement is a cornerstone of ABA — you will also receive regular parent training sessions."
+      q: "Will I be involved?",
+      a: "Yes. Every Auvia plan includes BCBA coaching with parents, and your first coaching session happens in the first month."
     },
     {
       q: "What if my child has a hard time at first?",
-      a: "An adjustment period is completely normal and expected. Our therapists are trained to make the environment feel safe and fun. The 'pairing phase' in the first 2 weeks focuses entirely on building a positive relationship before any demands are introduced."
+      a: "In the first two weeks, your child gets to know their therapist through lots of play, so the center feels safe and fun. Teaching on the first goals begins in weeks three and four."
     },
     {
       q: "How long will my child need ABA therapy?",
-      a: "Every child's journey is unique. Some children meet their goals in 1–2 years; others continue longer. Progress is reviewed monthly and we always aim to transition children to less intensive support as they develop skills."
+      a: "Every child moves at their own pace; your BCBA will explain what progress looks like for your child. Plans are updated regularly and reauthorized with your insurance."
     },
     {
       q: "How do I know therapy is working?",
-      a: "We provide weekly data reports tracking every skill goal. You will see clear, measurable progress over time. Monthly parent conferences give you a full picture of where your child is and where they're heading."
+      a: "Therapists record data every session. Your BCBA reviews it, adjusts the plan and walks you through it during your coaching sessions. In weeks 9 to 12 we review progress with you and agree on next goals."
     }
   ];
 
   const tips = [
-    { icon: <Heart strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Celebrate every win, no matter how small. Progress in ABA is incremental — every step counts." },
-    { icon: <Clock strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Consistency is key. Try to maintain similar routines at home to reinforce skills your child learns in therapy." },
-    { icon: <BookOpen strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Attend all parent training sessions. The skills you learn will accelerate your child's progress dramatically." },
-    { icon: <Users strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Connect with other ABA families. Our parent community events are a wonderful source of support and shared wisdom." },
-    { icon: <Star strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Trust the process. ABA is evidence-based with 60+ years of research. Results come with time and consistency." }
+    { icon: <Heart strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Share what your child loves. Favorite activities make learning rewarding." },
+    { icon: <Clock strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Practice one strategy at home each week, so new skills carry over to home." },
+    { icon: <BookOpen strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Come to your coaching sessions with questions, wins and hard moments." },
+    { icon: <Users strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Tell us what has changed at home, so your BCBA can adjust the plan." },
+    { icon: <Star strokeWidth={1.75} aria-hidden="true" size={20} />, tip: "Every child moves at their own pace. Keep sharing wins and worries." }
   ];
 
   return (
     <MotionConfig reducedMotion="user">
     <div className="lp inner-public-page public-page pt-28 lg:pt-36 pb-20 lg:pb-24 bg-brand-cream min-h-screen overflow-x-hidden">
-      <SEO
-        title="New Family Guide — Your First 90 Days | Auvia"
-        description="Everything you need to know about starting ABA therapy at Auvia. A comprehensive guide for new families covering the first 90 days, what to expect, and how to prepare."
-        keywords="aba therapy guide, new family aba, first day aba therapy, auvia family guide, autism therapy what to expect"
-        canonicalUrl="https://auviatherapy.com/parent-guide"
-      />
+      <Live>
+      <Seo path="/first-90-days" />
+      </Live>
 
       {/* Background */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/15 top-[-5%] right-[-10%]" />
@@ -153,6 +159,7 @@ export const ParentGuide = () => {
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-12 relative z-10">
 
+        <Live>
         {/* Hero */}
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="route-title-block text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-peach/20 text-brand-ink text-xs font-bold uppercase tracking-widest mb-6">
@@ -160,26 +167,23 @@ export const ParentGuide = () => {
             New Family Guide
           </div>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-6 leading-tight">
-            Your First <span className="lp-squig text-brand-teal italic">90 Days.</span>
+            What to expect in your child’s <span className="lp-squig text-brand-teal italic">first 90 days of ABA</span>
           </h1>
           <p className="text-lg md:text-xl lp-text font-medium leading-relaxed max-w-2xl mx-auto mb-8">
-            Everything you need to know about starting your child's ABA therapy journey at Auvia. No surprises — just clarity, warmth, and a clear path forward.
+            What to expect in your child’s first 90 days of ABA, week by week, and how you take part. Every child moves at their own pace; your BCBA will explain what progress looks like for your child.
           </p>
-          <a
-            href="/auvia-new-family-guide.pdf"
-            download="Auvia-New-Family-Guide.pdf"
-            className="lp-btn lp-btn--teal group self-center"
-          >
-            <Download strokeWidth={1.75} aria-hidden="true" size={20} className="group-hover:animate-bounce" />
-            Download the Guide (PDF)
-          </a>
+          <Link to="/get-started" className="lp-btn lp-btn--teal group self-center">
+            Start here <ArrowRight strokeWidth={1.75} aria-hidden="true" size={20} />
+          </Link>
         </motion.div>
+        </Live>
 
+        <Live>
         {/* 90-Day Timeline */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-head">
             <h2 className="text-section font-kids font-bold text-brand-ink">Your 90-Day Roadmap</h2>
-            <p className="text-brand-sage font-medium">Four phases. Clear milestones. A supportive team every step of the way.</p>
+            <p className="text-brand-sage font-medium">What happens, and what you do, from before the first session through the first 90 days.</p>
           </div>
           <div className="lp-road space-y-6">
             {timeline.map((phase, index) => (
@@ -227,7 +231,9 @@ export const ParentGuide = () => {
             ))}
           </div>
         </section>
+        </Live>
 
+        <Unapproved>
         {/* Checklists */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-head">
@@ -258,15 +264,17 @@ export const ParentGuide = () => {
             ))}
           </div>
         </section>
+        </Unapproved>
 
+        <Unapproved>
         {/* Parent Tips */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-cta lp-c-sun !text-left max-md:!px-4 md:!p-12">
             <span aria-hidden="true" className="lp-flower" style={{ '--c': 'var(--coral)', '--s': '110px', right: '-30px', top: '-30px' } as React.CSSProperties} />
             <span aria-hidden="true" className="lp-flower lp-flower--float" style={{ '--c': '#ffffff', '--s': '70px', left: '-20px', bottom: '40px', opacity: 0.7 } as React.CSSProperties} />
             <span aria-hidden="true" className="lp-spark" style={{ '--c': '#ffffff', '--s': '30px', left: '7%', top: '30px' } as React.CSSProperties} />
-            <h2 className="text-section font-kids font-bold text-brand-ink mb-3 text-center relative">5 Tips from Experienced ABA Parents</h2>
-            <p className="font-medium text-center mb-8 relative">Wisdom from families who've been on this journey before you.</p>
+            <h2 className="text-section font-kids font-bold text-brand-ink mb-3 text-center relative">5 tips for your first months</h2>
+            <p className="font-medium text-center mb-8 relative">Small habits that help new skills grow at home.</p>
             <div className="lp-zig space-y-4 relative">
               {tips.map((item, index) => (
                 <motion.div
@@ -286,7 +294,9 @@ export const ParentGuide = () => {
             </div>
           </div>
         </section>
+        </Unapproved>
 
+        <Unapproved>
         {/* FAQs */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-head">
@@ -309,7 +319,9 @@ export const ParentGuide = () => {
             ))}
           </div>
         </section>
+        </Unapproved>
 
+        <Live>
         {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -322,14 +334,14 @@ export const ParentGuide = () => {
           <div className="relative z-10">
             <h2 className="text-section font-kids font-bold mb-4">Ready to Begin?</h2>
             <p className="text-lg mb-8 max-w-xl mx-auto">
-              Our care coordinators are ready to answer every question and guide you through enrollment.
+              Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/contact"
                 className="lp-btn"
               >
-                Start Enrollment <ArrowRight strokeWidth={1.75} aria-hidden="true" size={20} />
+                Start here <ArrowRight strokeWidth={1.75} aria-hidden="true" size={20} />
               </Link>
               <a
                 href="tel:9457581087"
@@ -338,9 +350,10 @@ export const ParentGuide = () => {
                 <Phone strokeWidth={1.75} aria-hidden="true" size={20} /> (945) 758-1087
               </a>
             </div>
-            <p className="text-sm mt-6">We typically respond within 1 business day.</p>
+            <p className="text-sm mt-6">Our team will reach out within 24 hours on business days.</p>
           </div>
         </motion.div>
+        </Live>
       </div>
     </div>
     </MotionConfig>

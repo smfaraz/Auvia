@@ -6,7 +6,7 @@ main:not([data-route^='/admin']) {
   --color-brand-lavender: #ddd6ff;
   --color-brand-sky: #c8e7ff;
   --color-brand-cream: #fffdf6;
-  --font-kids: "Outfit", "Quicksand", sans-serif;
+  --font-kids: "Rabie", "Fredoka", "Outfit", sans-serif;
   --sun: #ffc93c;
   --coral: #f25a34;
   --sky: #8fd0ff;
@@ -22,8 +22,8 @@ main[data-route='/about'] { --route-hero: #ffd3c4; --flower: var(--grape); }
 main[data-route='/privacy'], main[data-route='/terms'], main[data-route='/accessibility'] { --route-hero: #e6f3ff; --flower: var(--sun); }
 
 /* Type */
-main:not([data-route^='/admin']) :is(h1, h2) { font-weight: 800; letter-spacing: -.03em; }
-main:not([data-route^='/admin']) :is(h3, h4) { font-weight: 700; letter-spacing: -.015em; }
+main:not([data-route^='/admin']) :is(h1, h2) { font-weight: 600; letter-spacing: 0; }
+main:not([data-route^='/admin']) :is(h3, h4) { font-weight: 600; letter-spacing: 0; }
 
 /* Buttons: pills with a solid drop that presses down */
 main:not([data-route^='/admin']) :is(a, button):is(.btn-friendly-primary, .btn-friendly-outline, [class~='bg-brand-teal'], [class~='bg-brand-ink'], [class~='border-brand-teal']) { border-radius: 999px; transition: transform .18s cubic-bezier(.34,1.5,.64,1), box-shadow .18s, background-color .18s, color .18s; }

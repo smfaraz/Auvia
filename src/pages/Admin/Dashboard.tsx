@@ -992,8 +992,23 @@ export const AdminDashboard = () => {
                             <div className="text-sm font-medium">{lead.childName}</div>
                             <div className="text-xs text-brand-sage">DOB: {lead.childDob}</div>
                           </>
+                        ) : lead.childAgeRange ? (
+                          <div className="text-sm font-medium">Age: {lead.childAgeRange}</div>
                         ) : (
                           <div className="text-xs text-brand-sage/70 italic mb-1">Child not named</div>
+                        )}
+                        {(lead.diagnosis || lead.currentlyInABA) && (
+                          <div className="text-xs text-brand-sage mt-1">
+                            {lead.diagnosis && <>Diagnosis: {lead.diagnosis}</>}{lead.diagnosis && lead.currentlyInABA && ' · '}{lead.currentlyInABA && <>ABA now: {lead.currentlyInABA}</>}
+                          </div>
+                        )}
+                        {lead.formName === 'referral' && (
+                          <div className="text-xs font-bold text-brand-ink mt-1">Referral from {lead.referrerName}{lead.referrerOrganization ? ` (${lead.referrerOrganization})` : ''}{lead.referrerPhone ? ` · ${lead.referrerPhone}` : ''}</div>
+                        )}
+                        {(lead.preferredLanguage || lead.zipCode || lead.bestTimeToCall) && (
+                          <div className="text-xs text-brand-sage mt-1">
+                            {[lead.preferredLanguage, lead.zipCode && `ZIP ${lead.zipCode}`, lead.bestTimeToCall && `Call: ${lead.bestTimeToCall}`].filter(Boolean).join(' · ')}
+                          </div>
                         )}
                         {lead.insuranceProvider && (
                           <div className="mt-2 flex items-center gap-1.5 text-[11px] font-bold text-brand-ink bg-[#ffe4de] border-2 border-brand-ink px-2 py-0.5 rounded-full w-fit">

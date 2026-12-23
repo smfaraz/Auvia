@@ -9,10 +9,10 @@ main form.vform select { padding-right: 44px; }
 main form.vform textarea { min-height: 112px; }
 main form.vform :is(input:not([type='checkbox']), select, textarea):focus { border-color: var(--color-brand-teal) !important; box-shadow: 0 0 0 4px #ffc93c80 !important; outline: none; }
 main form.vform :is(input, select, textarea)[aria-invalid='true'] { border-color: #b42318 !important; }
-main form.vform .vform-field-error { margin: 0; font-size: 12px; line-height: 1.5; font-weight: 600; color: #b42318; }
+main form.vform .vform-field-error { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 600; color: #b42318; }
 .vform-consent { border: 1px solid #16665b1a; background: #f6fbf9; }
 .vform-consent input[type='checkbox'] { width: 20px; height: 20px; }
-main form.vform .vform-consent label { font-size: .8rem; letter-spacing: 0; }
+main form.vform .vform-consent label { font-size: 13px; letter-spacing: 0; }
 main form.vform > button[type='submit'] { min-height: 56px; padding: 16px; font-family: var(--font-kids); font-size: 1rem; font-weight: 700; }
 .vform-intro__icon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 20px; border-radius: 50%; border: 2px solid var(--color-brand-ink); background: var(--coral); color: #fff; box-shadow: 0 4px 0 var(--color-brand-ink); }
 @media (min-width: 641px) {
@@ -123,7 +123,7 @@ main[data-route='/insurance-financial-assistance'] .ic-fa-hero .route-title-bloc
 .ic-fa-hero__flower { position: absolute; left: -34px; bottom: -22px; z-index: 2; width: 88px; aspect-ratio: 1; pointer-events: none; background: var(--grape); -webkit-mask: var(--flower-shape) center / contain no-repeat; mask: var(--flower-shape) center / contain no-repeat; animation: vibrant-float 6s ease-in-out infinite; }
 .ic-ticker { padding: 26px 0 30px; background: #ddd6ff; }
 main .ic-ticker { padding-top: 26px; padding-bottom: 30px; }
-.ic-ticker__pill { padding: 8px 16px; background: #fff; border: 2px solid var(--color-brand-ink); border-radius: 999px; font-family: var(--font-kids); font-size: 1rem; font-weight: 800; letter-spacing: -.01em; color: var(--color-brand-ink); }
+.ic-ticker__pill { padding: 8px 16px; background: #fff; border: 2px solid var(--color-brand-ink); border-radius: 999px; font-family: var(--font-kids); font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--color-brand-ink); }
 .ic-ticker__pill:nth-child(odd) { transform: rotate(-1.5deg); }
 .ic-ticker__pill:nth-child(even) { transform: rotate(1.5deg); }
 .ic-ticker__more { font-weight: 700; color: var(--color-brand-teal); }
@@ -240,7 +240,7 @@ main form.vform div:focus-within > .vform-label { background: var(--sun); box-sh
 main form.vform :is(input:not([type='checkbox']), select, textarea):hover { border-color: #19332f66; }
 main form.vform :is(input, select, textarea)[aria-invalid='true'] { background-color: #fff5f2; box-shadow: 0 3px 0 #b42318; }
 main form.vform .vform-field-error { display: flex; align-items: center; gap: 6px; }
-main form.vform .vform-field-error::before { content: '!'; display: grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #b42318; color: #fff; font-size: 11px; font-weight: 800; line-height: 1; }
+main form.vform .vform-field-error::before { content: '!'; display: grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #b42318; color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
 main form.vform .form-error { padding: 14px 16px; border: 2px solid #b42318; border-radius: 16px; background: #fff1ec; color: #7a271a; font-size: .9rem; font-weight: 600; box-shadow: 0 4px 0 #b42318; }
 .vform-consent { border: 2px dashed #19332f33; background: #f3fbf7; transition: border-color .2s, background-color .2s; }
 .vform-consent:has(input:checked) { border-style: solid; border-color: var(--leaf); background: #e3f8ee; }
@@ -298,7 +298,7 @@ main form.vform > button[type='submit']:active { box-shadow: 0 1px 0 var(--color
 }
 .ic-ins-bento > .ic-panel h2 { margin: 0; line-height: 1.2; }
 .ic-ins-bento > .ic-panel--white > div:first-child, .ic-ins-bento > .ic-panel--teal > div:first-child > div:first-child { min-height: 44px; margin-bottom: 20px; }
-.ic-ins-bento > .ic-panel--white > p, .ic-ins-bento > .ic-panel--teal > div:first-child > p { margin-bottom: 24px; font-size: 1rem; line-height: 1.65; }
+.ic-ins-bento > .ic-panel--white > p, .ic-ins-bento > .ic-panel--teal > div:first-child > p { margin-bottom: 24px; font-size: 1.0625rem; line-height: 1.65; }
 .ic-ins-bento > .ic-panel--white > div:last-child { margin-top: auto; }
 .ic-ins-bento > .ic-panel--white > .ic-payers { margin-bottom: 28px; }
 .ic-ins-bento > .ic-panel--teal { position: relative; overflow: hidden; isolation: isolate; }
@@ -365,9 +365,9 @@ main[data-route='/insurance'] .ic-payers.grid { display: flex; flex-wrap: wrap; 
   .ic-provider-grid .ic-provider { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 20px; }
   .ic-provider-grid .ic-provider h3 { font-size: .95rem; line-height: 1.25; margin-bottom: 8px; overflow-wrap: anywhere; }
   .ic-provider-grid .ic-provider__logo { width: 72px; height: 50px; }
-  .ic-provider-grid .ic-badge { padding: 3px 8px; font-size: 10px; letter-spacing: .04em; }
+  .ic-provider-grid .ic-badge { padding: 3px 8px; font-size: 13px; letter-spacing: .04em; }
   .ic-empty { padding: 32px 18px; }
-  .ic-empty p { font-size: 1.05rem; }
+  .ic-empty p { font-size: 1.0625rem; }
 }
 
 /* ---------- /insurance-financial-assistance ---------- */
@@ -384,7 +384,7 @@ main[data-route='/insurance'] .ic-payers.grid { display: flex; flex-wrap: wrap; 
 .ic-fa-deco-b { --s: 54px; --c: #ddd6ff; right: 6%; top: 110px; }
 .ic-simplify__grid { counter-reset: ic-step; }
 .ic-solid-card { position: relative; overflow: hidden; counter-increment: ic-step; transition: rotate .3s cubic-bezier(.34, 1.4, .64, 1), box-shadow .3s; }
-.ic-solid-card::after { content: counter(ic-step); position: absolute; right: 18px; top: -18px; font-family: var(--font-kids); font-size: 7.5rem; font-weight: 800; line-height: 1; letter-spacing: -.05em; color: #19332f17; pointer-events: none; }
+.ic-solid-card::after { content: counter(ic-step); position: absolute; right: 18px; top: -18px; font-family: var(--font-kids); font-size: 7.5rem; font-weight: 700; line-height: 1; letter-spacing: 0; color: #19332f17; pointer-events: none; }
 .ic-solid-card > * { position: relative; z-index: 1; }
 @media (hover: hover) {
   .ic-solid-card:hover { rotate: 0deg; box-shadow: 0 12px 0 0 var(--color-brand-ink); }
@@ -493,14 +493,14 @@ main .ic-faq > h3 > button[aria-expanded='true'] { color: var(--color-brand-ink)
 
   .ic-topics > div > .grid { gap: 6px; }
   .ic-topic { padding: 20px 18px; border-radius: 22px; }
-  .ic-topic :is(p, li) { font-size: .95rem; line-height: 1.55; }
+  .ic-topic :is(p, li) { font-size: 1rem; line-height: 1.55; }
   .ic-topic :is(p, ul).mb-6 { margin-bottom: 14px; }
   .ic-topic .ic-topic__title { margin-bottom: 10px; }
   .ic-note { padding: 12px; }
 
   .ic-texas > div > div:first-child { margin-bottom: 16px; }
   .ic-benefit { padding: 20px 18px; border-radius: 22px; }
-  .ic-benefit p { font-size: .95rem; line-height: 1.55; }
+  .ic-benefit p { font-size: 1rem; line-height: 1.55; }
   .ic-benefit .ic-num--lg { width: 48px; height: 48px; font-size: 1.4rem; border-radius: 15px; }
   .ic-quote-wrap { flex-direction: column; align-items: stretch; margin-top: 10px; }
   .ic-quote__photo { width: 92px; margin: 0 0 -30px 18px; box-shadow: 5px 5px 0 0 var(--coral); }
@@ -517,7 +517,7 @@ main .ic-faq > h3 > button[aria-expanded='true'] { color: var(--color-brand-ink)
   main[data-route="/insurance"] .ic-payers.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
   .ic-payer { justify-content: center; min-height: 44px; padding: 6px 8px; text-align: center; }
   .ic-payer > svg { display: none; }
-  .ic-payer > span { font-size: .8rem; line-height: 1.2; }
+  .ic-payer > span { font-size: 13px; line-height: 1.2; }
   .ic-ins-bento > .ic-panel--teal ul > li { min-height: 48px; padding: 8px 14px; font-size: .95rem; }
 }
 .ic-fa-deco-e { --s: 84px; left: -40px; top: 40px; bottom: auto; }

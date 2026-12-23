@@ -1,4 +1,5 @@
 import '../styles/pages.css';
+import { Seo } from '../site/ui';
 import React from 'react';
 import { motion } from 'motion/react';
 import { Shield, Lock, Eye, FileText, ChevronRight, MessageSquare, Globe, Clock, Cookie, Bell, Users } from 'lucide-react';
@@ -26,6 +27,7 @@ export const PrivacyPolicy = () => {
 
   return (
     <div className="legal-page legal-privacy inner-public-page public-page pt-20 lg:pt-24 pb-20 lg:pb-28 relative overflow-x-hidden min-h-screen">
+      <Seo path="/privacy" />
       {/* Background Ornaments */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/20 top-[-10%] right-[-10%]" />
       <div className="blob-bg w-[400px] h-[400px] bg-brand-peach/20 bottom-[10%] left-[-10%]" />

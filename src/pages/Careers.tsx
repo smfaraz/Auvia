@@ -1,11 +1,12 @@
 import '../styles/pages.css';
+import { Live, Unapproved } from '../site/review';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { GraduationCap, Heart, Zap, Users, ArrowRight, Smile, Star, Shield, Coffee, Sun, X, CheckCircle, Send, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../lib/firebase';
 import { collection, query, where, onSnapshot, orderBy, addDoc, serverTimestamp } from 'firebase/firestore';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <motion.span
@@ -135,26 +136,26 @@ export const Careers = () => {
   const benefits = [
     {
       icon: <GraduationCap strokeWidth={1.75} aria-hidden="true" />,
-      title: "Clinical Excellence",
-      text: "We provide industry-leading training, regular BCBA supervision, and a clear path for your professional growth including RBT certification support.",
+      title: "BCBA supervision and training",
+      text: "Every RBT and behavior technician works under BCBA supervision, with training to help you grow.",
       color: "bg-brand-mint"
     },
     {
       icon: <Heart strokeWidth={1.75} aria-hidden="true" />,
-      title: "Meaningful Impact",
-      text: "Join a mission-driven team where you'll see the direct results of your work as children reach life-changing milestone moments.",
+      title: "Families are true partners",
+      text: "Parents are part of the team, with BCBA parent coaching in every plan.",
       color: "bg-brand-peach"
     },
     {
       icon: <Zap strokeWidth={1.75} aria-hidden="true" />,
-      title: "Total Rewards",
-      text: "Competitive salary, comprehensive health/dental/vision, 401(k) matching, and generous PTO to ensure you stay refreshed.",
+      title: "Bilingual applicants encouraged",
+      text: "Bilingual (English and Spanish) applicants are encouraged to apply.",
       color: "bg-brand-lavender"
     },
     {
       icon: <Smile strokeWidth={1.75} aria-hidden="true" />,
-      title: "Joyful Environment",
-      text: "Work in bright, engaging sanctuaries designed for play and progress. We believe a happy team leads to happy children.",
+      title: "A new, growing center",
+      text: "A calm, welcoming center at 3100 Premier Dr, Suite 208, in Las Colinas, Irving.",
       color: "bg-brand-sky"
     }
   ];
@@ -171,31 +172,24 @@ export const Careers = () => {
   const openings = [
     {
       title: "Board Certified Behavior Analyst (BCBA)",
-      location: "Irving Sanctuary (Suite 208)",
-      type: "Full-Time",
-      description: "Lead a team of RBTs, develop personalized treatment plans, and provide family guidance in our state-of-the-art center.",
+      location: "Irving, TX (Las Colinas)",
+      type: "Full or part time",
+      description: "Write and supervise each child’s plan, and coach parents, at our Las Colinas center.",
       color: "bg-brand-mint"
     },
     {
       title: "Registered Behavior Technician (RBT)",
-      location: "Irving Sanctuary (DFW)",
-      type: "Full-Time",
-      description: "Work 1:1 with children to implement behavior plans through play-based therapy and celebrate daily milestone moments.",
+      location: "Irving, TX (Las Colinas)",
+      type: "Full or part time",
+      description: "Work one-on-one with children under BCBA supervision, at the center or in families’ homes.",
       color: "bg-brand-peach"
     },
     {
-      title: "Clinical Director",
-      location: "DFW Regional Network",
-      type: "Full-Time",
-      description: "Oversee clinical operations, mentor BCBAs, and ensure the highest standards of care across our Texas sanctuaries.",
+      title: "Behavior Technician (BT)",
+      location: "Irving, TX (Las Colinas)",
+      type: "Full or part time",
+      description: "Work one-on-one with children under BCBA supervision, with training to help you grow.",
       color: "bg-brand-lavender"
-    },
-    {
-      title: "Center Administrator",
-      location: "Irving Sanctuary",
-      type: "Full-Time",
-      description: "The heart of our center operations. Manage scheduling, insurance coordination, and welcome families with a smile.",
-      color: "bg-brand-sky"
     }
   ];
 
@@ -204,7 +198,7 @@ export const Careers = () => {
       ...jobs.map(j => ({
         title: j.title,
         description: j.description || `${j.title} position at Auvia Behavior Centers.`,
-        location: j.location || "Texas Sanctuary",
+        location: j.location || "Irving, TX (Las Colinas)",
         type: j.type || "Full-Time",
         date: j.createdAt ? new Date(j.createdAt.seconds * 1000).toISOString().split('T')[0] : "2026-05-17"
       })),
@@ -248,19 +242,16 @@ export const Careers = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page pt-24 lg:pt-28 pb-14 lg:pb-20 bg-gradient-to-br from-brand-sky via-brand-cream to-brand-peach/30 overflow-x-hidden relative min-h-screen">
-      <SEO
-        title="Careers | Join Our BCBA and RBT Team"
-        description="Join Auvia Behavior Centers. We are hiring passionate BCBAs and RBTs who want to provide compassionate, play-based ABA therapy."
-        keywords="BCBA jobs, RBT jobs, careers in ABA, autism therapy jobs, Auvia careers, behavior technician jobs"
-        canonicalUrl="https://auviatherapy.com/careers"
-        jsonLd={careersSchema}
-      />
+      <Live>
+      <Seo path="/careers" />
+      </Live>
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <div className="blob-bg w-[700px] h-[700px] bg-brand-mint/30 bottom-[10%] right-[-10%]" />
         <div className="blob-bg w-[600px] h-[600px] bg-brand-lavender/30 top-[20%] left-[-10%]" />
       </div>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
 
+        <Live>
         {/* Hero Section */}
         <div className="mb-12 lg:mb-20 relative z-10 text-center lg:text-left">
           <motion.div className="route-title-block car-hero"
@@ -270,11 +261,11 @@ export const Careers = () => {
           >
             <span className="text-brand-teal text-xs md:text-sm font-bold uppercase tracking-widest mb-6 block font-kids">Careers at Auvia</span>
             <h1 className="text-display font-kids font-bold text-brand-ink mb-8 lg:mb-10 leading-tight">
-              A Supportive Team, <br className="hidden lg:block" />
-              <Mark className="text-brand-teal italic">A Happy Family.</Mark>
+              BCBA, RBT and Behavior Technician jobs <br className="hidden lg:block" />
+              <Mark className="text-brand-teal italic">in Irving, Texas.</Mark>
             </h1>
             <p className="text-body-main text-brand-sage font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Join a team that celebrates neurodiversity. We provide a calm, supportive environment where you can help children thrive while growing your own career.
+              Join a new, growing ABA center in Las Colinas where clinicians have time to do great work and families are true partners.
             </p>
             <div className="car-hero__stickers" aria-hidden="true">
               <span className="car-sticker car-sticker--0"><Smile strokeWidth={2} /></span>
@@ -286,7 +277,9 @@ export const Careers = () => {
             </div>
           </motion.div>
         </div>
+        </Live>
 
+        <Live>
         {/* Benefits Grid */}
         <div className="car-benefits grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 mb-12 lg:mb-16 relative z-10">
           {benefits.map((benefit, i) => (
@@ -307,7 +300,9 @@ export const Careers = () => {
             </motion.div>
           ))}
         </div>
+        </Live>
 
+        <Unapproved>
         {/* Culture & Values */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -347,15 +342,17 @@ export const Careers = () => {
             </div>
           </div>
         </motion.div>
+        </Unapproved>
 
 
 
+        <Live>
         {/* Job Openings */}
         <div className="car-jobs mb-12 lg:mb-16 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-7 lg:mb-9 gap-5 lg:gap-8">
             <div className="max-w-2xl">
               <h2 className="text-section font-kids font-bold text-brand-ink mb-3 leading-tight">Current Opportunities</h2>
-              <p className="text-brand-sage font-medium text-base lg:text-lg">Find your place in our growing family. We're looking for passionate individuals to join us in Irving, Allen, Austin, Dallas, Houston, and beyond.</p>
+              <p className="text-brand-sage font-medium text-base lg:text-lg">Find your place in our growing family. Open roles at our Las Colinas center in Irving. Bilingual (English and Spanish) applicants are encouraged to apply.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <button type="button" aria-pressed={locationFilter === 'all' && roleFilter === 'all'} onClick={() => { setLocationFilter('all'); setRoleFilter('all'); }} className={`car-filter px-5 py-2 rounded-full font-bold text-xs border transition-all ${locationFilter === 'all' && roleFilter === 'all' ? 'bg-brand-teal text-white border-brand-teal' : 'bg-white text-brand-teal border-brand-teal/5 hover:border-brand-teal'}`}>All Locations</button>
@@ -391,7 +388,7 @@ export const Careers = () => {
                 <div className="lg:max-w-2xl relative z-10">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
                     <h3 className="text-2xl font-kids font-bold text-brand-ink group-hover:text-brand-teal transition-colors duration-500">{job.title}</h3>
-                    <span className={`car-job__type px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest`}>{job.type}</span>
+                    <span className={`car-job__type px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest`}>{job.type}</span>
                   </div>
                   <p className="text-brand-sage font-medium mb-4 leading-relaxed">{job.description}</p>
                   <div className="flex gap-6 text-sm font-bold text-brand-sage font-kids">
@@ -411,7 +408,9 @@ export const Careers = () => {
             ))}
           </div>
         </div>
+        </Live>
 
+        <Unapproved>
         {/* Resume Drop */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -430,13 +429,14 @@ export const Careers = () => {
               <span className="car-resume__squiggle text-brand-peach italic">Career Path.</span>
             </h2>
             <p className="car-resume__text text-body-main mb-8 font-medium">
-              If you don't see a role that matches your expertise, we invite you to share your resume for future consideration within our sanctuaries.
+              If you don't see a role that matches your expertise, we invite you to share your resume for future roles at Auvia.
             </p>
             <a href="mailto:admin@auviatherapy.com?subject=Resume%20Submission" className="car-resume__btn inline-flex items-center justify-center gap-3 px-9 lg:px-11 py-3.5 rounded-full font-kids font-bold text-base lg:text-lg">
               Send Your Resume <Send strokeWidth={2} aria-hidden="true" size={18} />
             </a>
           </div>
         </motion.div>
+        </Unapproved>
       </div>
 
       {/* Apply Modal */}
@@ -485,7 +485,7 @@ export const Careers = () => {
                   <form aria-busy={isSubmitting} onSubmit={handleApplySubmit} className="space-y-5 overflow-y-auto pr-1 flex-1">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-1">
-                        <label htmlFor="careers-firstName" className="text-[10px] font-bold uppercase tracking-widest opacity-50">First Name</label>
+                        <label htmlFor="careers-firstName" className="text-xs font-bold uppercase tracking-widest opacity-50">First Name</label>
                         <input
                           type="text"
                           id="careers-firstName" autoComplete="given-name"
@@ -496,7 +496,7 @@ export const Careers = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label htmlFor="careers-lastName" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Last Name</label>
+                        <label htmlFor="careers-lastName" className="text-xs font-bold uppercase tracking-widest opacity-50">Last Name</label>
                         <input
                           type="text"
                           id="careers-lastName" autoComplete="family-name"
@@ -510,7 +510,7 @@ export const Careers = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-1">
-                        <label htmlFor="careers-email" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Email Address</label>
+                        <label htmlFor="careers-email" className="text-xs font-bold uppercase tracking-widest opacity-50">Email Address</label>
                         <input
                           type="email"
                           id="careers-email" autoComplete="email"
@@ -521,9 +521,10 @@ export const Careers = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label htmlFor="careers-phone" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Phone Number</label>
+                        <label htmlFor="careers-phone" className="text-xs font-bold uppercase tracking-widest opacity-50">Phone Number</label>
                         <input
                           type="tel"
+                          maxLength={20}
                           id="careers-phone" autoComplete="tel"
                           required
                           value={applyForm.phone}
@@ -534,7 +535,7 @@ export const Careers = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="careers-resumeUrl" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Resume Link (Google Drive, Dropbox, etc.)</label>
+                      <label htmlFor="careers-resumeUrl" className="text-xs font-bold uppercase tracking-widest opacity-50">Resume Link (Google Drive, Dropbox, etc.)</label>
                       <input
                         type="url"
                         id="careers-resumeUrl"
@@ -547,7 +548,7 @@ export const Careers = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="careers-message" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Message / Cover Note</label>
+                      <label htmlFor="careers-message" className="text-xs font-bold uppercase tracking-widest opacity-50">Message / Cover Note</label>
                       <textarea
                         rows={3}
                         id="careers-message"

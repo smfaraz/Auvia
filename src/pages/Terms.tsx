@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { FileText, Shield, AlertCircle, Phone, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 export const Terms = () => {
   const sections = [
@@ -59,12 +59,7 @@ export const Terms = () => {
 
   return (
     <div className="legal-page inner-public-page public-page pt-20 lg:pt-24 pb-20 lg:pb-32 bg-[#FCFAF7] min-h-screen overflow-x-hidden">
-      <SEO
-        title="Terms of Service | Auvia Behavior Centers"
-        description="Read the Terms of Service for Auvia Behavior Centers. Understand your rights, our policies on services, appointments, insurance billing, and HIPAA compliance."
-        keywords="auvia terms of service, aba therapy terms, auvia behavior centers policies, autism therapy terms"
-        canonicalUrl="https://auviatherapy.com/terms"
-      />
+      <Seo path="/terms" />
 
       {/* Background */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/15 top-[-5%] right-[-10%]" />
@@ -87,10 +82,6 @@ export const Terms = () => {
           <p className="text-lg text-brand-sage font-medium leading-relaxed">
             Last updated: January 1, 2026. Please read these terms carefully before using our website or services.
           </p>
-          <div className="legal-badge mt-6 inline-flex items-center gap-3 bg-brand-mint/20 px-5 py-3 rounded-2xl">
-            <Shield strokeWidth={1.75} aria-hidden="true" size={16} className="text-brand-teal" />
-            <span className="text-sm font-bold text-brand-teal">HIPAA Compliant · Licensed Professionals · Texas Regulated</span>
-          </div>
         </motion.div>
 
         <nav aria-label="On this page" className="legal-toc">

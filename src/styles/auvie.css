@@ -11,21 +11,21 @@
 .auvia-character__intro-title { border: 1px solid #dce8e0; background: #fbfaf6f5; }
 .auvie-chat-dialog { border: 1px solid #d5e5dd; border-radius: 28px; background: #fbfaf6; box-shadow: 0 20px 70px #19332f30; max-height: min(680px, calc(100dvh - 40px)); }
 .auvie-chat-dialog > div:first-child { padding: 22px 24px; }
-.auvie-chat-dialog > div:first-child h3 { font-size: 21px; letter-spacing: -.02em; }
-.auvie-chat-dialog > div:first-child p { color: #fff; opacity: .8; font-size: 10px; line-height: 1.5; letter-spacing: .08em; }
+.auvie-chat-dialog > div:first-child h3 { font-size: 21px; letter-spacing: 0; }
+.auvie-chat-dialog > div:first-child p { color: #fff; opacity: .8; font-size: 13px; line-height: 1.5; letter-spacing: .08em; }
 .auvie-chat-dialog button[aria-label='Close chat'] { width: 44px; height: 44px; flex-shrink: 0; }
 .auvie-chat-dialog > div:nth-child(2) { min-height: 0; background: #f5f8f4; padding: 24px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #a4bdb0 transparent; }
 .auvie-chat-dialog .text-body-normal { font-size: 14px; line-height: 1.7; }
 .auvie-chat-dialog p { overflow-wrap: anywhere; }
-.auvie-chat-dialog .text-\[9px\] { font-size: 11px; opacity: 1; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.auvie-chat-dialog .text-\[9px\] { font-size: 13px; opacity: 1; font-weight: 500; text-transform: none; letter-spacing: 0; }
 .auvie-chat__shortcuts { gap: 9px; }
-.auvie-chat__prompt { flex-basis: 100%; font-size: 12px; font-weight: 600; color: var(--color-brand-sage); margin: 0 0 4px; }
-.auvie-chat__shortcuts > a { width: calc(50% - 5px); min-height: 48px; padding: 10px 12px; border-radius: 14px; background: #fff; text-transform: none; font-size: 12px; letter-spacing: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; line-height: 1.4; transition: background-color 180ms, color 180ms; }
+.auvie-chat__prompt { flex-basis: 100%; font-size: 13px; font-weight: 600; color: var(--color-brand-sage); margin: 0 0 4px; }
+.auvie-chat__shortcuts > a { width: calc(50% - 5px); min-height: 48px; padding: 10px 12px; border-radius: 14px; background: #fff; text-transform: none; font-size: 13px; letter-spacing: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; line-height: 1.4; transition: background-color 180ms, color 180ms; }
 .auvie-chat__input { flex-wrap: wrap; gap: 8px; padding: 18px 20px; }
 .auvie-chat__input > div { width: 100%; }
 .auvie-chat__input input { min-height: 48px; padding-right: 60px; }
 .auvie-chat__input button[aria-label='Send question'] { width: 44px; height: 44px; right: 4px; border-radius: 12px; }
-.auvie-chat__input > p { margin: 0; font-size: 11px; color: var(--color-brand-sage); line-height: 1.5; }
+.auvie-chat__input > p { margin: 0; font-size: 13px; color: var(--color-brand-sage); line-height: 1.5; }
 .auvie-chat__input input:disabled { color: #526963; background: #f2f5f1; opacity: 1; cursor: not-allowed; }
 .auvie-chat__input button:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
 @media (max-width: 640px) {
@@ -44,7 +44,7 @@
 @media (max-width: 640px) {
   .auvia-character:not([data-intro='true']) { width: 68px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
   .auvia-character:not([data-intro='true']) .auvia-character__stage { height: 72px; }
-  .auvia-character:not([data-intro='true']) .auvia-character__actions button { min-height: 44px; padding: 8px 12px; font-size: 12px; gap: 5px; }
+  .auvia-character:not([data-intro='true']) .auvia-character__actions button { min-height: 44px; padding: 8px 12px; font-size: 13px; gap: 5px; }
   .auvia-character:not([data-intro='true']) .auvia-character__actions svg { width: 13px; height: 13px; }
 }
 /* Auvie's "looking for something?" bubble: appears five seconds into a page with that page's shortcuts. */
@@ -100,7 +100,7 @@ button.auvia-character__care { width: 100%; background: none; border: 0; cursor:
   background: rgba(45, 106, 93, 0.12);
   color: var(--color-brand-teal);
   border: 1px solid rgba(45, 106, 93, 0.25);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   transition: background-color .15s, transform .15s, color .15s;

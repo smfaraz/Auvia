@@ -50,7 +50,7 @@
 .auvia-menu-toggle { width: 44px; height: 44px; border-radius: 12px; background: #eaf4ee; }
 .auvia-mobile-panel { border-radius: 24px 0 0 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
 .auvia-mobile-panel > div:first-child { margin-top: 8px; margin-bottom: 20px; }
-.auvia-menu-caption { margin-top: 5px; color: #61776f; font-size: 12px; }
+.auvia-menu-caption { margin-top: 5px; color: #61776f; font-size: 13px; }
 .auvia-mobile-panel :is(a, button) { min-height: 44px; }
 .auvia-mobile-panel a { font-family: var(--font-sans); font-size: 17px; line-height: 1.45; font-weight: 600; }
 .auvia-mobile-panel a:hover { background-color: #eff6f2; }
@@ -59,7 +59,7 @@
 .auvia-mobile-panel .auvia-submenu-toggle:hover,
 .auvia-mobile-panel .auvia-submenu-toggle[aria-expanded="true"] { background: #e7f2ec; }
 .auvia-mobile-link { flex: 1; border-radius: 12px; }
-.auvia-menu-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; color: #61776f; font-size: 12px; }
+.auvia-menu-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px; color: #61776f; font-size: 13px; }
 .auvia-menu-note svg { color: #b8846c; flex-shrink: 0; }
 .auvia-scroll-top { min-width: 44px; min-height: 44px; box-shadow: 0 6px 20px rgba(33, 67, 62, .16); }
 @media (prefers-reduced-motion: reduce) {

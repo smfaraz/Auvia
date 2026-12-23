@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useId } from 'react';
+import { Live, Unapproved } from '../site/review';
+import { LeadForm } from '../site/LeadForm';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'motion/react';
+import { Collapse } from '../components/Collapse';
 import {
   ArrowRight, Heart, Users, ChevronDown,
   ShieldCheck, Zap, FileText, Activity, HeartHandshake,
@@ -8,7 +11,8 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { REVIEW_MODE } from '../lib/review';
 import { DevelopmentalTimeline } from '../components/DevelopmentalTimeline';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
+import { AuvieSpot } from '../components/auvie/Auvie';
 import '../styles/home.css';
 
 // Define the FAQItem component with proper prop types
@@ -47,24 +51,13 @@ const FAQItem = ({ faq, variants }: { key?: number; faq: { q: string; a: string 
         </motion.div>
       </button>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
-            id={answerId}
-            className="overflow-hidden"
-          >
+      <Collapse open={isOpen} id={answerId}>
             <div className="px-8 pb-8 text-brand-sage text-lg leading-relaxed max-w-3xl">
               <div className="pt-4 border-t border-gray-50">
                 {faq.a}
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </Collapse>
     </motion.div>
   );
 };
@@ -85,7 +78,15 @@ const Marker = ({ children, className = '', tone = 'sun' }: { children: React.Re
   );
 };
 
-const insurers = ['BCBS TX', 'Aetna', 'Cigna', 'United Healthcare', 'Wellpoint'];
+const insurers = ['Texas Medicaid', 'BCBS Medicaid', 'BCBS', 'Aetna', 'Curative'];
+
+const homeFaqs = [
+  { q: 'What ages do you serve?', a: 'In-clinic ABA from 18 months to 10 years and in-home ABA from 18 months to 16 years. Social skills practice with peers is part of our in-clinic sessions.' },
+  { q: 'Do you accept Medicaid?', a: 'Yes. We accept Texas Medicaid and BCBS Medicaid, as well as BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process.' },
+  { q: 'Does my child need a diagnosis first?', a: 'Most insurance plans require an autism diagnosis before ABA starts. If your child does not have one, we can share diagnosis resources near Irving.' },
+  { q: 'Is there a waitlist?', a: 'Not right now. Once we check your benefits and your insurance approves your child’s plan, therapy can begin.' },
+  { q: 'How do I get started?', a: 'Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days, checks your insurance and sets up a tour.' },
+];
 
 export const Home = () => {
   const navigate = useNavigate();
@@ -167,6 +168,7 @@ export const Home = () => {
       ]);
       await addDoc(collection(db, 'leads'), {
         ...interestForm,
+        smsConsent: Boolean(interestForm.consent),
         status: 'new',
         source: 'home_interest_form',
         createdAt: serverTimestamp(),
@@ -245,12 +247,10 @@ export const Home = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="home-page bg-[#FCFAF7] selection:bg-brand-teal/20 text-brand-ink font-sans">
-      <SEO 
-        title="Auvia Behavior Centers | ABA Therapy for Autism"
-        description="Compassionate, evidence-based ABA therapy for children with autism. Fast access to care, diagnostic support, and in-network insurance coverage in Texas and beyond."
-        keywords="ABA therapy, autism treatment, autism diagnosis, BCBA, autism centers, early intervention, Auvia"
-        canonicalUrl="https://auviatherapy.com/"
-      />
+      <Live>
+      <Seo path="/" />
+      </Live>
+      <Live first>
       <section className="home-hero">
         <div className="home-hero__inner">
           <motion.div
@@ -259,38 +259,23 @@ export const Home = () => {
             transition={transitionSettings}
             className="home-hero__copy"
           >
-            <h1 aria-label="Helping every child discover they can learn, smile, achieve, grow, and thrive" className="font-kids font-semibold tracking-tight text-brand-ink">
-              Helping every child <br />
-              discover they{" "}
-              <span className="home-cycling-word text-brand-teal" aria-hidden="true">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={words[activeWord]}
-                    aria-hidden="true"
-                    initial={{ y: "100%", opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: "-100%", opacity: 0 }}
-                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    can {words[activeWord]}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
+            <h1 className="font-kids font-semibold tracking-tight text-brand-ink">
+              ABA therapy in Irving that starts with <span className="text-brand-teal">one simple call</span>
             </h1>
 
             <p className="home-hero__lead">
-              Helping children build confidence, communication, and lifelong skills through compassionate, evidence-based ABA therapy.
+              Auvia Behavior Centers is an ABA therapy center in Las Colinas, Irving for children with autism from 18 months to 16 years. Our BCBAs and therapists build a plan around your child’s strengths, and we coach you along the way so progress continues at home. Medicaid welcome. No waitlist right now. Se habla español.
             </p>
             <div className="home-hero__actions">
               <button type="button" onClick={goToInterestForm} className="btn-friendly-primary">
-                Start interest form <ArrowRight size={18} />
+                Start here <ArrowRight size={18} />
               </button>
-              <Link to="/locations" className="btn-friendly-outline">
-                <MapPin size={18} /> Find a center
+              <Link to="/irving-aba-center" className="btn-friendly-outline">
+                <MapPin size={18} /> Book a tour
               </Link>
             </div>
             <a href="tel:+19457581087" className="home-hero__call">
-              <Phone size={16} /> (945) 758-1087
+              <Phone size={16} /> Call (945) 758-1087
             </a>
           </motion.div>
 
@@ -304,7 +289,7 @@ export const Home = () => {
               <source srcSet="/images/hero-main.webp" type="image/webp" />
               <img
                 src="/images/hero-main.webp"
-                alt="Auvia Behavior Centers Clinical Sanctuary"
+                alt="Auvia Behavior Centers in Las Colinas, Irving"
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
@@ -312,17 +297,20 @@ export const Home = () => {
                 height={650}
               />
             </picture>
+            <AuvieSpot pose="wave" size={170} className="home-hero__auvie" />
             <div className="home-hero__badge">
               <span><Zap size={18} fill="currentColor" /></span>
-              Immediate Access to Care
+              No waitlist right now
             </div>
           </motion.div>
         </div>
       </section>
+      </Live>
+      <Live>
       {/* Insurance Trust Bar */}
       <section className="home-insurance py-16 bg-[#FCFAF7] border-y border-brand-teal/5">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-label-custom text-brand-sage uppercase tracking-[0.3em] mb-10">Trusted & Accepted By</p>
+          <p className="text-center text-label-custom text-brand-sage uppercase tracking-[0.3em] mb-10">Medicaid and BCBS Medicaid welcome</p>
         </div>
         <div className="home-marquee">
           <ul className="home-marquee__track">
@@ -341,15 +329,17 @@ export const Home = () => {
             transition={{ duration: 0.4 }}
             className="home-insurance__all"
           >
-            <Link to="/insurance-financial-assistance">
-              <span className="text-brand-teal font-bold text-body-normal-normal hover:underline">+ View All Accepted Plans</span>
+            <Link to="/insurance">
+              <span className="text-brand-teal font-bold text-body-normal-normal hover:underline">+ See all plans we accept</span>
             </Link>
           </motion.div>
           <p className="text-center text-xs text-brand-sage/70 font-medium mt-4 max-w-2xl mx-auto">
-            We work with many major commercial insurance plans and Medicaid. Coverage varies by plan, employer, location, and medical necessity criteria.
+            No waitlist right now · Se habla español · 3100 Premier Dr, Suite 208, Irving
           </p>
         </div>
       </section>
+      </Live>
+      <Live>
       {/* Why families choose Auvia */}
       <section className="home-benefits py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -359,9 +349,9 @@ export const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">Why Families Choose <Marker className="text-brand-teal">Auvia</Marker></h2>
+            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">Why Irving families choose <Marker className="text-brand-teal">Auvia</Marker></h2>
             <p className="text-body-normal-normal-main text-brand-sage max-w-3xl mx-auto">
-              We believe families deserve clear, trustworthy information about how ABA therapy can make a meaningful difference in their children's lives.
+              Medicaid welcome. No waitlist right now. Se habla español.
             </p>
           </motion.div>
 
@@ -384,15 +374,15 @@ export const Home = () => {
               <div className="w-14 h-14 bg-brand-mint/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <Zap size={28} fill="currentColor" />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Immediate Access to Care</h3>
+              <h3 className="text-small-heading font-kids font-bold mb-4">A calm, welcoming center in Las Colinas</h3>
               <p className="text-brand-sage mb-6 font-medium text-body-normal-normal-sm">
-                Early support can help children build important skills and give families practical tools for everyday life. With convenient centers, we help your child get started promptly.
+                Close to SH-114, open Monday to Friday, 8 AM to 4:30 PM.
               </p>
               <button
-                onClick={() => navigate('/locations')}
+                onClick={() => navigate('/irving-aba-center')}
                 className="bg-brand-teal text-white w-full py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-brand-teal-light transition-colors text-body-normal-normal-sm shadow-md"
               >
-                Find an ABA center <ArrowRight size={18} />
+                Book a tour of the Irving center <ArrowRight size={18} />
               </button>
               <span className="home-tile__photo" aria-hidden="true">
                 <img src="/images/kids-hero.webp" alt="" loading="lazy" decoding="async" />
@@ -403,42 +393,42 @@ export const Home = () => {
               <div className="w-14 h-14 bg-brand-peach/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <ShieldCheck size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Diagnostic Support</h3>
-              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">You don't have to wait for answers. If your child has many of the early signs of autism, we can help them get evaluated.</p>
-              <button onClick={() => navigate('/what-is-autism')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">Explore Diagnostic Resources <ArrowRight size={18} /></button>
+              <h3 className="text-small-heading font-kids font-bold mb-4">Parents are part of the team</h3>
+              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">BCBA parent coaching in every plan, so you have strategies for real life at home.</p>
+              <button onClick={() => navigate('/aba-therapy')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">Parent coaching <ArrowRight size={18} /></button>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(-1)} className="home-tile home-tile--grape p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-lavender/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <FileText size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Insurance Made Simple</h3>
-              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">We accept most major plans, guide families through paperwork, and can provide financial assistance for out-of-pocket expenses.</p>
-              <button onClick={() => navigate('/insurance-financial-assistance')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">Learn About Insurance & Financing <ArrowRight size={18} /></button>
+              <h3 className="text-small-heading font-kids font-bold mb-4">Medicaid families welcome</h3>
+              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">We <Link to="/insurance" className="text-brand-teal underline underline-offset-4">accept Texas Medicaid</Link> and BCBS Medicaid, plus major commercial plans.</p>
+              <button onClick={() => navigate('/insurance')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">See plans we accept <ArrowRight size={18} /></button>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(1)} className="home-tile home-tile--leaf p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-mint/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <Activity size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Coordinated Care</h3>
-              <p className="text-brand-sage text-body-normal-normal-sm">We collaborate with your child's speech, occupational, feeding, and physical therapists to provide sessions directly in our centers. This allows your child to access other services in a familiar environment.</p>
+              <h3 className="text-small-heading font-kids font-bold mb-4">Your child’s other therapists are welcome</h3>
+              <p className="text-brand-sage text-body-normal-normal-sm">Already seeing a speech or occupational therapist? They can hold their sessions at our center, so your child’s care stays in one familiar place.</p>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(-1)} className="home-tile home-tile--sky p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-peach/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <Users size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Family Guidance</h3>
-              <p className="text-brand-sage text-body-normal-normal-sm">Parents and caregivers play an important role. Every care plan includes twice-a-month sessions led by a BCBA, giving parents practical strategies for daily routines at home.</p>
+              <h3 className="text-small-heading font-kids font-bold mb-4">Care for older kids too</h3>
+              <p className="text-brand-sage text-body-normal-normal-sm">In-home therapy up to age 16.</p>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(0.4)} className="home-tile home-tile--banner p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-lavender/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <HeartHandshake size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Compassionate Support</h3>
-              <p className="text-brand-sage text-body-normal-normal-sm">Personalized ABA therapy designed to support meaningful progress for every child and family.</p>
+              <h3 className="text-small-heading font-kids font-bold mb-4">Se habla español</h3>
+              <p className="text-brand-sage text-body-normal-normal-sm">Call or fill out a short form, in English or Spanish.</p>
             </motion.div>
           </motion.div>
 
@@ -449,7 +439,9 @@ export const Home = () => {
           </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* Diagnostic Next Steps Section */}
       <section className="home-next-steps py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -459,8 +451,8 @@ export const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-24"
           >
-            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">I think my child has autism. <br /> <Marker tone="coral" className="text-brand-sage italic">What should I do next?</Marker></h2>
-            <p className="text-body-normal-normal-main font-medium text-brand-sage">Not sure where to begin? Here are the next steps based on your child's current diagnostic status.</p>
+            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">Starting is <Marker tone="coral" className="text-brand-sage italic">simpler than you think</Marker></h2>
+            <p className="text-body-normal-normal-main font-medium text-brand-sage">Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days.</p>
           </motion.div>
 
           <svg className="home-fork" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -477,29 +469,29 @@ export const Home = () => {
               className="home-step home-step--sun p-12 rounded-[60px] bg-[#FCFAF7] border border-brand-teal/10 flex flex-col h-full"
             >
               <div className="home-bubble inline-flex items-center gap-3 text-brand-teal font-bold mb-8 text-small-heading">
-                <Search size={24} /> My child does not have an autism diagnosis.
+                <Search size={24} /> No diagnosis yet? Start here too.
               </div>
 
               <div className="flex-1 space-y-10">
                 <div>
-                  <h4 className="font-bold text-brand-ink mb-4 flex items-center gap-2 text-small-heading"><Stethoscope className="text-brand-teal" /> Access Diagnostic Resources</h4>
+                  <h4 className="font-bold text-brand-ink mb-4 flex items-center gap-2 text-small-heading"><Stethoscope className="text-brand-teal" /> Diagnosis resources near Irving</h4>
                   <p className="text-brand-sage text-body-normal-normal-main">
-                    We will help to connect you to resources to get your child evaluated and get a diagnosis report. Obtaining a clinical diagnosis is the first step toward accessing essential ABA therapy services.
+                    If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask.
                   </p>
                 </div>
 
                 <div className="p-8 bg-brand-peach/5 rounded-3xl border-2 border-dashed border-brand-peach/20">
                   <p className="text-brand-sage font-medium italic text-body-normal-normal">
-                    Autism diagnosis involves a comprehensive clinical evaluation. Depending on individual circumstances, clinicians may use standardized assessment tools such as the ADOS-2 as part of the evaluation.
+                    Most insurance plans need an autism diagnosis before ABA therapy.
                   </p>
                 </div>
               </div>
 
               <button
-                onClick={() => navigate('/what-is-autism')}
+                onClick={() => navigate('/autism-diagnosis')}
                 className="w-full py-5 bg-white border-2 border-brand-teal text-brand-teal rounded-3xl font-kids font-bold text-small-heading hover:bg-brand-teal hover:text-white transition-all"
               >
-                Explore diagnostic support
+                Getting an autism diagnosis
               </button>
             </motion.div>
 
@@ -516,26 +508,28 @@ export const Home = () => {
               </div>
 
               <div className="flex-1 space-y-8">
-                <p className="text-white/90 text-body-normal-normal-main">
-                  To connect with us, fill out our online interest form. A teammate from a nearby center will contact you to learn more about your family and confirm your insurance coverage. We will then schedule your center tour.
-                </p>
-                <p className="p-6 bg-white/10 rounded-3xl border border-white/20 font-medium italic text-body-normal-normal">
-                  Early support can help children develop communication, social engagement, and lifelong independence. Auvia offers personalized care to help your family thrive.
-                </p>
+                <ol className="text-white/90 text-body-normal-normal-main space-y-3 list-decimal pl-5">
+                  <li><strong>Tell us about your child.</strong> Call or fill out a short form, in English or Spanish.</li>
+                  <li><strong>We check your insurance.</strong> We contact your plan, explain your benefits and request authorization for you.</li>
+                  <li><strong>Meet us.</strong> Tour the center and meet a BCBA, who completes your child’s assessment.</li>
+                  <li><strong>Begin care.</strong> Your child starts therapy once your plan approves it.</li>
+                </ol>
               </div>
 
               <button
                 onClick={goToInterestForm}
                 className="w-full py-6 bg-white text-brand-teal rounded-3xl font-kids font-bold text-small-heading hover:bg-brand-peach hover:text-white hover:scale-[1.02] active:scale-95 transition-all shadow-lg mt-10"
               >
-                Start interest form
+                Start here
               </button>
               <span className="home-shape home-shape--flower home-step__flower" aria-hidden="true" />
             </motion.div>
           </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* Interest Form Section */}
       <section
         id="interest-form"
@@ -553,16 +547,17 @@ export const Home = () => {
               className="home-interest__intro"
             >
               <h2 className="text-section font-kids font-bold text-brand-ink mb-4 tracking-tight">
-                Help your child <Marker>thrive</Marker> <br /> with ABA therapy.
+                Ready <Marker>when you are</Marker>.
               </h2>
               <p className="text-body-normal-normal-main text-brand-sage font-medium">
-                Complete our online interest form to get matched with a center. We will be in touch soon!
+                Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days.
               </p>
 
               <ol className="home-interest__steps">
-                <li><span>1</span>Fill out our online interest form.</li>
-                <li><span>2</span>A teammate from a nearby center will contact you to learn more about your family and confirm your insurance coverage.</li>
-                <li><span>3</span>We will then schedule your center tour.</li>
+                <li><span>1</span>Tell us about your child. Call or fill out a short form, in English or Spanish.</li>
+                <li><span>2</span>We check your insurance. We contact your plan, explain your benefits and request authorization for you.</li>
+                <li><span>3</span>Meet us. Tour the center and meet a BCBA, who completes your child’s assessment.</li>
+                <li><span>4</span>Begin care. Your child starts therapy once your plan approves it.</li>
               </ol>
 
               <div className="home-interest__meta">
@@ -577,131 +572,14 @@ export const Home = () => {
               viewport={{ once: true }}
               className="bg-white p-6 sm:p-10 rounded-[32px] sm:rounded-[48px] shadow-2xl border border-brand-teal/5"
             >
-              <AnimatePresence mode="wait">
-                {formSubmitted ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-16"
-                  >
-                    <div className="w-20 h-20 bg-brand-mint text-brand-teal rounded-full flex items-center justify-center mx-auto mb-8">
-                      <CheckCircle2 size={48} />
-                    </div>
-                    <h3 className="text-section font-kids font-bold text-brand-ink mb-4">Thank You!</h3>
-                    <p className="text-brand-sage font-medium text-body-normal-normal mb-8">A team member from your nearest center will contact you within 24 hours.</p>
-                    <button
-                      onClick={() => setFormSubmitted(false)}
-                      className="btn-friendly-outline"
-                    >
-                      Submit Another
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 md:space-y-5" onSubmit={handleInterestFormSubmit}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label htmlFor="home-firstName" className="text-label-custom text-brand-ink ml-1">Parent/Guardian First Name<span className="text-red-500">*</span></label>
-                        <input type="text" autoComplete="given-name" id="home-firstName" name="firstName" value={interestForm.firstName} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="home-lastName" className="text-label-custom text-brand-ink ml-1">Parent/Guardian Last Name<span className="text-red-500">*</span></label>
-                        <input type="text" autoComplete="family-name" id="home-lastName" name="lastName" value={interestForm.lastName} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label htmlFor="home-email" className="text-label-custom text-brand-ink ml-1">Email<span className="text-red-500">*</span></label>
-                        <input type="email" autoComplete="email" id="home-email" name="email" value={interestForm.email} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="home-phone" className="text-label-custom text-brand-ink ml-1">Phone number<span className="text-red-500">*</span></label>
-                        <input type="tel" autoComplete="tel" id="home-phone" name="phone" value={interestForm.phone} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label htmlFor="home-childDob" className="text-label-custom text-brand-ink ml-1">Child's Date of Birth</label>
-                        <input type="date" id="home-childDob" name="childDob" value={interestForm.childDob} onChange={handleInterestChange} className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="home-childName" className="text-label-custom text-brand-ink ml-1">Child's First Name</label>
-                        <input type="text" id="home-childName" name="childName" value={interestForm.childName} onChange={handleInterestChange} className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label htmlFor="home-insuranceProvider" className="text-label-custom text-brand-ink ml-1">Current Insurance Provider<span className="text-red-500">*</span></label>
-                        <select id="home-insuranceProvider" name="insuranceProvider" value={interestForm.insuranceProvider} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none appearance-none cursor-pointer text-body-normal-normal">
-                          <option value="">Please Select</option>
-                          <option value="BCBS TX">BCBS TX</option>
-                          <option value="AETNA COMMERCIAL">Aetna Commercial</option>
-                          <option value="CIGNA">Cigna</option>
-                          <option value="UNITED HEALTHCARE">UnitedHealthcare</option>
-                          <option value="WELLPOINT MEDICAID">Wellpoint Medicaid</option>
-                          <option value="AETNA MEDICAID">Aetna Medicaid</option>
-                          <option value="SUPERIOR HEALTH">Superior Health</option>
-                          <option value="MOLINA">Molina Healthcare</option>
-                          <option value="CARELON">Carelon</option>
-                          <option value="TRICARE">TRICARE</option>
-                        </select>
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="home-zip" className="text-label-custom text-brand-ink ml-1">Zip code<span className="text-red-500">*</span></label>
-                        <input type="text" autoComplete="postal-code" inputMode="numeric" id="home-zip" name="zip" value={interestForm.zip} onChange={handleInterestChange} required placeholder="ex: 73301" className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label htmlFor="home-center" className="text-label-custom text-brand-ink ml-1">Find Nearby Centers<span className="text-red-500">*</span></label>
-                      <select id="home-center" name="center" value={interestForm.center} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none appearance-none cursor-pointer text-body-normal-normal">
-                        <option value="">Please Select</option>
-                        <option value="irving">Irving, TX (Open)</option>
-                        <option value="allen">Allen, TX (Upcoming)</option>
-                        <option value="austin">Austin, TX (Upcoming)</option>
-                        <option value="dallas">Dallas, TX (Upcoming)</option>
-                        <option value="houston">Houston, TX (Upcoming)</option>
-                      </select>
-                    </div>
-
-                    <div className="flex gap-4 items-start bg-brand-mint/5 p-4 rounded-2xl border border-brand-teal/10">
-                      <input
-                        type="checkbox"
-                        id="home-consent"
-                        name="consent"
-                        checked={interestForm.consent}
-                        onChange={handleInterestChange}
-                        className="mt-1.5 accent-brand-teal h-5 w-5 shrink-0 cursor-pointer"
-                      />
-                      <label htmlFor="home-consent" className="text-small text-brand-sage leading-relaxed cursor-pointer">
-                        By checking the box, and submitting this form, you consent to receive text messages (SMS) regarding, but not limited to answering your questions, providing follow-up, and general communication from Auvia Behavior Centers. Consent is not a condition of receiving services. Message frequency may vary. Message and data rates may apply. You can reply STOP to opt out of further messaging, reply HELP for assistance, or call (945) 758-1087. Please see our <Link to="/privacy" className="text-brand-teal underline">Privacy Policy</Link> for details.
-                      </label>
-                    </div>
-
-                    {formError && (
-                      <p role="alert" className="form-error">
-                        We couldn't send your form. Your answers are still here. Try again, or call (945) 758-1087.
-                      </p>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={formSubmitting}
-                      className={`w-full py-5 bg-brand-teal text-white rounded-2xl font-kids font-bold text-small-heading hover:bg-[#3d7a6f] transition-all transform active:scale-95 shadow-xl ${formSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
-                    >
-                      {formSubmitting ? 'Submitting...' : 'Submit Interest Form'}
-                    </button>
-                  </motion.form>
-                )}
-              </AnimatePresence>
+              <LeadForm lang="en" id="start-form" headingLevel={3} bare />
             </motion.div>
           </div>
         </div>
       </section>
+      </Live>
 
+      <Unapproved>
       {/* Developmental Timeline */}
       <section className="home-development pt-8 pb-16 md:pt-12 md:pb-20 bg-white">
         <span className="home-shape home-shape--flower home-development__flower" aria-hidden="true" />
@@ -710,8 +588,10 @@ export const Home = () => {
           <DevelopmentalTimeline />
         </div>
       </section>
+      </Unapproved>
 
 
+      <Live>
       {/* Evidence-based ABA Section */}
       <section className="home-evidence py-16 bg-[#FCFAF7]">
         <div className="max-w-7xl mx-auto px-6">
@@ -723,18 +603,24 @@ export const Home = () => {
               transition={{ duration: 0.45 }}
             >
               <h2 className="text-section font-kids font-bold text-brand-ink mb-8">
-                Evidence-based <Marker className="text-brand-teal">ABA therapy</Marker> <br /> that works for your family
+                Care that fits your child <br /> and <Marker className="text-brand-teal">your family</Marker>
               </h2>
               <div className="space-y-6 text-body-normal-normal-main text-brand-sage">
                 <p>
-                  ABA therapy uses behavioral principles and positive reinforcement to help children diagnosed with autism develop new skills and make positive changes in their lives.
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/in-clinic" className="text-brand-teal underline underline-offset-4">In-clinic ABA</Link> (18 months to 10 years):</strong> one-on-one play-based therapy in our Las Colinas center.
                 </p>
                 <p>
-                  Children work closely with a dedicated team of Board Certified Behavior Analysts® (BCBAs®) and Registered Behavior Technicians® (RBTs®). Treatment is highly personalized and delivered through one-on-one, compassionate care.
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/in-home" className="text-brand-teal underline underline-offset-4">In-home ABA</Link> (18 months to 16 years):</strong> therapy in your home, built into real routines like meals and bedtime.
+                </p>
+                <p>
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/daily-living-skills" className="text-brand-teal underline underline-offset-4">Daily living skills</Link>:</strong> potty training, dressing, hygiene and bedtime routines.
+                </p>
+                <p>
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/parent-coaching" className="text-brand-teal underline underline-offset-4">Parent coaching</Link>:</strong> a BCBA coaches you as part of every plan, on a schedule set at the assessment. We welcome <Link to="/areas-we-serve" className="text-brand-teal underline underline-offset-4">families from Coppell, Farmers Branch and nearby cities</Link>.
                 </p>
               </div>
-              <Link to="/what-is-aba" className="mt-10 group flex items-center gap-3 text-brand-teal font-kids font-bold text-h3">
-                Learn more about ABA at Auvia
+              <Link to="/aba-therapy" className="mt-10 group flex items-center gap-3 text-brand-teal font-kids font-bold text-h3">
+                Explore our ABA programs
                 <span className="w-12 h-12 rounded-full border-2 border-brand-teal flex items-center justify-center group-hover:bg-brand-teal group-hover:text-white transition-all">
                   <ArrowRight />
                 </span>
@@ -757,16 +643,19 @@ export const Home = () => {
                 <img src="/images/autism-therapy.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div className="home-image-caption absolute -bottom-10 -left-10 bg-brand-peach p-8 rounded-[40px] text-white shadow-xl max-w-xs rotate-3">
-                <p className="font-kids font-bold text-body-normal-normal-main italic">"Compassionate care that prioritizes your child's unique journey."</p>
+                <p className="font-kids font-bold text-body-normal-normal-main italic">Say “Ooo” to new discoveries!</p>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* FAQs */}
-      {faqs.length > 0 && <section className="home-faq-section py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-6">
+      <section className="home-faq-section py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-6 relative">
+          <AuvieSpot pose="book" size={150} className="auvie-spot--perch" />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -774,9 +663,9 @@ export const Home = () => {
             className="flex justify-between items-end mb-16"
           >
             <div>
-              <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Frequently asked questions</h2>
-              <Link to="/what-is-aba" className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-main">
-                View all FAQs <ArrowRight size={20} />
+              <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Questions parents ask us</h2>
+              <Link to="/faq" className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-main">
+                See all questions <ArrowRight size={20} />
               </Link>
             </div>
           </motion.div>
@@ -788,13 +677,15 @@ export const Home = () => {
             viewport={{ once: true }}
             className="space-y-6"
           >
-            {faqs.map((faq, i) => (
+            {homeFaqs.map((faq, i) => (
               <FAQItem key={i} faq={faq} variants={itemVariants} />
             ))}
           </motion.div>
         </div>
-      </section>}
+      </section>
+      </Live>
 
+      <Unapproved>
       {/* Newsletter Section */}
       <section className="home-newsletter py-8 md:pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -867,6 +758,7 @@ export const Home = () => {
           </motion.div>
         </div>
       </section>
+      </Unapproved>
 
     </div>
     </MotionConfig>

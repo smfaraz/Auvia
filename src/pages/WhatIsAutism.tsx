@@ -1,12 +1,14 @@
 import '../styles/pages.css';
+import { Live, Unapproved } from '../site/review';
 import React, { useState } from 'react';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
+import { Collapse } from '../components/Collapse';
 import {
   ChevronDown, ArrowRight, CheckCircle2,
   Users, Activity, ShieldCheck, Heart, Star, Phone, Sparkles, Brain, MessageCircle, Eye, Compass, Stethoscope, Layers, Lightbulb
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -74,84 +76,52 @@ export const WhatIsAutism = () => {
 
   const faqData = [
     {
-      question: "What is Autism Spectrum Disorder (ASD)?",
-      answer: "Autism Spectrum Disorder is a neurodevelopmental variation characterized by differences in social communication, sensory processing, and behavioral patterns. It is called a 'spectrum' because each individual presents with a unique combination of strengths, learning styles, and support requirements."
+      question: "How common is autism?",
+      answer: "The CDC estimates that about 1 in 31 eight-year-olds in its monitoring communities were identified with autism in 2022. Autism occurs in all racial, ethnic and income groups."
     },
     {
-      question: "What are the earliest signs of autism in young children?",
-      answer: "Early signs often emerge between 12 and 24 months. Common indicators include inconsistent response to their name, delays in spoken language, reduced pointing or showing objects (joint attention), sensory sensitivities, and repetitive motor movements or intense interest in specific objects."
+      question: "At what age can autism be identified?",
+      answer: "Signs can appear before age 2, and pediatricians screen at 18 and 24 months. Some children are identified later, often when school brings new social demands."
     },
     {
-      question: "How is autism formally diagnosed?",
-      answer: "A formal medical diagnosis is conducted by a qualified clinician—such as a developmental pediatrician, child psychologist, or pediatric neurologist. The gold-standard assessment typically includes the ADOS-2 (Autism Diagnostic Observation Schedule) alongside clinical developmental interviews and cognitive evaluations."
+      question: "What should I do if I am worried?",
+      answer: "Talk with your pediatrician, ask for a screening and, if needed, a referral for an evaluation. You can also call us; we can share diagnosis resources near Irving."
     },
     {
-      question: "What is the difference between an educational classification and a medical diagnosis?",
-      answer: "An educational classification is determined by a school district to qualify a child for special education services (IEP) in the classroom. A medical diagnosis is made by a licensed healthcare provider and is required by commercial health insurance and Medicaid to access specialized medical therapies such as ABA."
+      question: "Does a school evaluation count as a diagnosis for ABA?",
+      answer: "No. For children 3 and older, your school district can evaluate your child for special education services. A school evaluation is for school services; insurance plans do not accept it as the autism diagnosis needed for ABA therapy."
     },
     {
-      question: "Why is early intervention so important?",
-      answer: "During early childhood (ages 18 months to 6 years), the brain exhibits high neuroplasticity. Early, compassionate intervention helps build foundational communication, emotional regulation, and daily living skills that promote lifelong independence and confidence."
+      question: "How can ABA therapy help?",
+      answer: "ABA therapy helps children build communication, social, play and daily living skills in small steps, planned around their strengths and your family’s goals. Auvia provides ABA in Las Colinas, Irving, for children 18 months to 16 years."
     }
   ];
 
   return (
     <MotionConfig reducedMotion="user">
     <div className="lp inner-public-page public-page bg-brand-cream selection:bg-brand-teal/20 text-brand-ink font-sans overflow-x-hidden">
-      <SEO
-        title="Understanding Autism Spectrum Disorder (ASD) | Auvia"
-        description="A clinical and parent guide to Autism Spectrum Disorder (ASD). Learn about DSM-5 diagnostic criteria, early developmental signs, sensory profiles, and diagnostic evaluation pathways."
-        keywords="understanding autism, ASD traits, autism milestones, autism spectrum disorder, DSM-5 autism criteria, ADOS-2 diagnosis, pediatric autism support"
-        canonicalUrl="https://auviatherapy.com/what-is-autism"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "MedicalWebPage",
-          "name": "Understanding Autism Spectrum Disorder (ASD) & Care",
-          "description": "Learn about autism spectrum disorder, common traits, early milestones, and how specialized autism therapy can help your child grow.",
-          "author": {
-            "@type": "Person",
-            "name": "Sarah Jenkins, MS, BCBA-D",
-            "jobTitle": "Board Certified Behavior Analyst"
-          },
-          "lastReviewed": "2026-07-09",
-          "reviewedBy": {
-            "@type": "Person",
-            "name": "Sarah Jenkins, MS, BCBA-D",
-            "jobTitle": "Board Certified Behavior Analyst"
-          },
-          "mainEntity": {
-            "@type": "MedicalCondition",
-            "name": "Autism Spectrum Disorder",
-            "possibleTreatment": [
-              {
-                "@type": "MedicalTherapy",
-                "name": "Applied Behavior Analysis (ABA)"
-              }
-            ]
-          }
-        }}
-      />
+      <Live>
+      <Seo path="/what-is-autism" />
+      </Live>
 
+      <Live first>
       {/* 1. HERO SECTION */}
       <section className="lp-hero relative px-6 lg:px-12">
         <div className="lp-hero__grid max-w-7xl mx-auto w-full relative z-20 grid lg:grid-cols-[1.15fr_.85fr] gap-10 lg:gap-16">
           <div>
             <motion.div initial="hidden" animate="visible" variants={stagger}>
               <motion.div variants={fadeInUp} className="route-title-block">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/90 border border-brand-teal/20 rounded-full text-[11px] font-extrabold text-brand-ink uppercase tracking-wider mb-4">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse" />
-                  Clinically Reviewed by BCBA-D Specialists
-                </div>
                 <motion.h1 className="text-display font-kids font-bold text-brand-ink mb-6 leading-[1] tracking-tight">
-                  Understanding <span className="lp-squig text-brand-teal italic">Autism.</span>
+                  Understanding autism: <span className="lp-squig text-brand-teal italic">signs, screening and next steps</span>
                 </motion.h1>
+            <p className="reviewed" style={{ marginTop: 12, marginBottom: 16 }}>Clinically reviewed by an Auvia BCBA · December 13, 2026</p>
 
                 <div className="space-y-4 text-small-heading text-brand-ink font-semibold leading-relaxed mb-8">
                   <p>
-                    Autism Spectrum Disorder (ASD) is a complex neurodevelopmental profile that encompasses a rich spectrum of communication, social, and sensory experiences.
+                    Autism spectrum disorder (autism) affects how a child communicates, plays and experiences the world. This page explains common signs, how screening and diagnosis work, and where to turn for support in the Irving area.
                   </p>
                   <p className="lp-hero-quote text-brand-teal italic font-bold">
-                    "Every child's developmental path is unique, capable, and full of potential."
+                    "Every child with autism is different, with their own strengths and needs."
                   </p>
                 </div>
 
@@ -190,7 +160,9 @@ export const WhatIsAutism = () => {
           </motion.div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* 2. THREE CORE PILLARS - Diagnostic Domains */}
       <section className="lp-band lp-band--white lp-scallop" style={{ '--next': 'var(--color-brand-sky)' } as React.CSSProperties}>
         <span aria-hidden="true" className="lp-spark" style={{ '--c': 'var(--coral)', '--s': '34px', left: '6%', top: '64px' } as React.CSSProperties} />
@@ -198,31 +170,31 @@ export const WhatIsAutism = () => {
         <div className="lp-wrap">
           <motion.div {...reveal()} className="lp-head">
             <h2 className="text-section font-kids font-bold text-brand-ink leading-tight">
-              The Three Core <span className="lp-squig text-brand-teal italic">Domains of ASD.</span>
+              Signs parents <span className="lp-squig text-brand-teal italic">often notice.</span>
             </h2>
             <p className="lp-lead text-brand-sage">
-              Under clinical diagnostic guidelines (DSM-5), autism is evaluated across three interrelated developmental areas.
+              Signs usually appear in early childhood. Every child is different, and having one of these does not mean a child has autism.
             </p>
           </motion.div>
 
           <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-50px' }} className="lp-snap lp-tilt lp-count grid md:grid-cols-3 gap-7 lg:gap-8">
             {[
               {
-                title: "Social Communication",
+                title: "Communication & social play",
                 icon: <MessageCircle strokeWidth={1.75} aria-hidden="true" size={40} />,
-                desc: "Variations in verbal and non-verbal language, conversational turn-taking, shared attention, and emotional reciprocity.",
+                desc: "Few words or gestures for their age, not responding to their name, or not pointing to show you things. Limited eye contact, preferring to play alone, or not joining back-and-forth games like peekaboo.",
                 iconBg: "lp-c-sun",
               },
               {
-                title: "Sensory Processing",
+                title: "Movement and senses",
                 icon: <Activity strokeWidth={1.75} aria-hidden="true" size={40} />,
-                desc: "Heightened or reduced sensitivity to environmental sounds, textures, lights, and body awareness cues.",
+                desc: "Repeating movements like hand-flapping or spinning, or strong reactions to sounds, textures or lights.",
                 iconBg: "lp-c-sky",
               },
               {
-                title: "Repetitive & Focused Interests",
+                title: "Routines and interests",
                 icon: <Brain strokeWidth={1.75} aria-hidden="true" size={40} />,
-                desc: "Passionate focus on specific topics, preference for predictable routines, and comforting repetitive motor movements.",
+                desc: "Strong need for similar routines (for example, watching the same videos), upset with small changes, or intense focus on specific objects or topics.",
                 iconBg: "lp-c-grape",
               }
             ].map((item, i) => (
@@ -248,7 +220,9 @@ export const WhatIsAutism = () => {
           </motion.div>
         </div>
       </section>
+      </Live>
 
+      <Unapproved>
       {/* 3. DEEP DIVE: Clinical Understanding of the Spectrum */}
       <div className="relative">
         {spectrumPillars.map((section, index) => {
@@ -330,6 +304,7 @@ export const WhatIsAutism = () => {
           );
         })}
       </div>
+      </Unapproved>
 
       {/* 4. IDENTIFYING EARLY SIGNS CHECKLIST */}
       <section className="lp-band lp-band--sun lp-wavy" style={{ '--next': 'var(--color-brand-cream)' } as React.CSSProperties}>
@@ -338,19 +313,22 @@ export const WhatIsAutism = () => {
 
         <div className="lp-wrap grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <motion.div {...reveal()} className="lg:col-span-6 space-y-7">
+            <Live>
             <div>
               <div className="lp-tag mb-4">
-                <Lightbulb strokeWidth={1.75} aria-hidden="true" size={14} /> Developmental Milestones
+                <Lightbulb strokeWidth={1.75} aria-hidden="true" size={14} /> Screening at the pediatrician
               </div>
               <h2 className="text-section font-kids font-bold leading-tight text-brand-ink">
-                Early Indicators <br />
-                <span className="lp-squig text-brand-teal italic">& Developmental Signs.</span>
+                Screening at <br />
+                <span className="lp-squig text-brand-teal italic">18 and 24 months.</span>
               </h2>
               <p className="lp-lead text-brand-ink mt-4">
-                Recognizing developmental differences between ages 18 months and 3 years is the most critical window for early intervention.
+                The American Academy of Pediatrics recommends autism screening for all children at the 18- and 24-month well-child visits. If you have a concern at any age, ask your pediatrician for a developmental screening. You do not need to wait for the next checkup.
               </p>
             </div>
+            </Live>
 
+            <Unapproved>
             <div className="lp-duo grid sm:grid-cols-2 gap-3">
               {[
                 { text: "Speech & Language Delays", delay: 0 },
@@ -369,10 +347,12 @@ export const WhatIsAutism = () => {
                 </div>
               ))}
             </div>
+            </Unapproved>
           </motion.div>
 
           <motion.div {...reveal(1)} className="lg:col-span-6 relative pb-8">
             <span aria-hidden="true" className="lp-ring" style={{ '--c': '#ffffff', left: '-22px', top: '-22px', width: 110, height: 110 } as React.CSSProperties} />
+            <Live>
             <div className="lp-photo lp-photo--tiltl lp-sh-coral">
               <picture>
                 <source srcSet="/images/autism-therapy.webp" type="image/webp" />
@@ -385,10 +365,13 @@ export const WhatIsAutism = () => {
                 />
               </picture>
             </div>
+            </Live>
 
+            <Unapproved>
             <div className="lp-sticker lp-c-white bottom-0 right-2 lg:-right-2 -rotate-2 text-base lg:text-lg">
               Early Intervention Matters <Heart strokeWidth={1.75} aria-hidden="true" fill="currentColor" size={20} className="text-[#f25a34]" />
             </div>
+            </Unapproved>
           </motion.div>
         </div>
       </section>
@@ -398,49 +381,64 @@ export const WhatIsAutism = () => {
         <div className="lp-wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
             <motion.div initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}>
+              <Live>
               <div className="lp-tag lp-c-sky mb-5">
-                <Stethoscope strokeWidth={1.75} aria-hidden="true" size={16} /> Diagnostic Navigation
+                <Stethoscope strokeWidth={1.75} aria-hidden="true" size={16} /> Getting a diagnosis
               </div>
               <h2 className="text-section font-kids font-bold text-brand-ink mb-6 leading-tight">
-                Navigating the Path to <br /><span className="lp-squig text-brand-teal italic">a Formal Evaluation.</span>
+                A screening is not <br /><span className="lp-squig text-brand-teal italic">a diagnosis.</span>
               </h2>
               <p className="lp-lead text-brand-sage max-w-2xl">
-            A deep-dive into the science, signs, and strengths of Autism Spectrum Disorder — written for families, by clinicians.
+            If a screening raises concerns, your pediatrician can refer you for a full evaluation with a developmental pediatrician, child psychologist or diagnostic clinic.
           </p>
+              </Live>
+          <Unapproved>
           <p className="text-sm text-brand-sage font-medium mt-4 mb-6 max-w-2xl italic">
             A note on language: This page uses person-first language (e.g., "child with autism") as a clinical default, following guidance from the American Academy of Pediatrics (AAP, 2025). We also respect identity-first language (e.g., "autistic child"), preferred by many in the autistic community. We honor each family's individual preference.
           </p>
+          </Unapproved>
               <div className="space-y-6 text-lg text-brand-sage font-medium leading-relaxed">
+                <Live>
                 <p>
-                  Obtaining a formal clinical diagnosis from a licensed developmental pediatrician or clinical psychologist is the key that unlocks in-network insurance coverage for Applied Behavior Analysis.
+                  Most insurance plans need a written diagnosis before ABA therapy can start. Our guide to <Link to="/autism-diagnosis" className="text-brand-teal underline underline-offset-4">Getting an autism diagnosis near Irving</Link> walks you through each step.
                 </p>
+                </Live>
                 <div className="lp-block lp-c-peach lp-sh-sun">
                   <span className="lp-chip lp-chip--sm lp-chip-coral absolute -top-5 right-5">
                     <Sparkles strokeWidth={1.75} aria-hidden="true" size={22} />
                   </span>
+                  <Unapproved>
                   <p className="font-bold mb-2 italic text-lg">
                     "You don't have to navigate diagnostic waitlists alone."
                   </p>
+                  </Unapproved>
+                  <Live>
                   <p className="text-sm">
-                    Our care coordination team connects your family directly with credentialed diagnostic providers, streamlining the referral and assessment process.
+                    We can share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask.
                   </p>
+                  </Live>
                 </div>
+                <Live>
                 <p>
-                  Standardized evaluation tools such as the ADOS-2 (Autism Diagnostic Observation Schedule, Second Edition) are frequently utilized by developmental clinicians during comprehensive diagnostic evaluations.
+                  Support while you wait: for children under 3, Texas Early Childhood Intervention (ECI) provides services for developmental delays; you can call the HHS Office of the Ombudsman at 1-877-787-8999 and choose option 3 to make a referral. For children 3 and older, your school district can evaluate your child for special education services. A school evaluation is for school services; insurance plans do not accept it as the autism diagnosis needed for ABA therapy.
                 </p>
+                </Live>
               </div>
 
+              <Live>
               <div className="mt-9">
                 <Link to="/contact" className="lp-btn lp-btn--teal group">
                   Connect with Our Care Team <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                 </Link>
               </div>
+              </Live>
             </motion.div>
           </div>
 
           <motion.div {...reveal(1)} className="lp-photo--sm relative max-w-xl mx-auto w-full">
             <span aria-hidden="true" className="lp-spark" style={{ '--c': 'var(--coral)', '--s': '38px', right: '2%', top: '-14px', zIndex: 2 } as React.CSSProperties} />
             <span aria-hidden="true" className="lp-flower lp-flower--float" style={{ '--c': 'var(--sun)', '--s': '96px', right: '-28px', bottom: '-34px', zIndex: 2 } as React.CSSProperties} />
+            <Live>
             <div className="lp-photo lp-photo--blob lp-sh-grape">
               <picture>
                 <source srcSet="/images/kids-diagnosis.webp" type="image/webp" />
@@ -453,13 +451,17 @@ export const WhatIsAutism = () => {
                 />
               </picture>
             </div>
+            </Live>
+            <Unapproved>
             <div className="lp-sticker lp-c-white top-6 left-3 lg:-left-6 -rotate-3 max-w-[220px]">
               <p className="text-brand-teal font-kids font-bold text-base leading-tight">Clinical Diagnostic Referral Network</p>
             </div>
+            </Unapproved>
           </motion.div>
         </div>
       </section>
 
+      <Live>
       {/* 6. CLINICAL FAQ */}
       <section className="lp-band lp-band--lav lp-scallop" style={{ '--next': 'var(--color-brand-cream)' } as React.CSSProperties}>
         <span aria-hidden="true" className="lp-flower lp-flower--float" style={{ '--c': 'var(--sun)', '--s': '90px', right: '-24px', top: '40px' } as React.CSSProperties} />
@@ -480,40 +482,38 @@ export const WhatIsAutism = () => {
                   <ChevronDown strokeWidth={2} aria-hidden="true" size={26} />
                 </motion.div>
               </button></h3>
-              <div id={`whatisautism-answer-${index}`} role="region" aria-labelledby={`whatisautism-question-${index}`} hidden={openFAQ !== index}>
-<AnimatePresence>
-                {openFAQ === index && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-                    <div className="lp-faq__body">
+              <Collapse open={openFAQ === index} id={`whatisautism-answer-${index}`} role="region" aria-labelledby={`whatisautism-question-${index}`}>
+                <div className="lp-faq__body">
                       {faq.answer}
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-</div>
+              </Collapse>
             </div>
           ))}
         </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* 7. CALL TO ACTION */}
       <section className="pt-16 lg:pt-20 pb-6 px-5 lg:px-12 max-w-6xl mx-auto text-center">
         <motion.div {...reveal()} className="lp-cta lp-c-teal">
           <span aria-hidden="true" className="lp-flower" style={{ '--c': 'var(--sun)', '--s': '110px', left: '-28px', top: '-28px' } as React.CSSProperties} />
           <span aria-hidden="true" className="lp-flower lp-flower--float" style={{ '--c': 'var(--coral)', '--s': '72px', right: '5%', bottom: '-18px' } as React.CSSProperties} />
           <h2 className="text-display font-kids font-bold mb-5 relative z-10 leading-tight">
-            Every Milestone Begins with a Step.
+            Worried about your child?
           </h2>
           <p className="lp-lead mb-8 max-w-2xl mx-auto relative z-10">
-            Whether your child has a formal diagnosis or you are exploring early signs, our compassionate clinicians are here to support your family.
+            Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days, in English or Spanish.
           </p>
           <Link to="/contact" className="lp-btn lp-btn--lg relative z-10">
-            Schedule a Consultation
+            Start here
           </Link>
         </motion.div>
       </section>
+      </Live>
 
+      <Unapproved>
       {/* 8. CLINICAL REFERENCES & BIBLIOGRAPHY */}
       <section className="lp-refs max-w-5xl mx-auto">
         <div className="flex items-center gap-3 mb-5">
@@ -524,7 +524,7 @@ export const WhatIsAutism = () => {
         </div>
         <h3 className="text-2xl font-kids font-bold text-brand-ink mb-4">Scientific & Clinical Consensus</h3>
         <p className="text-brand-sage text-sm mb-6 font-medium">
-          Auvia Behavior Centers adheres to the diagnostic consensus established by the American Academy of Pediatrics (AAP), the CDC, and the American Psychiatric Association DSM-5-TR.
+          This page is general information for parents and does not replace advice from your child’s doctor. It draws on the American Academy of Pediatrics (AAP), the CDC, and the American Psychiatric Association DSM-5-TR.
         </p>
         <ul className="space-y-3 text-xs font-medium list-decimal pl-5 leading-relaxed">
           <li>
@@ -538,6 +538,7 @@ export const WhatIsAutism = () => {
           </li>
         </ul>
       </section>
+      </Unapproved>
 
     </div>
     </MotionConfig>
