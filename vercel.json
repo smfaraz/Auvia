@@ -1,10 +1,66 @@
 {
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/home-based", "destination": "/services", "permanent": true },
-    { "source": "/locations/blaine-mn", "destination": "/locations", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "auviat.vercel.app"
+        }
+      ],
+      "destination": "https://www.auviatherapy.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/aba-therapy",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations",
+      "destination": "/irving-aba-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:slug",
+      "destination": "/irving-aba-center",
+      "statusCode": 301
+    },
+    {
+      "source": "/parent-help-center",
+      "destination": "/faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/insurance-by-state",
+      "destination": "/insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/insurance-financial-assistance",
+      "destination": "/insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/parent-guide",
+      "destination": "/first-90-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-based",
+      "destination": "/aba-therapy/in-home",
+      "statusCode": 301
+    }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

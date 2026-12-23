@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, useReducedMotion } from 'motion/react';
 import { Smile, X, Send, ArrowUpRight, Sparkles } from 'lucide-react';
-import WelcomeCharacter from './WelcomeCharacter';
+import WelcomeCharacter from './AuvieBuddy';
 import { REVIEW_MODE } from '../lib/review';
 import { burstConfetti } from '../lib/confetti';
 import { auvieAudio } from '../lib/auvie-audio';
@@ -14,7 +14,7 @@ interface ChatMessage {
   time: string;
 }
 
-export const MagicMascot = () => {
+export const MagicMascot = ({ noChat = false }: { noChat?: boolean }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const reduced = useReducedMotion();
@@ -57,7 +57,7 @@ export const MagicMascot = () => {
     }
     // 2. Locations
     if (query.includes('location') || query.includes('center') || query.includes('irving') || query.includes('where')) {
-      return "Auvia is currently operating at our Irving (TX) center. Please check our /locations page for the up-to-date listing of our centers.";
+      return "Auvia is currently operating at our Irving (TX) center. See our /irving-aba-center page for the address, hours and how to book a tour.";
     }
     // 3. Insurance
     if (query.includes('insurance') || query.includes('pay') || query.includes('bcbs') || query.includes('aetna') || query.includes('cigna') || query.includes('medicaid') || query.includes('tricare')) {
@@ -123,7 +123,7 @@ export const MagicMascot = () => {
           };
           setMessages(prev => [...prev, botMsg]);
           setIsTyping(false);
-          const isCelebration = responseText.includes('/locations') || responseText.includes('/insurance') || responseText.includes('/careers') || responseText.toLowerCase().includes('welcome');
+          const isCelebration = responseText.includes('/irving-aba-center') || responseText.includes('/insurance') || responseText.includes('/careers') || responseText.toLowerCase().includes('welcome');
           setMascotAction(isCelebration ? 'jump' : 'yes');
           if (isCelebration) {
             burstConfetti();
@@ -148,7 +148,7 @@ export const MagicMascot = () => {
       };
       setMessages(prev => [...prev, botMsg]);
       setIsTyping(false);
-      const isCelebration = responseText.includes('/locations') || responseText.includes('/insurance') || responseText.includes('/careers');
+      const isCelebration = responseText.includes('/irving-aba-center') || responseText.includes('/insurance') || responseText.includes('/careers');
       setMascotAction(isCelebration ? 'jump' : 'yes');
       if (isCelebration) {
         burstConfetti();
@@ -188,6 +188,7 @@ export const MagicMascot = () => {
   return (
     <>
       <WelcomeCharacter
+        noChat={noChat}
         chatOpen={isOpen}
         onChat={() => {
           setIsOpen(true);
@@ -216,7 +217,7 @@ export const MagicMascot = () => {
                 </div>
                 <div>
                   <h3 className="font-kids font-bold leading-none">Auvie</h3>
-                  <p id="auvie-chat-mode" className="text-[10px] text-white/70 uppercase tracking-widest mt-1 font-bold">{REVIEW_MODE ? 'Preview: navigation only' : 'Auvia assistant'}</p>
+                  <p id="auvie-chat-mode" className="text-xs text-white/70 uppercase tracking-widest mt-1 font-bold">{REVIEW_MODE ? 'Preview: navigation only' : 'Auvia assistant'}</p>
                 </div>
               </div>
               <button
@@ -243,7 +244,7 @@ export const MagicMascot = () => {
                       <p className="text-body-normal text-brand-ink font-medium leading-relaxed">
                         {formatMessageText(msg.text)}
                       </p>
-                      <p className="text-[9px] text-brand-sage mt-2 font-bold uppercase opacity-50">
+                      <p className="text-xs text-brand-sage mt-2 font-bold uppercase opacity-50">
                         {msg.sender === 'user' ? 'You' : 'Auvie'} • {msg.time}
                       </p>
                     </div>
@@ -270,15 +271,15 @@ export const MagicMascot = () => {
               <div className="auvie-chat__shortcuts flex flex-wrap gap-2 pt-4 border-t border-slate-100/50" aria-label="Explore Auvia">
                 <p className="auvie-chat__prompt">Where would you like to start?</p>
                 {[
-                  { tag: 'Find a Location', href: '/locations' },
-                  { tag: 'Insurance Info', href: '/insurance-financial-assistance' },
-                  { tag: 'ABA Therapy', href: '/services' },
+                  { tag: 'Find a Location', href: '/irving-aba-center' },
+                  { tag: 'Insurance Info', href: '/insurance' },
+                  { tag: 'ABA Therapy', href: '/aba-therapy' },
                   { tag: 'Careers', href: '/careers' }
                 ].map(item => (
                   <Link
                     key={item.tag}
                     to={item.href} onClick={() => setIsOpen(false)}
-                    className="text-[9px] font-bold uppercase tracking-wider px-3 py-1.5 bg-brand-teal/5 text-brand-teal rounded-full border border-brand-teal/10 hover:bg-brand-teal hover:text-white transition-all cursor-pointer"
+                    className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 bg-brand-teal/5 text-brand-teal rounded-full border border-brand-teal/10 hover:bg-brand-teal hover:text-white transition-all cursor-pointer"
                   >
                     {item.tag}<ArrowUpRight size={15} aria-hidden="true" />
                   </Link>

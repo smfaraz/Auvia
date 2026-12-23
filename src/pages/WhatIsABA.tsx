@@ -1,4 +1,5 @@
 import '../styles/pages.css';
+import { Live, Unapproved } from '../site/review';
 import React, { useState } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import {
@@ -11,7 +12,7 @@ import {
   MessageCircle, Sunrise, Layout, Clock, Home
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -34,33 +35,11 @@ export const WhatIsABA = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="lp inner-public-page public-page bg-brand-cream selection:bg-brand-teal/20 text-brand-ink font-sans overflow-x-hidden">
-      <SEO
-        title="What Is ABA Therapy? A Parent’s Guide | Auvia"
-        description="How ABA therapy works, who provides it, what sessions look like and how it is covered, explained for parents in Irving, TX."
-        keywords="autism therapy ABA, what is ABA therapy, applied behavior analysis, evidence-based autism therapy, pediatric ABA, positive behavior supports"
-        canonicalUrl="https://auviatherapy.com/what-is-aba"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "MedicalWebPage",
-          "name": "What is ABA therapy? A plain-language guide for parents",
-          "description": "How ABA therapy works, who provides it, what sessions look like and how it is covered, explained for parents in Irving, TX.",
-          "author": {
-            "@type": "Organization",
-            "name": "Auvia Behavior Centers",
-            "url": "https://auviatherapy.com"
-          },
-          "mainEntity": {
-            "@type": "MedicalTherapy",
-            "name": "Applied Behavior Analysis",
-            "adverseEffects": "None",
-            "indication": {
-              "@type": "MedicalIndication",
-              "name": "Autism Spectrum Disorder"
-            }
-          }
-        }}
-      />
+      <Live>
+      <Seo path="/what-is-aba" />
+      </Live>
 
+      <Live first>
       {/* 1. HERO: The Science of Behavior */}
       <section className="lp-hero relative px-6 lg:px-12">
         <div className="lp-hero__grid max-w-7xl mx-auto grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-16 relative z-10 text-left">
@@ -71,8 +50,9 @@ export const WhatIsABA = () => {
             </motion.div>
 
             <motion.h1 variants={fadeInUp} className="text-display font-kids font-bold text-brand-ink leading-[0.9] tracking-tight">
-              What is <br /><span className="lp-squig text-brand-teal italic">ABA Therapy?</span>
+              What is ABA therapy? <span className="lp-squig text-brand-teal italic">A plain-language guide for parents</span>
             </motion.h1>
+            <p className="reviewed" style={{ marginTop: 12, marginBottom: 16 }}>Clinically reviewed by an Auvia BCBA · December 13, 2026</p>
 
             <motion.div variants={fadeInUp} className="space-y-4 text-body-main lp-text font-medium leading-relaxed max-w-xl mb-8">
               <p>
@@ -121,17 +101,21 @@ export const WhatIsABA = () => {
           </motion.div>
         </div>
       </section>
+      </Live>
 
       {/* 2. THE AUVIA MODEL: The Foundation */}
       <section className="lp-band lp-band--white lp-scallop" style={{ '--next': 'var(--color-brand-sky)' } as React.CSSProperties}>
         <span aria-hidden="true" className="lp-spark" style={{ '--c': 'var(--coral)', '--s': '32px', left: '7%', top: '60px' } as React.CSSProperties} />
         <span aria-hidden="true" className="lp-spark lp-spark--late" style={{ '--c': 'var(--grape)', '--s': '22px', right: '9%', top: '104px' } as React.CSSProperties} />
         <div className="lp-wrap">
+          <Live>
           <motion.div {...reveal()} className="lp-head">
             <h2 className="text-section font-kids font-bold text-brand-ink">How ABA <span className="lp-squig text-brand-teal italic">Works.</span></h2>
             <p className="lp-lead text-brand-sage">ABA looks at what happens before and after a behavior, then uses that understanding to teach new skills. A therapist might set up a favorite toy just out of reach, wait for your child to ask for it in their own way, then hand it over with praise. Over many small moments like this, your child learns that communicating works. The same approach helps with taking turns, following routines, getting dressed or coping with change.</p>
           </motion.div>
+          </Live>
 
+          <Unapproved>
           <div className="lp-flow grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
             {[
               { letter: "A", title: "Antecedent", desc: "What happens directly before a behavior occurs.", color: "lp-c-sun" },
@@ -150,8 +134,10 @@ export const WhatIsABA = () => {
               </motion.div>
             ))}
           </div>
+          </Unapproved>
         </div>
       </section>
+      <Unapproved>
       {/* 3. NEW SECTION: 7 Dimensions of ABA */}
       <section className="lp-band lp-band--sky lp-wavy" style={{ '--next': '#fff' } as React.CSSProperties}>
         <span aria-hidden="true" className="lp-flower" style={{ '--c': 'var(--sun)', '--s': '120px', right: '-34px', top: '-34px' } as React.CSSProperties} />
@@ -209,9 +195,11 @@ export const WhatIsABA = () => {
           </motion.div>
         </div>
       </section>
+      </Unapproved>
       {/* 4. NEW SECTION: Skills ABA Therapy Can Help Address */}
       <section className="lp-band lp-band--white lp-scallop" style={{ '--next': 'var(--sun-soft)' } as React.CSSProperties}>
         <div className="lp-wrap">
+          <Live>
           <div className="flex flex-col lg:flex-row gap-10 lg:gap-14 items-center mb-10 lg:mb-14">
             <motion.div
               initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}
@@ -241,7 +229,9 @@ export const WhatIsABA = () => {
                </div>
             </motion.div>
           </div>
+          </Live>
 
+          <Unapproved>
           <motion.div
             variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }}
             className="lp-snap lp-offset grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
@@ -274,6 +264,7 @@ export const WhatIsABA = () => {
               </motion.div>
             ))}
           </motion.div>
+          </Unapproved>
         </div>
       </section>
       {/* 5. NEW SECTION: Teaching Life Skills to Children With Autism */}
@@ -282,6 +273,7 @@ export const WhatIsABA = () => {
         <span aria-hidden="true" className="lp-spark lp-spark--late" style={{ '--c': 'var(--grape)', '--s': '30px', right: '7%', top: '64px' } as React.CSSProperties} />
 
         <div className="lp-wrap">
+          <Live>
           <div className="lp-head">
             <motion.h2
               initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}
@@ -293,6 +285,7 @@ export const WhatIsABA = () => {
               Therapists record data every session. Your BCBA reviews it, adjusts the plan and walks you through it during your coaching sessions. Every child moves at their own pace, and goals change as your child grows.
             </p>
           </div>
+          </Live>
 
           <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-16 items-center">
             {/* Image Side with Floating Content */}
@@ -300,6 +293,7 @@ export const WhatIsABA = () => {
               initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
               className="lp-photo--sm relative max-w-sm lg:max-w-none mx-auto w-full pb-8"
             >
+              <Live>
               <div className="lp-photo lp-photo--arch lp-sh-grape">
                 <picture>
                   <source srcSet="/images/kids-aba.webp" type="image/webp" />
@@ -312,20 +306,26 @@ export const WhatIsABA = () => {
                   />
                 </picture>
               </div>
+              </Live>
+              <Unapproved>
               <div className="lp-sticker lp-c-grape bottom-0 right-0 lg:-right-6 rotate-3 max-w-[250px]">
                  <p className="font-kids font-bold text-base lg:text-lg italic">"Practice at home helps build a foundation for life."</p>
               </div>
+              </Unapproved>
             </motion.div>
 
             {/* Life Skills Grid */}
             <div className="space-y-8">
+              <Live>
               <div className="space-y-4">
                 <h3 className="text-section font-kids font-bold text-brand-ink">What ABA therapy at Auvia looks like.</h3>
                 <p className="lp-lead lp-text">
                   Sessions are play-based. Your child learns through favorite activities, and the Auvia characters appear in our learning materials, so practice feels familiar and fun. Sessions focus on exploring new things, building communication and enjoying time with others. If your child says no or needs a break, we listen and adapt.
                 </p>
               </div>
+              </Live>
 
+              <Unapproved>
               <div className="lp-duo grid sm:grid-cols-2 gap-4">
                 {[
                   { title: "Potty Training", icon: <Bath strokeWidth={1.75} aria-hidden="true" />, color: "lp-chip-leaf" },
@@ -345,20 +345,24 @@ export const WhatIsABA = () => {
                   </motion.div>
                 ))}
               </div>
+              </Unapproved>
 
+              <Live>
               <motion.div initial="hidden" whileInView="visible" variants={fadeInUp} viewport={{ once: true }}>
-                <Link to="/services" className="lp-btn lp-btn--teal group">
+                <Link to="/aba-therapy" className="lp-btn lp-btn--teal group">
                   See How We Can Help
                   <span className="inline-flex items-center justify-center">
                     <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                   </span>
                 </Link>
               </motion.div>
+              </Live>
             </div>
           </div>
         </div>
       </section>
 
+      <Live>
       {/* 6. Who provides ABA therapy */}
       <section className="lp-band lp-band--mint lp-scallop" style={{ '--next': 'var(--color-brand-cream)' } as React.CSSProperties}>
         <span aria-hidden="true" className="lp-flower" style={{ '--c': 'var(--sun)', '--s': '120px', right: '-36px', top: '-36px' } as React.CSSProperties} />
@@ -434,7 +438,7 @@ export const WhatIsABA = () => {
                       Is ABA covered by insurance? Most plans that cover autism care include ABA, usually with prior authorization. In Texas, Medicaid covers ABA for eligible children and youth 20 and younger. Auvia accepts Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative, and we check your benefits for you.
                     </p>
                   </div>
-                  <Link to="/locations" className="lp-btn group">
+                  <Link to="/irving-aba-center" className="lp-btn group">
                     Visit the Irving center <ArrowRight strokeWidth={1.75} aria-hidden="true" />
                   </Link>
                 </div>
@@ -443,6 +447,8 @@ export const WhatIsABA = () => {
           </div>
         </div>
       </section>
+      </Live>
+      <Live>
       {/* 4. FAQ: CLINICAL ANSWERS */}
       <section className="lp-band lp-band--cream">
         <div className="max-w-4xl mx-auto relative z-10">
@@ -473,7 +479,9 @@ export const WhatIsABA = () => {
         </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* 5. FINAL CTA */}
       <section className="pt-4 pb-6 px-5 lg:px-12 max-w-6xl mx-auto text-center">
         <motion.div {...reveal()} className="lp-cta lp-c-sun">
@@ -485,12 +493,15 @@ export const WhatIsABA = () => {
           <p className="lp-lead mb-8 max-w-3xl mx-auto relative z-10">
             Have a question about ABA for your child? Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days.
           </p>
-          <Link to="/contact" className="lp-btn lp-btn--teal lp-btn--lg relative z-10">
+          <p className="mb-6 relative z-10">Read <Link to="/get-started" className="underline underline-offset-4 font-bold">how to start ABA at Auvia</Link>.</p>
+          <Link to="/get-started" className="lp-btn lp-btn--teal lp-btn--lg relative z-10">
             Start here
           </Link>
         </motion.div>
       </section>
+      </Live>
 
+      <Unapproved>
       {/* 6. CLINICAL REFERENCES & BIBLIOGRAPHY */}
       <section className="lp-refs max-w-5xl mx-auto">
         <div className="flex items-center gap-3 mb-5">
@@ -518,6 +529,7 @@ export const WhatIsABA = () => {
           </li>
         </ul>
       </section>
+      </Unapproved>
 
     </div>
     </MotionConfig>

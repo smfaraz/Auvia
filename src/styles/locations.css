@@ -94,7 +94,7 @@
 .auvia-location-detail .loc-why-card:nth-child(2) { background: #bdf0d8; }
 .auvia-location-detail .loc-why-card:nth-child(3) { background: #ddd6ff; }
 .auvia-location-detail .loc-why-card > div:first-child { width: 52px; height: 52px; background: #fff; border: 2px solid var(--ink); border-radius: 50%; color: var(--ink); }
-.auvia-location-detail .loc-why-card p { color: #2f4a45; font-size: .95rem; line-height: 1.65; }
+.auvia-location-detail .loc-why-card p { color: #2f4a45; font-size: 1.0625rem; line-height: 1.65; }
 @media (hover: hover) { .auvia-location-detail .loc-why-card:hover { translate: 0 -5px; box-shadow: 0 13px 0 0 var(--ink); } }
 
 .auvia-location-detail .loc-insurance { padding-block: 64px 76px; background: var(--color-brand-mint); }
@@ -115,7 +115,7 @@
 .auvia-location-detail button[aria-expanded='true'], .auvia-location-detail button[aria-expanded='true']:hover { background: var(--sun); }
 .auvia-location-detail button[aria-expanded]:focus-visible { outline: 3px solid var(--color-brand-teal); outline-offset: -5px; border-radius: 20px; }
 .auvia-location-detail button[aria-expanded] > svg { flex: none; width: 34px; height: 34px; padding: 5px; background: #fff; border: 2px solid var(--ink); border-radius: 50%; color: var(--ink); }
-.auvia-location-detail [role='region'] { padding-top: 16px; border-top: 2px solid var(--ink); color: #2f4a45; font-size: 1rem; line-height: 1.7; }
+.auvia-location-detail [role='region'] { padding-top: 16px; border-top: 2px solid var(--ink); color: #2f4a45; font-size: 1.0625rem; line-height: 1.7; }
 
 @media (max-width: 1023px) {
   .auvia-location-detail .loc-hero-media { max-width: 560px; width: 100%; margin-inline: auto; }
@@ -266,7 +266,7 @@ main:not([data-route='/']):not([data-route^='/admin']) > div.auvia-locations > s
 .auvia-location-detail .loc-why .grid { counter-reset: why; }
 .auvia-location-detail .loc-why-card { position: relative; overflow: hidden; counter-increment: why; transition: translate .25s cubic-bezier(.34,1.4,.64,1), rotate .25s cubic-bezier(.34,1.4,.64,1), box-shadow .25s; }
 .auvia-location-detail .loc-why-card > * { position: relative; z-index: 1; }
-.auvia-location-detail .loc-why-card::after { content: counter(why); position: absolute; z-index: 0; top: 2px; right: 22px; font-family: var(--font-kids); font-size: 104px; font-weight: 800; line-height: 1; color: #fff; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; opacity: .75; pointer-events: none; }
+.auvia-location-detail .loc-why-card::after { content: counter(why); position: absolute; z-index: 0; top: 2px; right: 22px; font-family: var(--font-kids); font-size: 104px; font-weight: 700; line-height: 1; color: #fff; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; opacity: .75; pointer-events: none; }
 .auvia-location-detail .loc-why-card > div:first-child { transition: rotate .3s cubic-bezier(.34,1.6,.64,1), scale .3s; }
 .auvia-location-detail .loc-why-card:nth-child(odd) { rotate: -.5deg; }
 .auvia-location-detail .loc-why-card:nth-child(even) { rotate: .5deg; }
@@ -282,7 +282,7 @@ main:not([data-route='/']):not([data-route^='/admin']) > div.auvia-locations > s
   .auvia-location-detail .loc-why-card:nth-child(1) > div:first-child { width: 84px; height: 84px; }
   .auvia-location-detail .loc-why-card:nth-child(1) > div:first-child svg { width: 36px; height: 36px; }
   .auvia-location-detail .loc-why-card:nth-child(1) h3 { font-size: 2rem; line-height: 1.15; }
-  .auvia-location-detail .loc-why-card:nth-child(1) p { max-width: 34ch; font-size: 1.05rem; }
+  .auvia-location-detail .loc-why-card:nth-child(1) p { max-width: 34ch; font-size: 1.0625rem; }
   .auvia-location-detail .loc-why-card:nth-child(n+2) { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-content: center; padding: 30px 150px 30px 32px; }
   .auvia-location-detail .loc-why-card:nth-child(n+2) > * { margin-block: 0; }
   .auvia-location-detail .loc-why-card:nth-child(n+2) > div:first-child { grid-row: 1 / span 2; width: 64px; height: 64px; }
@@ -319,7 +319,7 @@ main:not([data-route='/']):not([data-route^='/admin']) > div.auvia-locations > s
 .auvia-location-detail .loc-faq-item:nth-child(4n+2) { --pop: #ff9f8a; }
 .auvia-location-detail .loc-faq-item:nth-child(4n+3) { --pop: var(--sky); }
 .auvia-location-detail .loc-faq-item:nth-child(4n+4) { --pop: var(--color-brand-lavender); }
-.auvia-location-detail .loc-faq-item > button::before { content: '?'; flex: none; display: grid; place-items: center; width: 38px; height: 38px; background: var(--pop); border: 2px solid var(--ink); border-radius: 50%; font-family: var(--font-kids); font-size: 20px; font-weight: 800; line-height: 1; color: var(--ink); transition: rotate .35s cubic-bezier(.34,1.6,.64,1), scale .35s; }
+.auvia-location-detail .loc-faq-item > button::before { content: '?'; flex: none; display: grid; place-items: center; width: 38px; height: 38px; background: var(--pop); border: 2px solid var(--ink); border-radius: 50%; font-family: var(--font-kids); font-size: 20px; font-weight: 700; line-height: 1; color: var(--ink); transition: rotate .35s cubic-bezier(.34,1.6,.64,1), scale .35s; }
 .auvia-location-detail .loc-faq-item > button > span { flex: 1; }
 .auvia-location-detail .loc-faq-item > button[aria-expanded='true']::before { background: #fff; rotate: 360deg; }
 @media (hover: hover) {

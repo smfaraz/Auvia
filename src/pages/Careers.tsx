@@ -1,11 +1,12 @@
 import '../styles/pages.css';
+import { Live, Unapproved } from '../site/review';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { GraduationCap, Heart, Zap, Users, ArrowRight, Smile, Star, Shield, Coffee, Sun, X, CheckCircle, Send, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { db } from '../lib/firebase';
 import { collection, query, where, onSnapshot, orderBy, addDoc, serverTimestamp } from 'firebase/firestore';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <motion.span
@@ -241,19 +242,16 @@ export const Careers = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page pt-24 lg:pt-28 pb-14 lg:pb-20 bg-gradient-to-br from-brand-sky via-brand-cream to-brand-peach/30 overflow-x-hidden relative min-h-screen">
-      <SEO
-        title="BCBA, RBT & Behavior Technician Jobs in Irving | Auvia"
-        description="Join Auvia’s ABA team in Las Colinas, Irving. Now hiring BCBAs, RBTs and behavior technicians. Bilingual applicants encouraged."
-        keywords="BCBA jobs, RBT jobs, careers in ABA, autism therapy jobs, Auvia careers, behavior technician jobs"
-        canonicalUrl="https://auviatherapy.com/careers"
-        jsonLd={careersSchema}
-      />
+      <Live>
+      <Seo path="/careers" />
+      </Live>
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <div className="blob-bg w-[700px] h-[700px] bg-brand-mint/30 bottom-[10%] right-[-10%]" />
         <div className="blob-bg w-[600px] h-[600px] bg-brand-lavender/30 top-[20%] left-[-10%]" />
       </div>
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
 
+        <Live>
         {/* Hero Section */}
         <div className="mb-12 lg:mb-20 relative z-10 text-center lg:text-left">
           <motion.div className="route-title-block car-hero"
@@ -279,7 +277,9 @@ export const Careers = () => {
             </div>
           </motion.div>
         </div>
+        </Live>
 
+        <Live>
         {/* Benefits Grid */}
         <div className="car-benefits grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6 mb-12 lg:mb-16 relative z-10">
           {benefits.map((benefit, i) => (
@@ -300,7 +300,9 @@ export const Careers = () => {
             </motion.div>
           ))}
         </div>
+        </Live>
 
+        <Unapproved>
         {/* Culture & Values */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -340,9 +342,11 @@ export const Careers = () => {
             </div>
           </div>
         </motion.div>
+        </Unapproved>
 
 
 
+        <Live>
         {/* Job Openings */}
         <div className="car-jobs mb-12 lg:mb-16 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-7 lg:mb-9 gap-5 lg:gap-8">
@@ -384,7 +388,7 @@ export const Careers = () => {
                 <div className="lg:max-w-2xl relative z-10">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
                     <h3 className="text-2xl font-kids font-bold text-brand-ink group-hover:text-brand-teal transition-colors duration-500">{job.title}</h3>
-                    <span className={`car-job__type px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest`}>{job.type}</span>
+                    <span className={`car-job__type px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest`}>{job.type}</span>
                   </div>
                   <p className="text-brand-sage font-medium mb-4 leading-relaxed">{job.description}</p>
                   <div className="flex gap-6 text-sm font-bold text-brand-sage font-kids">
@@ -404,7 +408,9 @@ export const Careers = () => {
             ))}
           </div>
         </div>
+        </Live>
 
+        <Unapproved>
         {/* Resume Drop */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -430,6 +436,7 @@ export const Careers = () => {
             </a>
           </div>
         </motion.div>
+        </Unapproved>
       </div>
 
       {/* Apply Modal */}
@@ -478,7 +485,7 @@ export const Careers = () => {
                   <form aria-busy={isSubmitting} onSubmit={handleApplySubmit} className="space-y-5 overflow-y-auto pr-1 flex-1">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-1">
-                        <label htmlFor="careers-firstName" className="text-[10px] font-bold uppercase tracking-widest opacity-50">First Name</label>
+                        <label htmlFor="careers-firstName" className="text-xs font-bold uppercase tracking-widest opacity-50">First Name</label>
                         <input
                           type="text"
                           id="careers-firstName" autoComplete="given-name"
@@ -489,7 +496,7 @@ export const Careers = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label htmlFor="careers-lastName" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Last Name</label>
+                        <label htmlFor="careers-lastName" className="text-xs font-bold uppercase tracking-widest opacity-50">Last Name</label>
                         <input
                           type="text"
                           id="careers-lastName" autoComplete="family-name"
@@ -503,7 +510,7 @@ export const Careers = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-1">
-                        <label htmlFor="careers-email" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Email Address</label>
+                        <label htmlFor="careers-email" className="text-xs font-bold uppercase tracking-widest opacity-50">Email Address</label>
                         <input
                           type="email"
                           id="careers-email" autoComplete="email"
@@ -514,7 +521,7 @@ export const Careers = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label htmlFor="careers-phone" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Phone Number</label>
+                        <label htmlFor="careers-phone" className="text-xs font-bold uppercase tracking-widest opacity-50">Phone Number</label>
                         <input
                           type="tel"
                           maxLength={20}
@@ -528,7 +535,7 @@ export const Careers = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="careers-resumeUrl" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Resume Link (Google Drive, Dropbox, etc.)</label>
+                      <label htmlFor="careers-resumeUrl" className="text-xs font-bold uppercase tracking-widest opacity-50">Resume Link (Google Drive, Dropbox, etc.)</label>
                       <input
                         type="url"
                         id="careers-resumeUrl"
@@ -541,7 +548,7 @@ export const Careers = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="careers-message" className="text-[10px] font-bold uppercase tracking-widest opacity-50">Message / Cover Note</label>
+                      <label htmlFor="careers-message" className="text-xs font-bold uppercase tracking-widest opacity-50">Message / Cover Note</label>
                       <textarea
                         rows={3}
                         id="careers-message"

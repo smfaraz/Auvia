@@ -14,7 +14,8 @@ const PLANS = [
 ];
 import { useNavigate, Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'motion/react';
-import { SEO } from '../components/SEO';
+import { Seo, postIsLive } from '../site/ui';
+import { AuvieSpot } from '../components/auvie/Auvie';
 
 export const Insurance = () => {
   const navigate = useNavigate();
@@ -22,12 +23,7 @@ export const Insurance = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page ic-page pt-20 lg:pt-24 pb-16 lg:pb-24 bg-brand-cream overflow-x-hidden min-h-screen">
-      <SEO 
-        title="ABA Therapy Insurance & Medicaid in Texas | Auvia"
-        description="We accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative, and check your benefits for free."
-        keywords="insurance verification, autism therapy insurance, aba clinic pricing, child autism coverage, in network aba therapy"
-        canonicalUrl="https://auviatherapy.com/insurance"
-      />
+      <Seo path="/insurance" />
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
         <div className="blob-bg w-[500px] h-[500px] bg-brand-sky top-[-10%] right-[-10%]" />
         
@@ -68,6 +64,7 @@ export const Insurance = () => {
             <div className="flex items-center gap-3 mb-6">
               <ShieldCheck strokeWidth={1.75} aria-hidden="true" className="text-brand-teal" size={28} />
               <h2 className="text-section font-kids font-bold text-brand-ink">Plans we accept</h2>
+              <AuvieSpot pose="card" size={150} className="insurance-auvie" />
             </div>
             <p className="text-brand-sage text-sm mb-8 font-medium">
               Don’t see your plan? Call us anyway. Coverage depends on your plan and on medical necessity, and we will tell you clearly what we find.
@@ -87,7 +84,7 @@ export const Insurance = () => {
                     : <Clock strokeWidth={1.75} aria-hidden="true" size={16} className="text-brand-sage shrink-0" />}
                   <span className="text-brand-ink font-bold font-kids text-sm">
                     {plan.name}
-                    <span className="block text-[11px] font-semibold text-brand-sage">{plan.accepted ? 'Accepted' : 'In process: call us'}</span>
+                    <span className="block text-xs font-semibold text-brand-sage">{plan.accepted ? 'Accepted' : 'In process: call us'}</span>
                   </span>
                 </motion.div>
               ))}
@@ -96,6 +93,7 @@ export const Insurance = () => {
               <div>
                 <h3 className="font-kids font-bold text-brand-ink text-base mb-1">Does Texas Medicaid cover ABA therapy?</h3>
                 <p className="text-brand-sage font-medium leading-relaxed">Yes. Texas Medicaid has covered ABA therapy for eligible children with autism since February 2022. Your child needs an autism diagnosis and prior authorization from the plan; we handle the authorization request with you.</p>
+                {postIsLive('/blog/texas-medicaid-aba-therapy') && <p className="mt-2"><Link to="/blog/texas-medicaid-aba-therapy" className="text-brand-teal underline underline-offset-4 font-semibold">Does Texas Medicaid cover ABA therapy? (full guide)</Link></p>}
               </div>
               <div>
                 <h3 className="font-kids font-bold text-brand-ink text-base mb-1">Is there a private-pay option?</h3>
@@ -103,7 +101,7 @@ export const Insurance = () => {
               </div>
             </div>
             <div className="mt-8 pt-6 border-t-2 border-dashed border-brand-ink/15">
-              <Link to="/insurance-by-state" className="ic-text-link text-brand-teal font-bold text-sm inline-flex items-center gap-2 hover:underline">
+              <Link to="/insurance" className="ic-text-link text-brand-teal font-bold text-sm inline-flex items-center gap-2 hover:underline">
                 View state-by-state insurance acceptance <ArrowRight strokeWidth={1.75} aria-hidden="true" size={16} />
               </Link>
             </div>
@@ -125,15 +123,15 @@ export const Insurance = () => {
                 Free, with no obligation. Here is what happens:
               </p>
               <ol className="space-y-3 mb-8 text-sm text-white/80 font-medium">
-                <li className="flex items-start gap-2"><span className="font-bold">1.</span> Share your insurance card and your child’s diagnosis report.</li>
-                <li className="flex items-start gap-2"><span className="font-bold">2.</span> We contact your plan and confirm coverage, deductible and co-pays.</li>
-                <li className="flex items-start gap-2"><span className="font-bold">3.</span> We explain your costs before anything starts.</li>
-                <li className="flex items-start gap-2"><span className="font-bold">4.</span> We submit the authorization request and keep you updated.</li>
+                <li className="flex items-start gap-2"><span className="font-bold shrink-0">1.</span> Share your insurance card and your child’s diagnosis report.</li>
+                <li className="flex items-start gap-2"><span className="font-bold shrink-0">2.</span> We contact your plan and confirm coverage, deductible and copays.</li>
+                <li className="flex items-start gap-2"><span className="font-bold shrink-0">3.</span> We explain your costs before anything starts.</li>
+                <li className="flex items-start gap-2"><span className="font-bold shrink-0">4.</span> We submit the authorization request and keep you updated.</li>
               </ol>
             </div>
             <div className="ic-panel__actions flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4">
               <button 
-                onClick={() => navigate('/insurance-financial-assistance#form-section')} 
+                onClick={() => navigate('/insurance#form-section')} 
                 className="ic-btn-sun px-8 py-4 font-kids font-bold flex items-center justify-center gap-2"
               >
                 Start your benefits check <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} />

@@ -25,7 +25,7 @@ export default defineConfig(({mode}) => {
       {
         name: 'api-chat-dev',
         configureServer(server) {
-          server.middlewares.use('/api/chat', async (req, res) => {
+          for (const name of ['chat', 'lead-notify']) server.middlewares.use(`/api/${name}`, async (req, res) => {
             if (req.method !== 'POST') {
               res.statusCode = 405;
               res.setHeader('Content-Type', 'application/json');
@@ -47,7 +47,7 @@ export default defineConfig(({mode}) => {
                     res.end(JSON.stringify(data));
                   }
                 };
-                const chatModule = await import('./api/chat.js');
+                const chatModule = await import(`./api/${name}.js`);
                 await chatModule.default(mockReq, mockRes);
               } catch (err: any) {
                 res.statusCode = 500;

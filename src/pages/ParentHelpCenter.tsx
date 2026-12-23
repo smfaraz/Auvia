@@ -1,4 +1,5 @@
 import '../styles/pages.css';
+import { Live, Unapproved } from '../site/review';
 import React from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import {
@@ -13,7 +14,7 @@ import {
   Sparkles, Brain
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 export const ParentHelpCenter = () => {
   const resources = [
@@ -65,17 +66,15 @@ export const ParentHelpCenter = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="lp inner-public-page public-page pt-28 lg:pt-36 pb-20 lg:pb-24 relative overflow-x-hidden min-h-screen">
-      <SEO
-        title="Autism & ABA Resources for Parents | Auvia Irving"
-        description="Guides for Irving families: what ABA is, signs of autism, getting a diagnosis, insurance and first steps."
-        keywords="parent help center, autism resources, aba therapy guides, family support autism, new parent guide"
-        canonicalUrl="https://auviatherapy.com/parent-help-center"
-      />
+      <Live>
+      <Seo path="/faq" />
+      </Live>
       {/* Background Ornaments */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/20 top-[-10%] right-[-10%]" />
       <div className="blob-bg w-[400px] h-[400px] bg-brand-peach/20 bottom-[10%] left-[-10%]" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <Live>
         {/* Hero Section */}
         <div className="route-title-block max-w-3xl mb-12 lg:mb-16">
           <motion.div
@@ -92,7 +91,7 @@ export const ParentHelpCenter = () => {
             transition={{ delay: 0.1 }}
             className="text-display font-kids font-bold text-brand-ink mb-8 leading-tight"
           >
-            Parent <span className="lp-squig text-brand-teal italic">Help Center.</span>
+            ABA therapy questions <span className="lp-squig text-brand-teal italic">from Irving parents</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -103,7 +102,9 @@ export const ParentHelpCenter = () => {
             Clear, practical guides for families in Irving and nearby cities, from your first questions about autism to your first months of ABA therapy.
           </motion.p>
         </div>
+        </Live>
 
+        <Unapproved>
         {/* Categories Grid */}
         <div className="lp-snap lp-snap--24 lp-tilt lp-count grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 lg:mb-20">
           {resources.map((item, index) => (
@@ -126,14 +127,16 @@ export const ParentHelpCenter = () => {
                 <p className="relative font-medium leading-relaxed mb-5">
                   {item.description}
                 </p>
-                <div className="relative mt-auto flex items-center gap-2 text-brand-ink font-extrabold text-sm">
+                <div className="relative mt-auto flex items-center gap-2 text-brand-ink font-bold text-sm">
                   Learn more <span className="lp-go"><ArrowRight strokeWidth={2} aria-hidden="true" size={16} /></span>
                 </div>
               </Link>
             </motion.div>
           ))}
         </div>
+        </Unapproved>
 
+        <Unapproved>
         {/* Therapy Experience Section */}
         <section className="mb-16 lg:mb-20">
           <div className="grid lg:grid-cols-2 gap-8">
@@ -192,7 +195,9 @@ export const ParentHelpCenter = () => {
             </motion.div>
           </div>
         </section>
+        </Unapproved>
 
+        <Unapproved>
         {/* Featured Guide Section */}
         <motion.section initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="lp-cta lp-c-sky !text-left mb-16 lg:mb-20 md:!p-14">
           <span aria-hidden="true" className="lp-flower" style={{ '--c': 'var(--sun)', '--s': '130px', right: '-36px', top: '-36px' } as React.CSSProperties} />
@@ -208,7 +213,7 @@ export const ParentHelpCenter = () => {
               <p className="text-lg mb-8 leading-relaxed max-w-xl">
                 What happens week by week in your child’s first 90 days of ABA therapy at Auvia, and how you take part.
               </p>
-              <Link to="/parent-guide" className="lp-btn lp-btn--teal">
+              <Link to="/first-90-days" className="lp-btn lp-btn--teal">
                 View Family Guide <ArrowRight strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
@@ -238,13 +243,19 @@ export const ParentHelpCenter = () => {
             </div>
           </div>
         </motion.section>
+        </Unapproved>
 
         {/* FAQs */}
         <section id="common-questions" className="max-w-4xl mx-auto">
           <div className="lp-head">
+            <Live>
             <h2 className="text-section font-kids font-bold text-brand-ink">Common Questions</h2>
+            </Live>
+            <Unapproved>
             <p className="text-brand-sage font-medium">Quick answers to help you navigate your options.</p>
+            </Unapproved>
           </div>
+          <Live>
           <div className="lp-talk space-y-7">
             {faqs.map((faq, index) => (
               <motion.div
@@ -260,6 +271,7 @@ export const ParentHelpCenter = () => {
               </motion.div>
             ))}
           </div>
+          </Live>
         </section>
       </div>
     </div>

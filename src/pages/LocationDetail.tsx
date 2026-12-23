@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { AuvieSpot } from '../components/auvie/Auvie';
+import { Live, Unapproved } from '../site/review';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -8,7 +10,7 @@ import {
 import { GoogleCenterMap } from '../components/GoogleCenterMap';
 import { db } from '../lib/firebase';
 import { collection, getDocs } from 'firebase/firestore';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 import { knownCenters } from '../data/known-centers';
 import { centerAddress, centerSlug, normalizeCenter, type CenterRecord } from '../data/centers';
 import { REVIEW_MODE } from '../lib/review';
@@ -16,10 +18,12 @@ import '../styles/locations.css';
 
 
 export const LocationDetail = () => {
-  const { locationSlug } = useParams<{ locationSlug: string }>();
+  const { locationSlug: slugParam } = useParams<{ locationSlug: string }>();
+  const locationSlug = slugParam ?? 'irving-tx';
   const navigate = useNavigate();
-  const [center, setCenter] = useState<CenterRecord | null>(null);
-  const [loading, setLoading] = useState(true);
+  const initialCenter = knownCenters.find((item) => centerSlug(item) === locationSlug) ?? null;
+  const [center, setCenter] = useState<CenterRecord | null>(initialCenter);
+  const [loading, setLoading] = useState(!initialCenter);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   useEffect(() => {
@@ -63,7 +67,7 @@ export const LocationDetail = () => {
       "alternateName": `Auvia Autism Therapy ${center.city}`,
       "description": `Auvia Behavior Centers in ${center.city}, ${center.state} provides high-quality, play-based Applied Behavior Analysis (ABA) and autism therapy for children.`,
       "telephone": center.phone,
-      "url": `https://auviatherapy.com/locations/${locationSlug}`,
+      "url": "https://www.auviatherapy.com/irving-aba-center",
       "logo": "https://auviatherapy.com/favicon.svg",
       "image": center.image || "https://auviatherapy.com/images/about-kids.jpg",
       "address": {
@@ -136,7 +140,7 @@ export const LocationDetail = () => {
         <p className="text-brand-sage max-w-md mb-8">
           The requested clinic landing page does not exist or may have moved.
         </p>
-        <Link to="/locations" className="btn-friendly-primary">
+        <Link to="/irving-aba-center" className="btn-friendly-primary">
           View All Active Centers
         </Link>
       </div>
@@ -145,22 +149,19 @@ export const LocationDetail = () => {
 
   return (
     <div className="public-page auvia-location-detail bg-brand-cream min-h-screen font-sans flex flex-col overflow-x-hidden">
-      <SEO
-        title="Autism Therapy Center in Las Colinas, Irving | Auvia"
-        description="Visit Auvia’s ABA center at 3100 Premier Dr, Suite 208, Irving. Programs for ages 18 months to 16 years. Book a tour."
-        keywords={`autism therapy ${center.city}, ABA therapy ${center.city} ${center.state}, autism center ${center.city}, pediatric therapist ${center.city}, early intervention autism`}
-        canonicalUrl={`https://auviatherapy.com/locations/${locationSlug}`}
-        jsonLd={localSchema}
-      />
+      <Live>
+      <Seo path="/irving-aba-center" />
+      </Live>
 
       {/* BREADCRUMB */}
 
 
+      <Live first>
       {/* HERO SECTION */}
       <section className="pb-16 px-6 lg:px-12 relative">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div className="route-title-block">
-            <div className="loc-eyebrow inline-flex items-center gap-2 px-3 py-1 bg-brand-mint/30 text-brand-teal rounded-full text-xs font-extrabold uppercase tracking-wider mb-6">
+            <div className="loc-eyebrow inline-flex items-center gap-2 px-3 py-1 bg-brand-mint/30 text-brand-teal rounded-full text-xs font-bold uppercase tracking-wider mb-6">
               <Sparkles size={14} /> Las Colinas, Irving
             </div>
             <h1 className="text-4xl md:text-5xl font-kids font-bold text-brand-ink mb-6 leading-tight">
@@ -170,13 +171,13 @@ export const LocationDetail = () => {
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-bold text-brand-sage uppercase tracking-wider">
           <Link to="/" className="hover:text-brand-teal transition-colors">Home</Link>
           <span>/</span>
-          <Link to="/locations" className="hover:text-brand-teal transition-colors">Locations</Link>
+          <Link to="/irving-aba-center" className="hover:text-brand-teal transition-colors">Locations</Link>
           <span>/</span>
           <span aria-current="page" className="text-brand-teal">{center.city}</span>
         </div>
       </nav>
             <p className="text-brand-sage text-lg leading-relaxed mb-8 font-medium">
-              Our Irving center is at 3100 Premier Dr, Suite 208, in Las Colinas. We serve families from Irving, Coppell, Farmers Branch, Grapevine, Euless and northwest Dallas with in-clinic ABA and parent coaching. We also provide in-home ABA within about 10 miles of the center, with sessions from 8 AM to 8 PM, every day of the week.
+              Our Irving center is at 3100 Premier Dr, Suite 208, in Las Colinas. We serve families from Irving, Coppell, Farmers Branch, Grapevine, Euless and northwest Dallas with in-clinic ABA and parent coaching. We also provide <Link to="/aba-therapy/in-home" className="text-brand-teal underline underline-offset-4">in-home ABA</Link> within about 10 miles of the center, with sessions from 8 AM to 8 PM, every day of the week. See all <Link to="/areas-we-serve" className="text-brand-teal underline underline-offset-4">areas we serve</Link>.
             </p>
 
             <div className="space-y-4 mb-8">
@@ -242,7 +243,9 @@ export const LocationDetail = () => {
           </motion.div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* CORE HIGHLIGHTS */}
       <section className="loc-why py-20 bg-white border-y border-brand-teal/5">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -286,11 +289,14 @@ export const LocationDetail = () => {
           </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* INSURANCE MAP */}
       <section className="loc-insurance py-20 px-6 lg:px-12 bg-gradient-to-br from-brand-sky/10 to-brand-peach/10">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-          <div>
+          <div className="relative">
+            <AuvieSpot pose="card" size={150} className="auvie-spot--perch" />
             <h2 className="text-3xl font-kids font-bold text-brand-ink mb-6">
               Plans we accept
             </h2>
@@ -320,7 +326,9 @@ export const LocationDetail = () => {
           </div>
         </div>
       </section>
+      </Live>
 
+      <Unapproved>
       {/* FAQ SECTION (FAQPage Schema compatible) */}
       <section className="loc-faq py-20 bg-white">
         <span aria-hidden="true" className="loc-faq-shape loc-faq-shape--a" />
@@ -364,6 +372,7 @@ export const LocationDetail = () => {
           </div>
         </div>
       </section>
+      </Unapproved>
     </div>
   );
 };

@@ -6,9 +6,8 @@ import {
   ShieldCheck, Zap, Smile, BookOpen, Brain,
   Users, Target, Award, Star, MessageCircle, Utensils, Baby, Compass
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-import { MagicMascot } from '../components/MagicMascot';
-import { SEO } from '../components/SEO';
+import { useNavigate, Link } from 'react-router-dom';
+import { Seo } from '../site/ui';
 
 const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <motion.span
@@ -131,12 +130,7 @@ const pillars = [
   return (
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page bg-brand-cream min-h-screen relative overflow-x-hidden">
-      <SEO
-        title="ABA Therapy for Children in Irving | Auvia"
-        description="Play-based ABA therapy planned by BCBAs: in-clinic, in-home, daily living skills and parent coaching in Irving, TX."
-        keywords="ABA therapy services, in-home ABA therapy, center-based autism care, autism treatment programs, BCBA supervision"
-        canonicalUrl="https://auviatherapy.com/services"
-      />
+      <Seo path="/aba-therapy" />
 
       {/* 1. HERO SECTION: colour band with a shaped photo */}
       <section className="svc-hero relative pt-28 lg:pt-36 overflow-hidden">
@@ -153,7 +147,7 @@ const pillars = [
           </h1>
 
           <p className="svc-hero__lead text-body-main font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-center lg:text-left mb-6">
-            Applied Behavior Analysis (ABA) helps children with autism build communication, social, play and everyday skills, one small step at a time. At Auvia, every plan is written by a Board Certified Behavior Analyst (BCBA) after a full assessment, delivered by trained therapists (RBTs), and reviewed often so it keeps fitting your child.
+            Applied Behavior Analysis (ABA) helps children with autism build communication, social, play and everyday skills, one small step at a time. At Auvia, every plan is written by a Board Certified Behavior Analyst (BCBA) after a full assessment, delivered by trained therapists (RBTs), and reviewed often so it keeps fitting your child. Learn <Link to="/what-is-aba" className="text-brand-teal underline underline-offset-4">what ABA therapy is</Link> and read <Link to="/clinical-standards" className="text-brand-teal underline underline-offset-4">our clinical standards</Link>.
           </p>
           <div className="svc-hero__note p-4 rounded-2xl font-bold text-sm max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
             No diagnosis yet? Most insurance plans need an autism diagnosis before ABA therapy. We will share diagnosis resources near Irving, including options that accept Medicaid.
@@ -211,7 +205,7 @@ const pillars = [
               >
                 <span className="svc-program__num" aria-hidden="true">0{idx + 1}</span>
                 <div className={`svc-program__body w-full text-left ${stacked ? '' : 'lg:w-1/2'}`}>
-                  <div className="svc-program__age inline-flex items-center gap-3 px-5 lg:px-6 py-2.5 rounded-full text-[11px] lg:text-xs font-bold font-kids mb-5 lg:mb-6 tracking-widest">
+                  <div className="svc-program__age inline-flex items-center gap-3 px-5 lg:px-6 py-2.5 rounded-full text-xs lg:text-xs font-bold font-kids mb-5 lg:mb-6 tracking-widest">
                     {service.icon}
                     {service.age}
                   </div>
@@ -240,7 +234,7 @@ const pillars = [
                     >
                       Start here <ArrowRight strokeWidth={2} aria-hidden="true" size={20} />
                     </button>
-                    <div className="svc-program__badge flex items-center gap-2 font-bold text-[11px] lg:text-xs uppercase tracking-widest">
+                    <div className="svc-program__badge flex items-center gap-2 font-bold text-xs lg:text-xs uppercase tracking-widest">
                       <ShieldCheck strokeWidth={2} aria-hidden="true" size={18} />
                       Medicaid welcome
                     </div>
@@ -368,7 +362,7 @@ const pillars = [
             </picture>
             <div className="text-left">
               <p className="font-bold text-brand-ink font-kids">Who provides care</p>
-              <p className="svc-quote__role text-[11px] lg:text-sm font-bold tracking-widest uppercase">Auvia does not provide speech or occupational therapy, but your child’s own speech and OT therapists are welcome to hold their sessions at our center.</p>
+              <p className="svc-quote__role text-xs lg:text-sm font-bold tracking-widest uppercase">Auvia does not provide speech or occupational therapy, but your child’s own speech and OT therapists are welcome to hold their sessions at our center.</p>
             </div>
           </div>
         </motion.div>

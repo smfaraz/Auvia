@@ -3,7 +3,7 @@ import React from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { Heart, Users, Star, Sparkles, ShieldCheck, ArrowRight, Award, Compass } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <motion.span
@@ -22,12 +22,7 @@ export const About = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page pt-24 lg:pt-28 pb-14 lg:pb-20 bg-gradient-to-br from-brand-sky/40 via-white to-brand-peach/20 overflow-x-hidden relative min-h-screen">
-      <SEO
-        title="About Auvia Behavior Centers | ABA Therapy in Irving"
-        description="Auvia makes it simple for Irving families to start ABA therapy, whatever their insurance or the language they speak at home."
-        keywords="about auvia behavior centers, our mission, clinical values, compassionate ABA care, autism therapy team, BCBA leadership"
-        canonicalUrl="https://auviatherapy.com/about"
-      />
+      <Seo path="/about" />
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <div className="blob-bg w-[800px] h-[800px] bg-brand-mint/30 top-[-10%] right-[-10%]" />
         <div className="blob-bg w-[600px] h-[600px] bg-brand-peach/30 bottom-[-10%] left-[-10%]" />
@@ -38,8 +33,7 @@ export const About = () => {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="route-title-block abt-hero mb-16 lg:mb-24 relative z-10">
           <span className="text-brand-teal text-sm font-bold uppercase tracking-widest mb-6 block font-kids">About Auvia Behavior Centers</span>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-10 leading-tight">
-            Starting ABA therapy <br />
-            <Mark className="text-brand-teal italic">should be simple.</Mark>
+            About <Mark className="text-brand-teal italic">Auvia Behavior Centers</Mark>
           </h1>
           <p className="text-xl text-brand-sage font-medium leading-relaxed max-w-2xl">
             Auvia was founded in Irving with one goal: make it simple for families to start quality ABA therapy, whatever their insurance and whatever language they speak at home.
@@ -126,7 +120,7 @@ export const About = () => {
               Our name: the “Au” in Auvia is the sound of wonder: “Ooo!” Our mascot Auvie is a curious little explorer, like the children we work with. Visit our calm, welcoming center at 3100 Premier Dr, Suite 208, in Las Colinas.
             </p>
             <div className="flex flex-wrap gap-4">
-              <button onClick={() => navigate('/services')} className="btn-friendly-primary flex items-center gap-2">
+              <button onClick={() => navigate('/aba-therapy')} className="btn-friendly-primary flex items-center gap-2">
                 Explore Our Programs <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} />
               </button>
               <button onClick={() => navigate('/contact')} className="btn-friendly-outline">

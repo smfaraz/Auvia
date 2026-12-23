@@ -11,7 +11,7 @@ main:not([data-route='/']):not([data-route^='/admin']) > div { padding-top: 112p
 main:not([data-route='/']):not([data-route^='/admin']) > div > section:first-of-type { padding-top: 0; padding-bottom: 48px; background: var(--color-brand-cream); }
 main:not([data-route='/']):not([data-route^='/admin']) > div > div:first-of-type { padding-top: 0; }
 main h1, main h1 * { font-family: var(--font-kids); }
-main[data-route] h1 { font-size: clamp(2rem,4vw,3.25rem); line-height: 1.2; letter-spacing: -.025em; overflow-wrap: break-word; overflow: visible; text-wrap: balance; }
+main[data-route] h1 { font-size: clamp(2rem,4vw,3.25rem); line-height: 1.2; letter-spacing: 0; overflow-wrap: break-word; overflow: visible; text-wrap: balance; }
 main[data-route] h1 * { line-height: inherit; }
 main:not([data-route='/']) h1 { margin-bottom: 20px; }
 main h2, main h3 { font-family: var(--font-kids); line-height: 1.25; text-wrap: balance; }
@@ -56,7 +56,7 @@ body:has([aria-label='Navigation menu']) .auvia-character { visibility: hidden; 
   main[data-route] h1 { font-size: 2rem; }
   main h2 { font-size: 1.65rem; }
   main h3 { font-size: 1.2rem; }
-  main p { font-size: 1rem; }
+  main p { font-size: 1.0625rem; }
   .auvia-character { width: 100px; right: 12px; bottom: 12px; }
   .auvia-character__stage { height: 125px; }
   .auvia-character[data-chat-open='true'] { display: none; }

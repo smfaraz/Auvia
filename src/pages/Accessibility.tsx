@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Eye, Monitor, Volume2, MousePointer, Keyboard, Phone, Mail, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 export const Accessibility = () => {
   const features = [
@@ -66,12 +66,7 @@ export const Accessibility = () => {
 
   return (
     <div className="legal-page inner-public-page public-page pt-20 lg:pt-24 pb-20 lg:pb-32 bg-[#FCFAF7] min-h-screen overflow-x-hidden">
-      <SEO
-        title="Accessibility Statement | Auvia Behavior Centers"
-        description="Auvia Behavior Centers is committed to ensuring digital accessibility for people with disabilities. Learn about our WCAG 2.1 AA compliance and accessibility features."
-        keywords="auvia accessibility, wcag compliance, aba therapy accessibility, accessible website autism"
-        canonicalUrl="https://auviatherapy.com/accessibility"
-      />
+      <Seo path="/accessibility" />
 
       {/* Background */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/15 top-[-5%] right-[-10%]" />
@@ -94,10 +89,6 @@ export const Accessibility = () => {
           <p className="text-lg text-brand-sage font-medium leading-relaxed max-w-2xl">
             Auvia Behavior Centers is committed to ensuring that our website is accessible to everyone, including people with disabilities. We strive to meet WCAG 2.1 Level AA standards.
           </p>
-          <div className="legal-badge mt-6 inline-flex items-center gap-3 bg-brand-mint/20 px-5 py-3 rounded-2xl">
-            <CheckCircle strokeWidth={1.75} aria-hidden="true" size={16} className="text-brand-teal" />
-            <span className="text-sm font-bold text-brand-teal">WCAG 2.1 Level AA · Section 508 · ADA Compliant</span>
-          </div>
         </motion.div>
 
         <nav aria-label="On this page" className="legal-toc">

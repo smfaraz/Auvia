@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useId } from 'react';
+import { Live, Unapproved } from '../site/review';
+import { LeadForm } from '../site/LeadForm';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'motion/react';
 import {
   ArrowRight, Heart, Users, ChevronDown,
@@ -8,7 +10,8 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { REVIEW_MODE } from '../lib/review';
 import { DevelopmentalTimeline } from '../components/DevelopmentalTimeline';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
+import { AuvieSpot } from '../components/auvie/Auvie';
 import '../styles/home.css';
 
 // Define the FAQItem component with proper prop types
@@ -254,12 +257,10 @@ export const Home = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="home-page bg-[#FCFAF7] selection:bg-brand-teal/20 text-brand-ink font-sans">
-      <SEO 
-        title="ABA Therapy in Irving, TX | Auvia Behavior Centers"
-        description="ABA therapy for children with autism in Las Colinas, Irving. Medicaid welcome, BCBA parent coaching, in-clinic and in-home care. Call (945) 758-1087."
-        keywords="ABA therapy, autism treatment, autism diagnosis, BCBA, autism centers, early intervention, Auvia"
-        canonicalUrl="https://auviatherapy.com/"
-      />
+      <Live>
+      <Seo path="/" />
+      </Live>
+      <Live first>
       <section className="home-hero">
         <div className="home-hero__inner">
           <motion.div
@@ -279,7 +280,7 @@ export const Home = () => {
               <button type="button" onClick={goToInterestForm} className="btn-friendly-primary">
                 Start here <ArrowRight size={18} />
               </button>
-              <Link to="/locations/irving-tx" className="btn-friendly-outline">
+              <Link to="/irving-aba-center" className="btn-friendly-outline">
                 <MapPin size={18} /> Book a tour
               </Link>
             </div>
@@ -306,6 +307,7 @@ export const Home = () => {
                 height={650}
               />
             </picture>
+            <AuvieSpot pose="wave" size={170} className="home-hero__auvie" />
             <div className="home-hero__badge">
               <span><Zap size={18} fill="currentColor" /></span>
               No waitlist right now
@@ -313,6 +315,8 @@ export const Home = () => {
           </motion.div>
         </div>
       </section>
+      </Live>
+      <Live>
       {/* Insurance Trust Bar */}
       <section className="home-insurance py-16 bg-[#FCFAF7] border-y border-brand-teal/5">
         <div className="max-w-7xl mx-auto px-6">
@@ -344,6 +348,8 @@ export const Home = () => {
           </p>
         </div>
       </section>
+      </Live>
+      <Live>
       {/* Why families choose Auvia */}
       <section className="home-benefits py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -383,7 +389,7 @@ export const Home = () => {
                 Close to SH-114, open Monday to Friday, 8 AM to 4:30 PM.
               </p>
               <button
-                onClick={() => navigate('/locations/irving-tx')}
+                onClick={() => navigate('/irving-aba-center')}
                 className="bg-brand-teal text-white w-full py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-brand-teal-light transition-colors text-body-normal-normal-sm shadow-md"
               >
                 Book a tour of the Irving center <ArrowRight size={18} />
@@ -399,7 +405,7 @@ export const Home = () => {
               </div>
               <h3 className="text-small-heading font-kids font-bold mb-4">Parents are part of the team</h3>
               <p className="text-brand-sage mb-6 text-body-normal-normal-sm">BCBA parent coaching in every plan, so you have strategies for real life at home.</p>
-              <button onClick={() => navigate('/services')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">Parent coaching <ArrowRight size={18} /></button>
+              <button onClick={() => navigate('/aba-therapy')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">Parent coaching <ArrowRight size={18} /></button>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(-1)} className="home-tile home-tile--grape p-8 rounded-[40px] glass-panel card-friendly">
@@ -407,7 +413,7 @@ export const Home = () => {
                 <FileText size={28} />
               </div>
               <h3 className="text-small-heading font-kids font-bold mb-4">Medicaid families welcome</h3>
-              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">We accept Texas Medicaid and BCBS Medicaid, plus major commercial plans.</p>
+              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">We <Link to="/insurance" className="text-brand-teal underline underline-offset-4">accept Texas Medicaid</Link> and BCBS Medicaid, plus major commercial plans.</p>
               <button onClick={() => navigate('/insurance')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">See plans we accept <ArrowRight size={18} /></button>
             </motion.div>
 
@@ -443,7 +449,9 @@ export const Home = () => {
           </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* Diagnostic Next Steps Section */}
       <section className="home-next-steps py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -490,7 +498,7 @@ export const Home = () => {
               </div>
 
               <button
-                onClick={() => navigate('/what-is-autism')}
+                onClick={() => navigate('/autism-diagnosis')}
                 className="w-full py-5 bg-white border-2 border-brand-teal text-brand-teal rounded-3xl font-kids font-bold text-small-heading hover:bg-brand-teal hover:text-white transition-all"
               >
                 Getting an autism diagnosis
@@ -529,7 +537,9 @@ export const Home = () => {
           </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* Interest Form Section */}
       <section
         id="interest-form"
@@ -572,116 +582,14 @@ export const Home = () => {
               viewport={{ once: true }}
               className="bg-white p-6 sm:p-10 rounded-[32px] sm:rounded-[48px] shadow-2xl border border-brand-teal/5"
             >
-              <AnimatePresence mode="wait">
-                {formSubmitted ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-16"
-                  >
-                    <div className="w-20 h-20 bg-brand-mint text-brand-teal rounded-full flex items-center justify-center mx-auto mb-8">
-                      <CheckCircle2 size={48} />
-                    </div>
-                    <h3 className="text-section font-kids font-bold text-brand-ink mb-4">Thank you!</h3>
-                    <p className="text-brand-sage font-medium text-body-normal-normal mb-8">Thank you for your interest in Auvia; our team will reach out to you within 24 hours during business days.</p>
-                    <button
-                      onClick={() => setFormSubmitted(false)}
-                      className="btn-friendly-outline"
-                    >
-                      Submit Another
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 md:space-y-5" onSubmit={handleInterestFormSubmit}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label htmlFor="home-firstName" className="text-label-custom text-brand-ink ml-1">Parent/Guardian First Name<span className="text-red-500">*</span></label>
-                        <input type="text" autoComplete="given-name" id="home-firstName" name="firstName" value={interestForm.firstName} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="home-lastName" className="text-label-custom text-brand-ink ml-1">Parent/Guardian Last Name<span className="text-red-500">*</span></label>
-                        <input type="text" autoComplete="family-name" id="home-lastName" name="lastName" value={interestForm.lastName} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label htmlFor="home-email" className="text-label-custom text-brand-ink ml-1">Email<span className="text-red-500">*</span></label>
-                        <input type="email" autoComplete="email" id="home-email" name="email" value={interestForm.email} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="home-phone" className="text-label-custom text-brand-ink ml-1">Phone number<span className="text-red-500">*</span></label>
-                        <input type="tel" autoComplete="tel" id="home-phone" name="phone" maxLength={20} value={interestForm.phone} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label htmlFor="home-insuranceProvider" className="text-label-custom text-brand-ink ml-1">Current Insurance Provider<span className="text-red-500">*</span></label>
-                        <select id="home-insuranceProvider" name="insuranceProvider" value={interestForm.insuranceProvider} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none appearance-none cursor-pointer text-body-normal-normal">
-                          <option value="">Please Select</option>
-                          <option value="TEXAS MEDICAID">Texas Medicaid</option>
-                          <option value="BCBS MEDICAID">BCBS Medicaid</option>
-                          <option value="BCBS">BCBS</option>
-                          <option value="AETNA">Aetna</option>
-                          <option value="CURATIVE">Curative</option>
-                          <option value="CIGNA">Cigna (in process)</option>
-                          <option value="WELLPOINT">Wellpoint (in process)</option>
-                          <option value="TRICARE">TRICARE (in process)</option>
-                          <option value="OTHER">Other</option>
-                          <option value="NOT SURE">Not sure</option>
-                        </select>
-                      </div>
-                      <div className="space-y-2">
-                        <label htmlFor="home-zip" className="text-label-custom text-brand-ink ml-1">Zip code<span className="text-red-500">*</span></label>
-                        <input type="text" autoComplete="postal-code" inputMode="numeric" id="home-zip" name="zip" value={interestForm.zip} onChange={handleInterestChange} required placeholder="ex: 73301" className="glass-input w-full p-4 rounded-2xl outline-none text-body-normal-normal" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <label htmlFor="home-center" className="text-label-custom text-brand-ink ml-1">Find Nearby Centers<span className="text-red-500">*</span></label>
-                      <select id="home-center" name="center" value={interestForm.center} onChange={handleInterestChange} required className="glass-input w-full p-4 rounded-2xl outline-none appearance-none cursor-pointer text-body-normal-normal">
-                        <option value="">Please Select</option>
-                        <option value="irving">Irving, TX (Open)</option>
-                      </select>
-                    </div>
-
-                    <div className="flex gap-4 items-start bg-brand-mint/5 p-4 rounded-2xl border border-brand-teal/10">
-                      <input
-                        type="checkbox"
-                        id="home-consent"
-                        name="consent"
-                        checked={interestForm.consent}
-                        onChange={handleInterestChange}
-                        className="mt-1.5 accent-brand-teal h-5 w-5 shrink-0 cursor-pointer"
-                      />
-                      <label htmlFor="home-consent" className="text-small text-brand-sage leading-relaxed cursor-pointer">
-                        By checking the box, and submitting this form, you consent to receive text messages (SMS) regarding, but not limited to answering your questions, providing follow-up, and general communication from Auvia Behavior Centers. Consent is not a condition of receiving services. Message frequency may vary. Message and data rates may apply. You can reply STOP to opt out of further messaging, reply HELP for assistance, or call (945) 758-1087. Please see our <Link to="/privacy" className="text-brand-teal underline">Privacy Policy</Link> for details.
-                      </label>
-                    </div>
-
-                    {formError && (
-                      <p role="alert" className="form-error">
-                        We couldn't send your form. Your answers are still here. Try again, or call (945) 758-1087.
-                      </p>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={formSubmitting}
-                      className={`w-full py-5 bg-brand-teal text-white rounded-2xl font-kids font-bold text-small-heading hover:bg-[#3d7a6f] transition-all transform active:scale-95 shadow-xl ${formSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
-                    >
-                      {formSubmitting ? 'Submitting...' : 'Submit Interest Form'}
-                    </button>
-                  </motion.form>
-                )}
-              </AnimatePresence>
+              <LeadForm lang="en" id="start-form" headingLevel={3} bare />
             </motion.div>
           </div>
         </div>
       </section>
+      </Live>
 
+      <Unapproved>
       {/* Developmental Timeline */}
       <section className="home-development pt-8 pb-16 md:pt-12 md:pb-20 bg-white">
         <span className="home-shape home-shape--flower home-development__flower" aria-hidden="true" />
@@ -690,8 +598,10 @@ export const Home = () => {
           <DevelopmentalTimeline />
         </div>
       </section>
+      </Unapproved>
 
 
+      <Live>
       {/* Evidence-based ABA Section */}
       <section className="home-evidence py-16 bg-[#FCFAF7]">
         <div className="max-w-7xl mx-auto px-6">
@@ -707,19 +617,19 @@ export const Home = () => {
               </h2>
               <div className="space-y-6 text-body-normal-normal-main text-brand-sage">
                 <p>
-                  <strong className="text-brand-ink">In-clinic ABA (18 months to 10 years):</strong> one-on-one play-based therapy in our Las Colinas center.
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/in-clinic" className="text-brand-teal underline underline-offset-4">In-clinic ABA</Link> (18 months to 10 years):</strong> one-on-one play-based therapy in our Las Colinas center.
                 </p>
                 <p>
-                  <strong className="text-brand-ink">In-home ABA (18 months to 16 years):</strong> therapy in your home, built into real routines like meals and bedtime.
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/in-home" className="text-brand-teal underline underline-offset-4">In-home ABA</Link> (18 months to 16 years):</strong> therapy in your home, built into real routines like meals and bedtime.
                 </p>
                 <p>
-                  <strong className="text-brand-ink">Daily living skills:</strong> potty training, dressing, hygiene and bedtime routines.
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/daily-living-skills" className="text-brand-teal underline underline-offset-4">Daily living skills</Link>:</strong> potty training, dressing, hygiene and bedtime routines.
                 </p>
                 <p>
-                  <strong className="text-brand-ink">Parent coaching:</strong> a BCBA coaches you as part of every plan, on a schedule set at the assessment.
+                  <strong className="text-brand-ink"><Link to="/aba-therapy/parent-coaching" className="text-brand-teal underline underline-offset-4">Parent coaching</Link>:</strong> a BCBA coaches you as part of every plan, on a schedule set at the assessment. We welcome <Link to="/areas-we-serve" className="text-brand-teal underline underline-offset-4">families from Coppell, Farmers Branch and nearby cities</Link>.
                 </p>
               </div>
-              <Link to="/services" className="mt-10 group flex items-center gap-3 text-brand-teal font-kids font-bold text-h3">
+              <Link to="/aba-therapy" className="mt-10 group flex items-center gap-3 text-brand-teal font-kids font-bold text-h3">
                 Explore our ABA programs
                 <span className="w-12 h-12 rounded-full border-2 border-brand-teal flex items-center justify-center group-hover:bg-brand-teal group-hover:text-white transition-all">
                   <ArrowRight />
@@ -749,10 +659,13 @@ export const Home = () => {
           </div>
         </div>
       </section>
+      </Live>
 
+      <Live>
       {/* FAQs */}
       <section className="home-faq-section py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-4xl mx-auto px-6 relative">
+          <AuvieSpot pose="book" size={150} className="auvie-spot--perch" />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -761,7 +674,7 @@ export const Home = () => {
           >
             <div>
               <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Questions parents ask us</h2>
-              <Link to="/parent-help-center" className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-main">
+              <Link to="/faq" className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-main">
                 See all questions <ArrowRight size={20} />
               </Link>
             </div>
@@ -780,7 +693,9 @@ export const Home = () => {
           </motion.div>
         </div>
       </section>
+      </Live>
 
+      <Unapproved>
       {/* Newsletter Section */}
       <section className="home-newsletter py-8 md:pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -853,6 +768,7 @@ export const Home = () => {
           </motion.div>
         </div>
       </section>
+      </Unapproved>
 
     </div>
     </MotionConfig>

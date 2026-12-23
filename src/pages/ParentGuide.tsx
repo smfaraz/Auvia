@@ -1,4 +1,5 @@
 import '../styles/pages.css';
+import { Live, Unapproved } from '../site/review';
 import React, { useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import {
@@ -6,7 +7,7 @@ import {
   BookOpen, Clock, Star, ChevronDown, ChevronUp, Phone, Mail, Download
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { SEO } from '../components/SEO';
+import { Seo } from '../site/ui';
 
 export const ParentGuide = () => {
   const [openSection, setOpenSection] = useState<number | null>(null);
@@ -148,12 +149,9 @@ export const ParentGuide = () => {
   return (
     <MotionConfig reducedMotion="user">
     <div className="lp inner-public-page public-page pt-28 lg:pt-36 pb-20 lg:pb-24 bg-brand-cream min-h-screen overflow-x-hidden">
-      <SEO
-        title="Your Child’s First 90 Days of ABA Therapy | Auvia"
-        description="What to expect week by week in your child’s first 90 days of ABA therapy at Auvia in Irving, and how you take part."
-        keywords="aba therapy guide, new family aba, first day aba therapy, auvia family guide, autism therapy what to expect"
-        canonicalUrl="https://auviatherapy.com/parent-guide"
-      />
+      <Live>
+      <Seo path="/first-90-days" />
+      </Live>
 
       {/* Background */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/15 top-[-5%] right-[-10%]" />
@@ -161,6 +159,7 @@ export const ParentGuide = () => {
 
       <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-12 relative z-10">
 
+        <Live>
         {/* Hero */}
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="route-title-block text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-peach/20 text-brand-ink text-xs font-bold uppercase tracking-widest mb-6">
@@ -168,7 +167,7 @@ export const ParentGuide = () => {
             New Family Guide
           </div>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-6 leading-tight">
-            Your First <span className="lp-squig text-brand-teal italic">90 Days.</span>
+            What to expect in your child’s <span className="lp-squig text-brand-teal italic">first 90 days of ABA</span>
           </h1>
           <p className="text-lg md:text-xl lp-text font-medium leading-relaxed max-w-2xl mx-auto mb-8">
             What to expect in your child’s first 90 days of ABA, week by week, and how you take part. Every child moves at their own pace; your BCBA will explain what progress looks like for your child.
@@ -182,7 +181,9 @@ export const ParentGuide = () => {
             Download the Guide (PDF)
           </a>
         </motion.div>
+        </Live>
 
+        <Live>
         {/* 90-Day Timeline */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-head">
@@ -235,7 +236,9 @@ export const ParentGuide = () => {
             ))}
           </div>
         </section>
+        </Live>
 
+        <Unapproved>
         {/* Checklists */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-head">
@@ -266,7 +269,9 @@ export const ParentGuide = () => {
             ))}
           </div>
         </section>
+        </Unapproved>
 
+        <Unapproved>
         {/* Parent Tips */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-cta lp-c-sun !text-left max-md:!px-4 md:!p-12">
@@ -294,7 +299,9 @@ export const ParentGuide = () => {
             </div>
           </div>
         </section>
+        </Unapproved>
 
+        <Unapproved>
         {/* FAQs */}
         <section className="mb-16 lg:mb-20">
           <div className="lp-head">
@@ -317,7 +324,9 @@ export const ParentGuide = () => {
             ))}
           </div>
         </section>
+        </Unapproved>
 
+        <Live>
         {/* CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -349,6 +358,7 @@ export const ParentGuide = () => {
             <p className="text-sm mt-6">We typically respond within 1 business day.</p>
           </div>
         </motion.div>
+        </Live>
       </div>
     </div>
     </MotionConfig>

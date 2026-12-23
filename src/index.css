@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&family=Quicksand:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap');
 @import "tailwindcss";
 @import "./styles/refinements.css";
 @import "./styles/vibrant.css";
@@ -6,10 +6,15 @@
 @import "./styles/routes/learn-pages.css";
 @import "./styles/routes/insurance-contact.css";
 @import "./styles/routes/locations-legal.css";
+@import "./styles/site.css";
+@import "./styles/auvie-buddy.css";
+@import "./styles/readable.css";
 
 @theme {
+  --tracking-tight: 0em;
+  --tracking-tighter: 0em;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-kids: "Quicksand", sans-serif;
+  --font-kids: "Rabie", "Fredoka", "Outfit", sans-serif;
   --font-serif: "Cormorant Garamond", serif;
 
   --color-brand-mint: #def0e7;
@@ -20,7 +25,7 @@
   --color-brand-teal-light: #0f574f;
   --color-brand-cream: #fbfaf6;
   --color-brand-ink: #19332f;
-  --color-brand-sage: #526963;
+  --color-brand-sage: #435852;
 }
 
 @layer base {
