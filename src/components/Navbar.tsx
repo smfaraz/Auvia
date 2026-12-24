@@ -107,7 +107,6 @@ export const Navbar = () => {
       { name: 'Parent coaching', href: '/aba-therapy/parent-coaching' },
     ] },
     { name: 'Insurance', href: '/insurance' },
-    { name: 'Get Started', href: '/get-started' },
     { name: 'Our Center', href: '/irving-aba-center', type: 'dropdown', items: [
       { name: 'Irving center', href: '/irving-aba-center' },
       { name: 'Areas we serve', href: '/areas-we-serve' },

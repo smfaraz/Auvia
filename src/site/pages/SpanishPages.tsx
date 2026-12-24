@@ -242,10 +242,10 @@ export function ComoEmpezar() {
         <div className="card card-green"><Scene name="letter" /><h2 style={{ fontSize: '1.5rem' }}>Cuándo le respondemos</h2><p style={{ marginTop: 14 }}>Nuestro equipo se comunica con usted dentro de 24 horas en días hábiles. Por ahora no hay lista de espera, así que su hijo puede empezar cuando su seguro apruebe el plan.</p></div>
       </div></div>
       <section className="section-tight" style={{ paddingTop: 18 }}><div className="wrap">
-        <div className="card card-pink">
-          <Scene name="search" /><h2 style={{ fontSize: '1.5rem' }}>¿Todavía no tiene diagnóstico?</h2>
+        <div className="card card-pink card--side">
+          <Scene name="search" /><div><h2 style={{ fontSize: '1.5rem' }}>¿Todavía no tiene diagnóstico?</h2>
           <p style={{ marginTop: 8 }}>La mayoría de los seguros piden un diagnóstico de autismo antes de la terapia ABA. Hable con su pediatra y pida una referencia para una evaluación de autismo. Pregunte si el evaluador acepta su seguro, incluido Medicaid, si evalúa en español y cuánto tiempo hay que esperar. Llámenos mientras espera: podemos revisar sus beneficios antes, y le compartimos recursos para el diagnóstico cerca de Irving.</p>
-          <p style={{ marginTop: 12 }}><Link className="prose-link" to="/es/diagnostico-autismo">Cómo obtener un diagnóstico de autismo →</Link></p>
+          <p style={{ marginTop: 12 }}><Link className="prose-link" to="/es/diagnostico-autismo">Cómo obtener un diagnóstico de autismo →</Link></p></div>
         </div>
       </div></section>
       <section className="section-tight"><div className="wrap"><PlansAccepted lang={L} /></div></section>

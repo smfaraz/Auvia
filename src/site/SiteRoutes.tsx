@@ -1,30 +1,146 @@
 import React from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { heroToneOf } from './ui';
-// Existing pages (current design, approved copy)
-import { Home } from '../pages/Home';
-import { Services } from '../pages/Services';
-import { About } from '../pages/About';
-import { Careers } from '../pages/Careers';
-import { Contact } from '../pages/Contact';
-import { Insurance } from '../pages/Insurance';
-import { WhatIsABA } from '../pages/WhatIsABA';
-import { WhatIsAutism } from '../pages/WhatIsAutism';
-import { LocationDetail } from '../pages/LocationDetail';
-import { ParentHelpCenter } from '../pages/ParentHelpCenter';
-import { ParentGuide } from '../pages/ParentGuide';
-import { PrivacyPolicy } from '../pages/PrivacyPolicy';
-import { Terms } from '../pages/Terms';
-import { Accessibility } from '../pages/Accessibility';
-// Pages added from the Doctor Marketing handoff, styled in the current design
-import { InClinic, InHome, DailyLiving, ParentCoaching } from './pages/ServicesEn';
-import { GetStarted } from './pages/StartEn';
-import { AutismDiagnosis, Referrals, Resources, AreasWeServe, ClinicalStandards } from './pages/InfoEn';
-import { HomeEs, CentroIrving, TerapiaAba, TerapiaEnCasa, SeguroMedicaid, ComoEmpezar, DiagnosticoAutismo, PreguntasFrecuentes } from './pages/SpanishPages';
-import { BlogMedicaidEn, BlogMedicaidEs, BlogDiagnosisEn, BlogDiagnosisEs } from './pages/Blog';
+import { page, type PageComponent } from './page';
 import { NotFoundSite } from './pages/NotFoundSite';
-import { UnapprovedSections } from './pages/UnapprovedSections';
-import { EnElCentro, RutinasDiarias, SesionesPadres, Primeros90, Nosotros, Referencias, Contacto, Empleos, QueEsAba, QueEsAutismo, Recursos, AreasAtendemos, EstandaresClinicos, Privacidad, Terminos, Accesibilidad } from './pages/SpanishMore';
+
+// Each page's code is its own download.
+const loadHome = () => import('../pages/Home');
+const Home = page(loadHome, 'Home');
+const loadServices = () => import('../pages/Services');
+const Services = page(loadServices, 'Services');
+const loadAbout = () => import('../pages/About');
+const About = page(loadAbout, 'About');
+const loadCareers = () => import('../pages/Careers');
+const Careers = page(loadCareers, 'Careers');
+const loadContact = () => import('../pages/Contact');
+const Contact = page(loadContact, 'Contact');
+const loadInsurance = () => import('../pages/Insurance');
+const Insurance = page(loadInsurance, 'Insurance');
+const loadWhatIsABA = () => import('../pages/WhatIsABA');
+const WhatIsABA = page(loadWhatIsABA, 'WhatIsABA');
+const loadWhatIsAutism = () => import('../pages/WhatIsAutism');
+const WhatIsAutism = page(loadWhatIsAutism, 'WhatIsAutism');
+const loadLocationDetail = () => import('../pages/LocationDetail');
+const LocationDetail = page(loadLocationDetail, 'LocationDetail');
+const loadParentHelpCenter = () => import('../pages/ParentHelpCenter');
+const ParentHelpCenter = page(loadParentHelpCenter, 'ParentHelpCenter');
+const loadParentGuide = () => import('../pages/ParentGuide');
+const ParentGuide = page(loadParentGuide, 'ParentGuide');
+const loadPrivacyPolicy = () => import('../pages/PrivacyPolicy');
+const PrivacyPolicy = page(loadPrivacyPolicy, 'PrivacyPolicy');
+const loadTerms = () => import('../pages/Terms');
+const Terms = page(loadTerms, 'Terms');
+const loadAccessibility = () => import('../pages/Accessibility');
+const Accessibility = page(loadAccessibility, 'Accessibility');
+const loadServicesEn = () => import('./pages/ServicesEn');
+const InClinic = page(loadServicesEn, 'InClinic');
+const InHome = page(loadServicesEn, 'InHome');
+const DailyLiving = page(loadServicesEn, 'DailyLiving');
+const ParentCoaching = page(loadServicesEn, 'ParentCoaching');
+const loadStartEn = () => import('./pages/StartEn');
+const GetStarted = page(loadStartEn, 'GetStarted');
+const loadInfoEn = () => import('./pages/InfoEn');
+const AutismDiagnosis = page(loadInfoEn, 'AutismDiagnosis');
+const Referrals = page(loadInfoEn, 'Referrals');
+const Resources = page(loadInfoEn, 'Resources');
+const AreasWeServe = page(loadInfoEn, 'AreasWeServe');
+const ClinicalStandards = page(loadInfoEn, 'ClinicalStandards');
+const loadSpanishPages = () => import('./pages/SpanishPages');
+const HomeEs = page(loadSpanishPages, 'HomeEs');
+const CentroIrving = page(loadSpanishPages, 'CentroIrving');
+const TerapiaAba = page(loadSpanishPages, 'TerapiaAba');
+const TerapiaEnCasa = page(loadSpanishPages, 'TerapiaEnCasa');
+const SeguroMedicaid = page(loadSpanishPages, 'SeguroMedicaid');
+const ComoEmpezar = page(loadSpanishPages, 'ComoEmpezar');
+const DiagnosticoAutismo = page(loadSpanishPages, 'DiagnosticoAutismo');
+const PreguntasFrecuentes = page(loadSpanishPages, 'PreguntasFrecuentes');
+const loadBlog = () => import('./pages/Blog');
+const BlogMedicaidEn = page(loadBlog, 'BlogMedicaidEn');
+const BlogMedicaidEs = page(loadBlog, 'BlogMedicaidEs');
+const BlogDiagnosisEn = page(loadBlog, 'BlogDiagnosisEn');
+const BlogDiagnosisEs = page(loadBlog, 'BlogDiagnosisEs');
+const loadUnapprovedSections = () => import('./pages/UnapprovedSections');
+const UnapprovedSections = page(loadUnapprovedSections, 'UnapprovedSections');
+const loadSpanishMore = () => import('./pages/SpanishMore');
+const EnElCentro = page(loadSpanishMore, 'EnElCentro');
+const RutinasDiarias = page(loadSpanishMore, 'RutinasDiarias');
+const SesionesPadres = page(loadSpanishMore, 'SesionesPadres');
+const Primeros90 = page(loadSpanishMore, 'Primeros90');
+const Nosotros = page(loadSpanishMore, 'Nosotros');
+const Referencias = page(loadSpanishMore, 'Referencias');
+const Contacto = page(loadSpanishMore, 'Contacto');
+const Empleos = page(loadSpanishMore, 'Empleos');
+const QueEsAba = page(loadSpanishMore, 'QueEsAba');
+const QueEsAutismo = page(loadSpanishMore, 'QueEsAutismo');
+const Recursos = page(loadSpanishMore, 'Recursos');
+const AreasAtendemos = page(loadSpanishMore, 'AreasAtendemos');
+const EstandaresClinicos = page(loadSpanishMore, 'EstandaresClinicos');
+const Privacidad = page(loadSpanishMore, 'Privacidad');
+const Terminos = page(loadSpanishMore, 'Terminos');
+const Accesibilidad = page(loadSpanishMore, 'Accesibilidad');
+
+// Address, page, and whether it uses the wrapper for pages added from the Doctor Marketing handoff.
+const PAGES: [path: string, Page: PageComponent, wrapped?: boolean][] = [
+  ['/', Home],
+  ['/aba-therapy', Services],
+  ['/irving-aba-center', LocationDetail],
+  ['/about', About],
+  ['/careers', Careers],
+  ['/contact', Contact],
+  ['/insurance', Insurance],
+  ['/what-is-aba', WhatIsABA],
+  ['/what-is-autism', WhatIsAutism],
+  ['/faq', ParentHelpCenter],
+  ['/first-90-days', ParentGuide],
+  ['/privacy', PrivacyPolicy],
+  ['/terms', Terms],
+  ['/accessibility', Accessibility],
+  ['/aba-therapy/in-clinic', InClinic, true],
+  ['/aba-therapy/in-home', InHome, true],
+  ['/aba-therapy/daily-living-skills', DailyLiving, true],
+  ['/aba-therapy/parent-coaching', ParentCoaching, true],
+  ['/get-started', GetStarted, true],
+  ['/autism-diagnosis', AutismDiagnosis, true],
+  ['/referrals', Referrals, true],
+  ['/resources', Resources, true],
+  ['/areas-we-serve', AreasWeServe, true],
+  ['/clinical-standards', ClinicalStandards, true],
+  ['/blog/texas-medicaid-aba-therapy', BlogMedicaidEn, true],
+  ['/blog/after-autism-diagnosis-next-steps', BlogDiagnosisEn, true],
+  ['/unapproved-sections', UnapprovedSections, true],
+  ['/es', HomeEs, true],
+  ['/es/centro-irving', CentroIrving, true],
+  ['/es/terapia-aba', TerapiaAba, true],
+  ['/es/terapia-en-casa', TerapiaEnCasa, true],
+  ['/es/seguro-medicaid', SeguroMedicaid, true],
+  ['/es/como-empezar', ComoEmpezar, true],
+  ['/es/diagnostico-autismo', DiagnosticoAutismo, true],
+  ['/es/preguntas-frecuentes', PreguntasFrecuentes, true],
+  ['/es/terapia-en-el-centro', EnElCentro, true],
+  ['/es/rutinas-diarias', RutinasDiarias, true],
+  ['/es/sesiones-para-padres', SesionesPadres, true],
+  ['/es/primeros-90-dias', Primeros90, true],
+  ['/es/nosotros', Nosotros, true],
+  ['/es/referencias', Referencias, true],
+  ['/es/contacto', Contacto, true],
+  ['/es/empleos', Empleos, true],
+  ['/es/que-es-aba', QueEsAba, true],
+  ['/es/que-es-autismo', QueEsAutismo, true],
+  ['/es/recursos', Recursos, true],
+  ['/es/areas-que-atendemos', AreasAtendemos, true],
+  ['/es/estandares-clinicos', EstandaresClinicos, true],
+  ['/es/privacidad', Privacidad, true],
+  ['/es/terminos', Terminos, true],
+  ['/es/accesibilidad', Accesibilidad, true],
+  ['/es/blog/medicaid-texas-terapia-aba', BlogMedicaidEs, true],
+  ['/es/blog/despues-del-diagnostico-de-autismo', BlogDiagnosisEs, true],
+];
+
+export const cleanPath = (pathname: string) => pathname.replace(/\/+$/, '') || '/';
+/** Downloads one page's code ahead of time. */
+export const preloadPage = async (pathname: string) => { await PAGES.find(([p]) => p === cleanPath(pathname))?.[1].preload(); };
+export const preloadAllPages = () => Promise.all(PAGES.map(([, Page]) => Page.preload()));
 
 // Old URLs (redirect map, Content Review Dec 16, 2026). Vercel serves these as 301s; the router covers in-app links.
 export const LEGACY_REDIRECTS: [string, string][] = [
@@ -46,66 +162,11 @@ function P({ children }: { children: React.ReactNode }) {
   return <div className="site-page" style={tone ? ({ ['--route-hero' as string]: tone } as React.CSSProperties) : undefined}>{children}</div>;
 }
 
-/** Every public page. Imported eagerly so the prerendered HTML and the first client render match. */
+/** Every public page. */
 export function SiteRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/aba-therapy" element={<Services />} />
-      <Route path="/irving-aba-center" element={<LocationDetail />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/careers" element={<Careers />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/insurance" element={<Insurance />} />
-      <Route path="/what-is-aba" element={<WhatIsABA />} />
-      <Route path="/what-is-autism" element={<WhatIsAutism />} />
-      <Route path="/faq" element={<ParentHelpCenter />} />
-      <Route path="/first-90-days" element={<ParentGuide />} />
-      <Route path="/privacy" element={<PrivacyPolicy />} />
-      <Route path="/terms" element={<Terms />} />
-      <Route path="/accessibility" element={<Accessibility />} />
-
-      <Route path="/aba-therapy/in-clinic" element={<P><InClinic /></P>} />
-      <Route path="/aba-therapy/in-home" element={<P><InHome /></P>} />
-      <Route path="/aba-therapy/daily-living-skills" element={<P><DailyLiving /></P>} />
-      <Route path="/aba-therapy/parent-coaching" element={<P><ParentCoaching /></P>} />
-      <Route path="/get-started" element={<P><GetStarted /></P>} />
-      <Route path="/autism-diagnosis" element={<P><AutismDiagnosis /></P>} />
-      <Route path="/referrals" element={<P><Referrals /></P>} />
-      <Route path="/resources" element={<P><Resources /></P>} />
-      <Route path="/areas-we-serve" element={<P><AreasWeServe /></P>} />
-      <Route path="/clinical-standards" element={<P><ClinicalStandards /></P>} />
-      <Route path="/blog/texas-medicaid-aba-therapy" element={<P><BlogMedicaidEn /></P>} />
-      <Route path="/blog/after-autism-diagnosis-next-steps" element={<P><BlogDiagnosisEn /></P>} />
-
-      <Route path="/unapproved-sections" element={<P><UnapprovedSections /></P>} />
-      <Route path="/es" element={<P><HomeEs /></P>} />
-      <Route path="/es/centro-irving" element={<P><CentroIrving /></P>} />
-      <Route path="/es/terapia-aba" element={<P><TerapiaAba /></P>} />
-      <Route path="/es/terapia-en-casa" element={<P><TerapiaEnCasa /></P>} />
-      <Route path="/es/seguro-medicaid" element={<P><SeguroMedicaid /></P>} />
-      <Route path="/es/como-empezar" element={<P><ComoEmpezar /></P>} />
-      <Route path="/es/diagnostico-autismo" element={<P><DiagnosticoAutismo /></P>} />
-      <Route path="/es/preguntas-frecuentes" element={<P><PreguntasFrecuentes /></P>} />
-      <Route path="/es/terapia-en-el-centro" element={<P><EnElCentro /></P>} />
-      <Route path="/es/rutinas-diarias" element={<P><RutinasDiarias /></P>} />
-      <Route path="/es/sesiones-para-padres" element={<P><SesionesPadres /></P>} />
-      <Route path="/es/primeros-90-dias" element={<P><Primeros90 /></P>} />
-      <Route path="/es/nosotros" element={<P><Nosotros /></P>} />
-      <Route path="/es/referencias" element={<P><Referencias /></P>} />
-      <Route path="/es/contacto" element={<P><Contacto /></P>} />
-      <Route path="/es/empleos" element={<P><Empleos /></P>} />
-      <Route path="/es/que-es-aba" element={<P><QueEsAba /></P>} />
-      <Route path="/es/que-es-autismo" element={<P><QueEsAutismo /></P>} />
-      <Route path="/es/recursos" element={<P><Recursos /></P>} />
-      <Route path="/es/areas-que-atendemos" element={<P><AreasAtendemos /></P>} />
-      <Route path="/es/estandares-clinicos" element={<P><EstandaresClinicos /></P>} />
-      <Route path="/es/privacidad" element={<P><Privacidad /></P>} />
-      <Route path="/es/terminos" element={<P><Terminos /></P>} />
-      <Route path="/es/accesibilidad" element={<P><Accesibilidad /></P>} />
-      <Route path="/es/blog/medicaid-texas-terapia-aba" element={<P><BlogMedicaidEs /></P>} />
-      <Route path="/es/blog/despues-del-diagnostico-de-autismo" element={<P><BlogDiagnosisEs /></P>} />
-
+      {PAGES.map(([path, Page, wrapped]) => <React.Fragment key={path}><Route path={path} element={wrapped ? <P><Page /></P> : <Page />} /></React.Fragment>)}
       <Route path="/services" element={<Navigate to="/aba-therapy" replace />} />
       <Route path="/locations" element={<Navigate to="/irving-aba-center" replace />} />
       <Route path="/locations/:slug" element={<Navigate to="/irving-aba-center" replace />} />

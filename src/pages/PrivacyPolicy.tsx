@@ -34,7 +34,7 @@ export const PrivacyPolicy = () => {
 
       <div className="max-w-4xl mx-auto px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="route-title-block text-center mb-16"
         >
@@ -57,7 +57,7 @@ export const PrivacyPolicy = () => {
         </nav>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="legal-sheet bg-white rounded-[32px] p-8 md:p-12 shadow-xl border border-brand-teal/5 space-y-12 text-brand-ink"

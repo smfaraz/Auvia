@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '../site/ui';
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }
 };
 
@@ -25,7 +25,7 @@ const stagger = {
 };
 
 const reveal = (i = 0) => ({
-  initial: { opacity: 0, y: 26 },
+  initial: { y: 26 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-50px' },
   transition: { duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }
@@ -76,7 +76,7 @@ export const WhatIsABA = () => {
 
           {/* High-End Visual with Signature Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
+            initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }}
             className="lp-hero__media pb-10"
           >
             <span aria-hidden="true" className="lp-flower lp-flower--float" style={{ '--c': 'var(--grape)', '--s': '80px', left: '-30px', top: '14%', zIndex: 2 } as React.CSSProperties} />
@@ -90,7 +90,7 @@ export const WhatIsABA = () => {
             </div>
 
             <motion.div
-              initial={{ y: 20, opacity: 0, rotate: 0 }}
+              initial={false}
               animate={{ y: 0, opacity: 1, rotate: 4 }}
               transition={{ delay: 0.5, duration: 0.5 }}
               className="lp-sticker lp-c-sun bottom-0 right-0 lg:-right-4 max-w-[250px]"
@@ -291,7 +291,7 @@ export const WhatIsABA = () => {
           <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-16 items-center">
             {/* Image Side with Floating Content */}
             <motion.div
-              initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+              initial={{ y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
               className="lp-photo--sm relative max-w-sm lg:max-w-none mx-auto w-full pb-8"
             >
               <Live>
@@ -425,7 +425,7 @@ export const WhatIsABA = () => {
 
             {/* Context Card */}
             <motion.div
-              initial={{ opacity: 0, x: 26 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
+              initial={{ x: 26 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
             >
               <div className="lp-block lp-block--clip lp-c-teal lp-sh-ink lg:!p-12 flex flex-col justify-center lg:rotate-1">
                 <span aria-hidden="true" className="lp-flower" style={{ '--c': 'var(--sun)', '--s': '150px', right: '-44px', top: '-44px' } as React.CSSProperties} />

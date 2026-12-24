@@ -8,8 +8,6 @@ import {
   Sparkles, Mail, Clock, Calendar, Check, HelpCircle, ChevronDown, Blocks, GraduationCap, Users, Navigation, Heart, Star
 } from 'lucide-react';
 import { GoogleCenterMap } from '../components/GoogleCenterMap';
-import { db } from '../lib/firebase';
-import { collection, getDocs } from 'firebase/firestore';
 import { Seo } from '../site/ui';
 import { knownCenters } from '../data/known-centers';
 import { centerAddress, centerSlug, normalizeCenter, type CenterRecord } from '../data/centers';
@@ -35,6 +33,7 @@ export const LocationDetail = () => {
     const timeout = window.setTimeout(() => { if (active) setLoading(false); }, 5000);
     const fetchLocation = async () => {
       try {
+        const [{ db }, { collection, getDocs }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
         const querySnapshot = await getDocs(collection(db, 'locations'));
         const centers = querySnapshot.docs.map(doc => normalizeCenter(doc.id, doc.data()));
 
@@ -227,7 +226,7 @@ export const LocationDetail = () => {
             </div>
           </div>
 
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="loc-hero-media relative">
+          <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }} className="loc-hero-media relative">
             <div className="absolute inset-0 bg-brand-teal/5 rounded-[60px] blur-3xl transform rotate-3" />
             <div className="location-image-frame rounded-[28px] overflow-hidden border-[6px] border-white relative z-10 aspect-[4/3]">
               <img
@@ -259,7 +258,7 @@ export const LocationDetail = () => {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.00 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
+            <motion.div initial={{ y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.00 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-sky flex items-center justify-center text-brand-teal">
                 <Blocks size={22} aria-hidden="true" />
               </div>
@@ -268,7 +267,7 @@ export const LocationDetail = () => {
                 In-clinic ABA, in-home ABA, daily living skills and parent coaching.
               </p>
             </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.08 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
+            <motion.div initial={{ y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.08 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-mint flex items-center justify-center text-brand-teal font-bold text-lg">
                 <GraduationCap size={22} aria-hidden="true" />
               </div>
@@ -277,7 +276,7 @@ export const LocationDetail = () => {
                 18 months to 16 years (by program): in-clinic ABA from 18 months to 10 years, in-home ABA from 18 months to 16 years.
               </p>
             </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.16 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
+            <motion.div initial={{ y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.16 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-peach/80 flex items-center justify-center text-brand-ink font-bold text-lg">
                 <Users size={22} aria-hidden="true" />
               </div>
@@ -348,7 +347,7 @@ export const LocationDetail = () => {
             {faqs.map((faq, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: idx * 0.07 }}
+                initial={{ y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: idx * 0.07 }}
                 className="loc-faq-item border border-gray-100 rounded-3xl overflow-hidden transition-all duration-300 bg-brand-cream/20"
               >
                 <button

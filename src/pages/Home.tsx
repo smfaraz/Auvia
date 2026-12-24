@@ -196,7 +196,7 @@ export const Home = () => {
   };
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     show: {
       opacity: 1,
       transition: { staggerChildren: 0.08 }
@@ -204,7 +204,7 @@ export const Home = () => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { y: 30 },
     show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } }
   };
 
@@ -254,7 +254,7 @@ export const Home = () => {
       <section className="home-hero">
         <div className="home-hero__inner">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={transitionSettings}
             className="home-hero__copy"
@@ -280,7 +280,7 @@ export const Home = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...transitionSettings, delay: 0.12 }}
             className="home-hero__media"
@@ -323,7 +323,7 @@ export const Home = () => {
         </div>
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
@@ -344,7 +344,7 @@ export const Home = () => {
       <section className="home-benefits py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-20"
@@ -365,7 +365,7 @@ export const Home = () => {
             {/* Featured card */}
             <motion.div
               variants={itemVariants}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               whileHover={tileHover(-0.6)}
@@ -446,7 +446,7 @@ export const Home = () => {
       <section className="home-next-steps py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-24"
@@ -541,7 +541,7 @@ export const Home = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="home-interest__intro"
@@ -567,7 +567,7 @@ export const Home = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="bg-white p-6 sm:p-10 rounded-[32px] sm:rounded-[48px] shadow-2xl border border-brand-teal/5"
@@ -597,7 +597,7 @@ export const Home = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
@@ -628,7 +628,7 @@ export const Home = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45 }}
@@ -657,7 +657,7 @@ export const Home = () => {
         <div className="max-w-4xl mx-auto px-6 relative">
           <AuvieSpot pose="book" size={150} className="auvie-spot--perch" />
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="flex justify-between items-end mb-16"
@@ -690,7 +690,7 @@ export const Home = () => {
       <section className="home-newsletter py-8 md:pb-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             className="bg-brand-ink rounded-[40px] md:rounded-[60px] p-8 sm:p-12 lg:p-20 relative overflow-hidden text-white"
@@ -724,7 +724,7 @@ export const Home = () => {
                   ) : (
                     <motion.form
                       key="nl-form"
-                      initial={{ opacity: 0 }}
+                      initial={false}
                       animate={{ opacity: 1 }}
                       onSubmit={handleNewsletterSubmit}
                       className="home-newsletter-form bg-white/5 p-2 rounded-[32px] backdrop-blur-sm border border-white/10 flex flex-col sm:flex-row gap-3 min-w-full sm:min-w-[400px] lg:min-w-[450px]"

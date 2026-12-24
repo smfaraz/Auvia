@@ -11,7 +11,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { MagicMascot } from './components/MagicMascot';
-import { SiteRoutes, styleRouteOf } from './site/SiteRoutes';
+import { SiteRoutes, preloadPage, styleRouteOf } from './site/SiteRoutes';
 import { StickyBar } from './site/StickyBar';
 import { LanguagePreference } from './site/lang';
 import { initAnalytics, trackPageView } from './site/analytics';
@@ -35,6 +35,17 @@ class RouteBoundary extends React.Component<{ children: React.ReactNode }, { fai
 
 function RouteLoading() {
   return <section className="route-loading" data-route-loading role="status" aria-label="Loading page"><span className="sr-only">Loading page</span><div aria-hidden="true"><div className="route-loading__line" /><div className="route-loading__line" /><div className="route-loading__line" /></div></section>;
+}
+
+/** Starts downloading a page as soon as someone points at, touches or tabs to its link, so it opens at once. */
+function preloadOnIntent() {
+  const onIntent = (event: Event) => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="/"]') : null;
+    if (link) void preloadPage(link.pathname).catch(() => {});
+  };
+  const events = ['pointerover', 'touchstart', 'focusin'] as const;
+  events.forEach((name) => document.addEventListener(name, onIntent, { passive: true }));
+  return () => events.forEach((name) => document.removeEventListener(name, onIntent));
 }
 
 // Hash targets and route focus must wait for lazy page content to mount.
@@ -86,8 +97,13 @@ export default function App() {
   );
 }
 
-const AppContent = () => {
+/** The whole page. Used by the browser and by the build (entry-server.tsx), so both draw exactly the same thing. */
+export const AppContent = () => {
   const location = useLocation();
+  // Auvie, chat and the scroll button are browser-only: added once the page is on screen.
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => { setMounted(true); }, []);
+  React.useEffect(() => preloadOnIntent(), []);
   const isAdminPage = location.pathname.startsWith('/admin');
   React.useEffect(() => { initAnalytics(); }, []);
   React.useEffect(() => { trackPageView(location.pathname); }, [location.pathname]);
@@ -108,8 +124,8 @@ const AppContent = () => {
         </React.Suspense></RouteBoundary>
       </main>
       {!isAdminPage && <Footer />}
-      {!isAdminPage && <ScrollToTopButton />}
-      {!isAdminPage && <MagicMascot noChat={NO_CHAT.has(location.pathname)} />}
+      {mounted && !isAdminPage && <ScrollToTopButton />}
+      {mounted && !isAdminPage && <MagicMascot noChat={NO_CHAT.has(location.pathname)} />}
       {!isAdminPage && <StickyBar />}
       {!isAdminPage && <LanguagePreference />}
     </div>

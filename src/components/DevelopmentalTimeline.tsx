@@ -45,7 +45,7 @@ const listVariants = {
 };
 
 const stepVariants = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { y: 22 },
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } }
 };
 
@@ -86,7 +86,7 @@ export const DevelopmentalTimeline = () => {
 
       <motion.div
         className="timeline-closing"
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}

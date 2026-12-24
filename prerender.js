@@ -10,7 +10,8 @@ const dist = path.join(__dirname, 'dist');
 const ssrEntry = path.join(__dirname, 'dist-ssr', 'entry-server.js');
 const SITE = 'https://www.auviatherapy.com';
 
-const { render, ROUTES, canonicalOf, hreflangOf, schemaOf, isPublished } = await import(pathToFileURL(ssrEntry).href);
+const { render, ROUTES, canonicalOf, hreflangOf, schemaOf, isPublished, preloadAllPages } = await import(pathToFileURL(ssrEntry).href);
+await preloadAllPages();
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -21,13 +22,16 @@ const failed = [];
 
 for (const meta of live) {
   let body;
+  const preloads = [];
   try {
     // React 19 hoists Helmet tags into the rendered body; the head copies are written below, so drop these.
     body = render(meta.path).html
       .replace(/<title[^>]*>[\s\S]*?<\/title>/g, '')
       .replace(/<meta [^>]*>/g, '')
       .replace(/<link rel="(canonical|alternate)"[^>]*>/g, '')
-      .replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '');
+      .replace(/^(<link rel="preload"[^>]*>)+/, (links) => { preloads.push(links); return ''; });
+    // The schema stays where React draws it in the body: moving it would make the browser redraw the whole page.
+    if (schemaOf(meta).length && !body.includes('application/ld+json')) throw new Error('schema missing from the page');
   } catch (err) {
     failed.push(`${meta.path}: ${err.message}`);
     continue;
@@ -44,18 +48,27 @@ for (const meta of live) {
     `<meta property="og:url" content="${canonical}" data-rh="true" />`,
     `<meta property="og:locale" content="${meta.lang === 'es' ? 'es_US' : 'en_US'}" data-rh="true" />`,
     `<meta name="robots" content="${meta.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}" data-rh="true" />`,
-    ...schemaOf(meta).map((s) => `<script type="application/ld+json" data-rh="true">${JSON.stringify(s).replace(/</g, '\\u003c')}</script>`),
+    ...preloads,
   ].join('\n  ');
   const html = template
     .replace('<html lang="en">', `<html lang="${meta.lang}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title data-rh="true">${esc(meta.title)}</title>`)
     .replace('<!--app-head-->', head)
-    .replace('<!--app-html-->', body);
+    .replace('data-page=""', `data-page="${meta.path}"`)
+    .replace('<!--app-html-->', () => body);
   const outDir = meta.path === '/' ? dist : path.join(dist, meta.path.slice(1));
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html);
   ok++;
 }
+
+// Admin gets an empty shell. Unknown addresses get 404.html, which Vercel serves with a real "404 not found" status.
+const plain = (title) => template
+  .replace(/<title>[\s\S]*?<\/title>/, `<title data-rh="true">${title}</title>`)
+  .replace('<!--app-head-->', '<meta name="robots" content="noindex, nofollow" data-rh="true" />')
+  .replace('<!--app-html-->', '');
+fs.writeFileSync(path.join(dist, 'admin.html'), plain('Admin | Auvia Behavior Centers'));
+fs.writeFileSync(path.join(dist, '404.html'), plain('Page not found | Auvia Behavior Centers'));
 
 // Sitemap: every live English and Spanish page and post, with hreflang alternates.
 const urls = live.filter((meta) => !meta.noindex).map((meta) => {

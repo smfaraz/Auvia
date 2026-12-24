@@ -4,8 +4,6 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { Phone, Mail, MapPin, ArrowRight, Smile, CheckCircle2, Stethoscope } from 'lucide-react';
-import { db } from '../lib/firebase';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Seo } from '../site/ui';
 
 export const Contact = () => {
@@ -58,6 +56,7 @@ export const Contact = () => {
     setIsSubmitting(true);
     setSubmitError(false);
     try {
+      const [{ db }, { addDoc, collection, serverTimestamp }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
       await addDoc(collection(db, 'leads'), {
         ...formData,
         smsConsent: Boolean(formData.consent),
@@ -110,7 +109,7 @@ export const Contact = () => {
 
         <motion.div
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.92, rotate: 4 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="ic-hero-photo"
@@ -127,7 +126,7 @@ export const Contact = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start relative z-10">
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
@@ -142,7 +141,7 @@ export const Contact = () => {
             <div>
               <h2 className="text-section font-kids font-bold text-brand-ink mb-6">Get in Touch</h2>
               <div className="space-y-4">
-                <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0 }} className="ic-touch-card flex items-start gap-4 sm:gap-5">
+                <motion.div initial={{ x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0 }} className="ic-touch-card flex items-start gap-4 sm:gap-5">
                   <div className="ic-chip w-14 h-14 rounded-2xl bg-brand-mint text-brand-teal flex items-center justify-center shrink-0 shadow-sm">
                     <Phone strokeWidth={1.75} aria-hidden="true" size={24} />
                   </div>
@@ -152,7 +151,7 @@ export const Contact = () => {
                     <a href="tel:9457581087" className="text-brand-teal font-bold text-lg hover:text-brand-ink transition-colors font-kids">(945) 758-1087</a>
                   </div>
                 </motion.div>
-                <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.08 }} className="ic-touch-card flex items-start gap-4 sm:gap-5">
+                <motion.div initial={{ x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.08 }} className="ic-touch-card flex items-start gap-4 sm:gap-5">
                   <div className="ic-chip w-14 h-14 rounded-2xl bg-brand-peach text-brand-teal flex items-center justify-center shrink-0 shadow-sm">
                     <Mail strokeWidth={1.75} aria-hidden="true" size={24} />
                   </div>
@@ -162,7 +161,7 @@ export const Contact = () => {
                     <a href="mailto:admin@auviatherapy.com" className="text-brand-teal font-bold text-lg hover:text-brand-ink transition-colors font-kids">admin@auviatherapy.com</a>
                   </div>
                 </motion.div>
-                <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.16 }} className="ic-touch-card flex items-start gap-4 sm:gap-5">
+                <motion.div initial={{ x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.16 }} className="ic-touch-card flex items-start gap-4 sm:gap-5">
                   <div className="ic-chip w-14 h-14 rounded-2xl bg-brand-lavender text-brand-teal flex items-center justify-center shrink-0 shadow-sm">
                     <MapPin strokeWidth={1.75} aria-hidden="true" size={24} />
                   </div>
@@ -175,7 +174,7 @@ export const Contact = () => {
               </div>
             </div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="ic-referral">
+            <motion.div initial={{ y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4 }} className="ic-referral">
               <div aria-hidden="true" className="ic-referral__badge"><Stethoscope strokeWidth={1.75} size={30} /></div>
               <h3 className="text-2xl font-kids font-bold text-brand-ink mb-4">Refer a family to Auvia</h3>
               <p className="text-brand-sage leading-relaxed mb-8 font-medium">

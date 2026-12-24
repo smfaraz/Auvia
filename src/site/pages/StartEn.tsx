@@ -50,9 +50,9 @@ export function GetStarted() {
         </div>
       </div></div>
       <section className="section-tight" style={{ paddingTop: 18 }}><div className="wrap">
-        <Link to="/autism-diagnosis" className="card card-pink" style={{ display: 'block', textDecoration: 'none' }}>
-          <Scene name="search" /><h2 style={{ fontSize: '1.5rem' }}>No diagnosis yet? Start here too. <span aria-hidden="true">→</span></h2>
-          <p style={{ marginTop: 8 }}>Most insurance plans need an autism diagnosis before ABA therapy. If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask. Read <span style={{ textDecoration: 'underline' }}>getting an autism diagnosis</span>.</p>
+        <Link to="/autism-diagnosis" className="card card-pink card--side" style={{ textDecoration: 'none' }}>
+          <Scene name="search" /><div><h2 style={{ fontSize: '1.5rem' }}>No diagnosis yet? Start here too. <span aria-hidden="true">→</span></h2>
+          <p style={{ marginTop: 8 }}>Most insurance plans need an autism diagnosis before ABA therapy. If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask. Read <span style={{ textDecoration: 'underline' }}>getting an autism diagnosis</span>.</p></div>
         </Link>
       </div></section>
       <section className="section-tight"><div className="wrap"><PlansAccepted /></div></section>

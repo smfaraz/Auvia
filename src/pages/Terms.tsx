@@ -68,7 +68,7 @@ export const Terms = () => {
       <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="route-title-block mb-16"
         >
@@ -98,7 +98,7 @@ export const Terms = () => {
             <motion.div
               key={index}
               id={`terms-section-${index + 1}`}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.04 }}
@@ -112,7 +112,7 @@ export const Terms = () => {
 
         {/* Important Notice */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-12 legal-cta bg-brand-ink rounded-[32px] p-10 text-white"

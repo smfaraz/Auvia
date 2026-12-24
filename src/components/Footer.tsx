@@ -11,7 +11,7 @@ const T = {
     programs: 'Our Programs',
     programLinks: [
       ['/aba-therapy/in-clinic', 'In-clinic ABA'], ['/aba-therapy/in-home', 'In-home ABA'], ['/aba-therapy/daily-living-skills', 'Daily living skills'],
-      ['/aba-therapy/parent-coaching', 'Parent coaching'], ['/insurance', 'Insurance and Medicaid'], ['/get-started', 'Get started'],
+      ['/aba-therapy/parent-coaching', 'Parent coaching'], ['/insurance', 'Insurance and Medicaid'], ['/get-started', 'Start here'],
     ],
     quick: 'Quick Links',
     quickLinks: [

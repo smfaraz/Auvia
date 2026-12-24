@@ -78,7 +78,7 @@ export const ParentHelpCenter = () => {
         {/* Hero Section */}
         <div className="route-title-block max-w-3xl mb-12 lg:mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-teal/10 text-brand-teal text-xs font-bold uppercase tracking-widest mb-6"
           >
@@ -86,7 +86,7 @@ export const ParentHelpCenter = () => {
             Parent resources
           </motion.div>
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
             className="text-display font-kids font-bold text-brand-ink mb-8 leading-tight"
@@ -94,7 +94,7 @@ export const ParentHelpCenter = () => {
             ABA therapy questions <span className="lp-squig text-brand-teal italic">from Irving parents</span>
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="text-lg md:text-xl lp-text font-medium leading-relaxed"
@@ -110,7 +110,7 @@ export const ParentHelpCenter = () => {
           {resources.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.08, duration: 0.45 }}
@@ -140,7 +140,7 @@ export const ParentHelpCenter = () => {
         {/* Therapy Experience Section */}
         <section className="mb-16 lg:mb-20">
           <div className="grid lg:grid-cols-2 gap-8">
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+            <motion.div initial={{ y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
               <div className="lp-block lp-block--clip lp-c-lav lp-sh-grape md:!p-11">
                 <span aria-hidden="true" className="lp-flower lp-flower--float" style={{ '--c': 'var(--grape)', '--s': '76px', right: '-18px', bottom: '-18px' } as React.CSSProperties} />
                 <div aria-hidden="true" className="lp-photo lp-photo--circle lp-peek lp-sh-grape">
@@ -167,7 +167,7 @@ export const ParentHelpCenter = () => {
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
+            <motion.div initial={{ y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }}>
               <div className="lp-block lp-block--clip lp-c-mint lp-sh-leaf md:!p-11">
                 <span aria-hidden="true" className="lp-flower lp-flower--float" style={{ '--c': 'var(--coral)', '--s': '76px', right: '-18px', bottom: '-18px' } as React.CSSProperties} />
                 <div aria-hidden="true" className="lp-photo lp-photo--circle lp-peek lp-sh-coral">
@@ -199,7 +199,7 @@ export const ParentHelpCenter = () => {
 
         <Unapproved>
         {/* Featured Guide Section */}
-        <motion.section initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="lp-cta lp-c-sky !text-left mb-16 lg:mb-20 md:!p-14">
+        <motion.section initial={{ y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="lp-cta lp-c-sky !text-left mb-16 lg:mb-20 md:!p-14">
           <span aria-hidden="true" className="lp-flower" style={{ '--c': 'var(--sun)', '--s': '130px', right: '-36px', top: '-36px' } as React.CSSProperties} />
           <span aria-hidden="true" className="lp-spark" style={{ '--c': '#ffffff', '--s': '32px', left: '46%', top: '26px' } as React.CSSProperties} />
 
@@ -260,7 +260,7 @@ export const ParentHelpCenter = () => {
             {faqs.map((faq, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}

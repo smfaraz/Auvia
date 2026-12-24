@@ -4,8 +4,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { GraduationCap, Heart, Zap, Users, ArrowRight, Smile, Star, Shield, Coffee, Sun, X, CheckCircle, Send, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { db } from '../lib/firebase';
-import { collection, query, where, onSnapshot, orderBy, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Seo } from '../site/ui';
 
 const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
@@ -90,6 +88,7 @@ export const Careers = () => {
     setIsSubmitting(true);
     setSubmitError(false);
     try {
+      const [{ db }, { addDoc, collection, serverTimestamp }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
       await addDoc(collection(db, 'job_applications'), {
         ...applyForm,
         jobId: selectedJobForApply.id,
@@ -113,14 +112,16 @@ export const Careers = () => {
   };
 
   useEffect(() => {
-    const q = query(
-      collection(db, 'jobs'),
-      where('isActive', '==', true),
-      orderBy('createdAt', 'desc')
-    );
-
+    let active = true;
+    let unsubscribe = () => {};
     const timeout = window.setTimeout(() => { setLoading(false); setJobsUnavailable(true); }, 8000);
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    const onFail = () => { clearTimeout(timeout); setLoading(false); setJobsUnavailable(true); };
+    // The jobs database code is downloaded after the page is on screen, so it doesn't slow the page down.
+    const listen = async () => {
+      const [{ db }, { collection, onSnapshot, orderBy, query, where }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
+      if (!active) return;
+      const q = query(collection(db, 'jobs'), where('isActive', '==', true), orderBy('createdAt', 'desc'));
+      unsubscribe = onSnapshot(q, (snapshot) => {
       const jobsData = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
@@ -129,9 +130,11 @@ export const Careers = () => {
       setJobs(jobsData.filter((job: any) => !/^faf$/i.test(String(job.title || "").trim())));
       setJobsUnavailable(false);
       setLoading(false);
-    }, () => { clearTimeout(timeout); setLoading(false); setJobsUnavailable(true); });
+      }, onFail);
+    };
+    listen().catch(() => { if (active) onFail(); });
 
-    return () => { clearTimeout(timeout); unsubscribe(); };
+    return () => { active = false; clearTimeout(timeout); unsubscribe(); };
   }, []);
   const benefits = [
     {
@@ -255,7 +258,7 @@ export const Careers = () => {
         {/* Hero Section */}
         <div className="mb-12 lg:mb-20 relative z-10 text-center lg:text-left">
           <motion.div className="route-title-block car-hero"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
@@ -285,7 +288,7 @@ export const Careers = () => {
           {benefits.map((benefit, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.07 }}
@@ -305,7 +308,7 @@ export const Careers = () => {
         <Unapproved>
         {/* Culture & Values */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
@@ -379,7 +382,7 @@ export const Careers = () => {
                 .map((job, i) => (
               <motion.div
                 key={job.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.05 }}
@@ -413,7 +416,7 @@ export const Careers = () => {
         <Unapproved>
         {/* Resume Drop */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}

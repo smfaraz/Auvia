@@ -122,3 +122,10 @@ a.card:hover .scene svg, .card:hover > .scene svg { transform: scale(1.04); }
 .picture-strip .scene { border: 2px solid var(--color-brand-ink); border-radius: 28px; }
 @media (min-width: 900px) { .picture-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
 .body .crumbs ol { display: flex; list-style: none; padding: 0; } .body .crumbs li { line-height: 1.5; } .body .crumbs a:not(.btn) { text-decoration: none; }
+
+/* wide card: picture beside the text, so it never fills the screen */
+.card--side { display: block; }
+@media (min-width: 768px) {
+  .card--side { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 32px; align-items: center; }
+  .card.card--side > .scene { align-self: stretch; height: auto; min-height: 240px; margin: -32px 0 -32px -32px; border-bottom: 0; border-right: 2px solid var(--color-brand-ink); border-radius: 26px 0 0 26px; }
+}

@@ -136,7 +136,7 @@ const pillars = [
       <section className="svc-hero relative pt-28 lg:pt-36 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-16 items-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="route-title-block max-w-4xl"
@@ -155,7 +155,7 @@ const pillars = [
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, rotate: -3 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="svc-hero__media"
@@ -195,7 +195,7 @@ const pillars = [
               return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -266,7 +266,7 @@ const pillars = [
         {/* HEADER AREA */}
         <div className="grid lg:grid-cols-2 gap-5 lg:gap-16 items-center lg:items-end mb-10 lg:mb-12 text-center lg:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
@@ -281,7 +281,7 @@ const pillars = [
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.08 }}
@@ -296,7 +296,7 @@ const pillars = [
           {pillars.map((pillar, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
@@ -335,7 +335,7 @@ const pillars = [
       {/* 4. CLINICAL INTEGRITY: Large Quote Section */}
       <section className="svc-quote py-14 lg:py-20 px-6 lg:px-12 relative overflow-hidden">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}

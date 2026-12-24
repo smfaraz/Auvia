@@ -75,7 +75,7 @@ export const Accessibility = () => {
       <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="route-title-block mb-16"
         >
@@ -106,7 +106,7 @@ export const Accessibility = () => {
         {/* Our Commitment */}
         <motion.div
           id="our-commitment"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="legal-card bg-white rounded-[32px] p-8 border border-brand-teal/5 shadow-sm mb-8"
@@ -123,7 +123,7 @@ export const Accessibility = () => {
             <motion.div
               key={index}
               id={`accessibility-feature-${index + 1}`}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
@@ -148,7 +148,7 @@ export const Accessibility = () => {
         {/* Assistive Tech */}
         <motion.div
           id="supported-assistive-technologies"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="legal-card bg-white rounded-[32px] p-8 border border-brand-teal/5 shadow-sm mb-8"
@@ -170,7 +170,7 @@ export const Accessibility = () => {
         {/* Known Limitations */}
         <motion.div
           id="known-limitations"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="legal-card bg-white rounded-[32px] p-8 border border-brand-teal/5 shadow-sm mb-8"
@@ -196,7 +196,7 @@ export const Accessibility = () => {
         {/* Feedback CTA */}
         <motion.div
           id="accessibility-feedback"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="legal-cta bg-brand-ink rounded-[32px] p-10 text-white"

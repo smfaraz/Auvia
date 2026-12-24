@@ -21,7 +21,7 @@ export const siteFaqs: Faq[] = [
   { q: 'How will I know my child is making progress?', a: 'Therapists record data every session. Your BCBA reviews it with you during your coaching sessions.', link: { text: 'Parent coaching', to: '/aba-therapy/parent-coaching' } },
   { q: 'Do you work with my child’s school or other therapists?', a: 'Yes. With your permission we coordinate with teachers, therapists and your pediatrician, and can help you prepare for IEP meetings. Auvia does not provide speech or occupational therapy, but your child’s own speech and OT therapists are welcome to hold sessions at our center.', link: { text: 'In-clinic ABA', to: '/aba-therapy/in-clinic' } },
   { q: 'Is ABA therapy safe and respectful?', a: 'Our clinicians follow the Behavior Analyst Certification Board (BACB) ethics code and put your child’s comfort and willingness to take part first.', link: { text: 'Our clinical standards', to: '/clinical-standards' } },
-  { q: 'How do I get started?', a: 'Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days, checks your insurance and sets up a tour.', link: { text: 'Get started', to: '/get-started' } },
+  { q: 'How do I get started?', a: 'Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days, checks your insurance and sets up a tour.', link: { text: 'Start here', to: '/get-started' } },
 ];
 
 export const siteFaqsEs: Faq[] = [

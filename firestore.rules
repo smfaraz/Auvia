@@ -98,16 +98,16 @@ service cloud.firestore {
     // Admins: Read-only for signed-in (to check own role), write only via console/server
     // Special bootstrap rule for the project owner
     match /admins/{userIdOrEmail} {
-      allow get: if isSignedIn() && (request.auth.uid == userIdOrEmail || request.auth.token.email == userIdOrEmail);
+      allow get: if isSignedIn() && (request.auth.uid == userIdOrEmail || (isEmailVerified() && request.auth.token.email == userIdOrEmail));
       allow create: if isSignedIn() && (
         (request.auth.uid == userIdOrEmail && request.auth.token.email == "syedfaraaz876@gmail.com" && request.auth.token.email_verified == true)
         ||
-        (request.auth.uid == userIdOrEmail && exists(/databases/$(database)/documents/admins/$(request.auth.token.email)))
+        (isEmailVerified() && request.auth.uid == userIdOrEmail && exists(/databases/$(database)/documents/admins/$(request.auth.token.email)))
         ||
         isAdmin()
       );
       allow update: if isAdmin() || (isSignedIn() && request.auth.uid == userIdOrEmail);
-      allow delete: if isAdmin() || (isSignedIn() && request.auth.token.email == userIdOrEmail);
+      allow delete: if isAdmin() || (isEmailVerified() && request.auth.token.email == userIdOrEmail);
       allow list: if isAdmin();
     }
 

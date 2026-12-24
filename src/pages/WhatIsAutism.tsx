@@ -11,7 +11,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '../site/ui';
 
 const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }
 };
 
@@ -20,7 +20,7 @@ const stagger = {
 };
 
 const reveal = (i = 0) => ({
-  initial: { opacity: 0, y: 26 },
+  initial: { y: 26 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-50px' },
   transition: { duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }
@@ -142,7 +142,7 @@ export const WhatIsAutism = () => {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="lp-hero__media"
@@ -237,7 +237,7 @@ export const WhatIsAutism = () => {
 
             <div className="lp-wrap grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
               <motion.div
-                initial={{ opacity: 0, x: index === 1 ? 28 : -28 }}
+                initial={{ x: index === 1 ? 28 : -28 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
@@ -256,7 +256,7 @@ export const WhatIsAutism = () => {
               </motion.div>
 
               <motion.div
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: 0.1 }}

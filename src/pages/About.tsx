@@ -30,7 +30,7 @@ export const About = () => {
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
 
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="route-title-block abt-hero mb-16 lg:mb-24 relative z-10">
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="route-title-block abt-hero mb-16 lg:mb-24 relative z-10">
           <span className="text-brand-teal text-sm font-bold uppercase tracking-widest mb-6 block font-kids">About Auvia Behavior Centers</span>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-10 leading-tight">
             About <Mark className="text-brand-teal italic">Auvia Behavior Centers</Mark>
@@ -78,7 +78,7 @@ export const About = () => {
           ].map((value, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.07 }}
@@ -103,7 +103,7 @@ export const About = () => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}

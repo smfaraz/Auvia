@@ -4,24 +4,15 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
 import { MotionConfig } from 'motion/react';
-import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
-import { SiteRoutes, styleRouteOf } from './site/SiteRoutes';
+import { AppContent } from './App';
 
 export function render(url: string) {
   const helmetContext: Record<string, unknown> = {};
   const html = renderToString(
-    <MotionConfig reducedMotion="always">
+    <MotionConfig reducedMotion="user">
       <HelmetProvider context={helmetContext}>
         <StaticRouter location={url}>
-          <div className="min-h-screen flex flex-col">
-            <a href="#main-content" className="skip-link">Skip to content</a>
-            <Navbar />
-            <main id="main-content" tabIndex={-1} className="flex-grow" data-route={styleRouteOf(url)}>
-              <SiteRoutes />
-            </main>
-            <Footer />
-          </div>
+          <AppContent />
         </StaticRouter>
       </HelmetProvider>
     </MotionConfig>,
@@ -30,4 +21,4 @@ export function render(url: string) {
 }
 
 export { ROUTES, canonicalOf, hreflangOf, schemaOf, isPublished } from './site/routes';
-export { LEGACY_REDIRECTS } from './site/SiteRoutes';
+export { LEGACY_REDIRECTS, preloadAllPages } from './site/SiteRoutes';

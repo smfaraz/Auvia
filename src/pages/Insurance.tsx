@@ -41,7 +41,7 @@ export const Insurance = () => {
 
         <motion.div
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 0.92, rotate: 4 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="ic-hero-photo"
@@ -55,7 +55,7 @@ export const Insurance = () => {
           <span aria-hidden="true" className="ic-deco ic-deco--squiggle ic-ins-deco-b" />
           <span aria-hidden="true" className="ic-deco ic-deco--heart ic-ins-deco-c" />
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
@@ -73,7 +73,7 @@ export const Insurance = () => {
               {PLANS.map((plan, i) => (
                 <motion.div
                   key={plan.name}
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={{ scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: 0.15 + i * 0.04, ease: [0.34, 1.4, 0.64, 1] }}
@@ -103,7 +103,7 @@ export const Insurance = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.08 }}

@@ -161,7 +161,7 @@ export const ParentGuide = () => {
 
         <Live>
         {/* Hero */}
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="route-title-block text-center">
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="route-title-block text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-peach/20 text-brand-ink text-xs font-bold uppercase tracking-widest mb-6">
             <FileText strokeWidth={1.75} aria-hidden="true" size={14} className="text-brand-teal" />
             New Family Guide
@@ -189,7 +189,7 @@ export const ParentGuide = () => {
             {timeline.map((phase, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08, duration: 0.45 }}
@@ -244,7 +244,7 @@ export const ParentGuide = () => {
             {Object.entries(checklistItems).map(([title, items], index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08, duration: 0.45 }}
@@ -279,7 +279,7 @@ export const ParentGuide = () => {
               {tips.map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: -10 }}
+                  initial={{ x: -10 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
@@ -307,7 +307,7 @@ export const ParentGuide = () => {
             {faqs.map((faq, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
@@ -324,7 +324,7 @@ export const ParentGuide = () => {
         <Live>
         {/* CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="lp-cta lp-c-teal"
