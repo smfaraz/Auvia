@@ -14,3 +14,6 @@ coverage/
 .vercel
 
 dist-ssr
+dist-hostinger
+auvia-config.php
+auvia-hostinger.zip

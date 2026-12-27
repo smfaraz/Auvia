@@ -1,0 +1,70 @@
+# Auvia website on Hostinger (Apache/LiteSpeed). Does the job vercel.json did on Vercel.
+Options -Indexes
+DirectorySlash Off
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+RewriteBase /
+
+# Files the host needs for the security certificate
+RewriteRule ^\.well-known/ - [L]
+
+# One address: https://www.auviatherapy.com (a temporary Hostinger address is left alone, for testing)
+RewriteCond %{HTTP_HOST} ^auviatherapy\.com$ [NC]
+RewriteRule ^(.*)$ https://www.auviatherapy.com/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.auviatherapy\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://www.auviatherapy.com/$1 [R=301,L]
+
+# No slash at the end of addresses
+RewriteCond %{THE_REQUEST} \s/[^?\s]+/[?\s]
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Old addresses
+RewriteRule ^services$ /aba-therapy [R=301,L]
+RewriteRule ^locations(/[^/]+)?$ /irving-aba-center [R=301,L]
+RewriteRule ^parent-help-center$ /faq [R=301,L]
+RewriteRule ^insurance-by-state$ /insurance [R=301,L]
+RewriteRule ^insurance-financial-assistance$ /insurance [R=301,L]
+RewriteRule ^parent-guide$ /first-90-days [R=301,L]
+RewriteRule ^home$ / [R=301,L]
+RewriteRule ^home-based$ /aba-therapy/in-home [R=301,L]
+RewriteRule ^auvia-new-family-guide\.pdf$ /first-90-days [R=302,L]
+
+# Chat and form emails
+RewriteRule ^api/(chat|lead-notify)$ api/$1.php [L]
+RewriteRule ^api/_ - [F,L]
+
+# Admin area
+RewriteRule ^admin(/.*)?$ admin.html [L]
+
+# Each page is a folder with an index.html
+RewriteCond %{REQUEST_FILENAME}/index.html -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+)$ $1/index.html [L]
+
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+AddDefaultCharset utf-8
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Pages are always checked for a newer version; files with a code in their name never change
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2|webp|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml application/manifest+json
+</IfModule>

@@ -13,7 +13,7 @@ const SITE = 'https://www.auviatherapy.com';
 const FORMS = { 'start-here': 'enquiry', referral: 'referral' };
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 
-const WELCOME = {
+export const WELCOME = {
   en: {
     subject: 'Thank you for contacting Auvia Behavior Centers',
     text: 'Thank you for your interest in Auvia; our team will reach out to you within 24 hours during business days.\n\nIf you have a question before then, call us at (945) 758-1087.\n\nAuvia Behavior Centers\n3100 Premier Dr, Suite 208, Irving, TX 75063',
