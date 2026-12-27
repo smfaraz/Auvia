@@ -122,3 +122,25 @@ a.card:hover .scene svg, .card:hover > .scene svg { transform: scale(1.04); }
 .picture-strip .scene { border: 2px solid var(--color-brand-ink); border-radius: 28px; }
 @media (min-width: 900px) { .picture-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
 .body .crumbs ol { display: flex; list-style: none; padding: 0; } .body .crumbs li { line-height: 1.5; } .body .crumbs a:not(.btn) { text-decoration: none; }
+
+/* wide card: picture beside the text, so it never fills the screen */
+.card--side { display: block; }
+@media (min-width: 768px) {
+  .card--side { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 32px; align-items: center; }
+  .card.card--side > .scene { align-self: stretch; aspect-ratio: auto; height: auto; min-height: 240px; margin: -32px 0 -32px -32px; border-bottom: 0; border-right: 2px solid var(--color-brand-ink); border-radius: 26px 0 0 26px; }
+}
+
+/* Card that sends families to the one enquiry form */
+.start-card .scene { margin: 18px 0; border: 2px solid var(--color-brand-ink); border-radius: 24px; aspect-ratio: 16 / 9; }
+.start-card .btn-row { margin-top: 18px; }
+.start-card .btn-row > * { flex: 1 1 200px; justify-content: center; }
+
+/* Illustrations that fill the empty side of a wide screen, next to a long form or list */
+.hero-scene, .form-aside > .scene, .scene.ic-panel__scene { display: none; border: 3px solid var(--color-brand-ink); border-radius: 44px; }
+@media (min-width: 1024px) {
+  .hero-scene { display: block; margin-top: 40px; box-shadow: 0 10px 0 0 var(--coral); }
+  .form-aside { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 56px; align-items: start; }
+  .form-aside > .scene { display: block; position: sticky; top: 130px; aspect-ratio: 4 / 5; box-shadow: 0 10px 0 0 var(--sun); }
+  .scene.ic-panel__scene { display: block; flex: 1 1 0; min-height: 200px; aspect-ratio: auto; margin-bottom: 28px; border-width: 2px; border-radius: 24px; }
+}
+main a[href^='tel:'] { white-space: nowrap; }

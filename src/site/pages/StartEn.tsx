@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Scene } from '../story';
-import { CheckCircle2, Clock3, FileText, CreditCard, School } from 'lucide-react';
-import { Seo, Hero, Section, Band, CallLink, PlansAccepted, Mascot, Crumbs } from '../ui';
+import { Clock3, FileText, CreditCard, School } from 'lucide-react';
+import { Seo, Section, Band, CallLink, PlansAccepted, Mascot, Crumbs } from '../ui';
 import { LeadForm } from '../LeadForm';
-import { CenterMap } from './Map';
-import { ADDRESS, EMAIL, PHONE, PHONE_TEL } from '../facts';
+import { PHONE, PHONE_TEL } from '../facts';
 
 export function GetStarted() {
   const path = '/get-started';
@@ -23,6 +22,7 @@ export function GetStarted() {
               <li className="chip chip-green hide-sm">Medicaid welcome</li>
             </ul>
             <div className="btn-row hide-sm" style={{ marginTop: 22 }}><CallLink where="get-started-hero" /></div>
+            <Scene name="phone" className="hero-scene" />
           </div>
           <LeadForm lang="en" />
         </div>
@@ -50,36 +50,13 @@ export function GetStarted() {
         </div>
       </div></div>
       <section className="section-tight" style={{ paddingTop: 18 }}><div className="wrap">
-        <Link to="/autism-diagnosis" className="card card-pink" style={{ display: 'block', textDecoration: 'none' }}>
-          <Scene name="search" /><h2 style={{ fontSize: '1.5rem' }}>No diagnosis yet? Start here too. <span aria-hidden="true">→</span></h2>
-          <p style={{ marginTop: 8 }}>Most insurance plans need an autism diagnosis before ABA therapy. If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask. Read <span style={{ textDecoration: 'underline' }}>getting an autism diagnosis</span>.</p>
+        <Link to="/autism-diagnosis" className="card card-pink card--side" style={{ textDecoration: 'none' }}>
+          <Scene name="search" /><div><h2 style={{ fontSize: '1.5rem' }}>No diagnosis yet? Get started here too. <span aria-hidden="true">→</span></h2>
+          <p style={{ marginTop: 8 }}>Most insurance plans need an autism diagnosis before ABA therapy. If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask. Read <span style={{ textDecoration: 'underline' }}>getting an autism diagnosis</span>.</p></div>
         </Link>
       </div></section>
       <section className="section-tight"><div className="wrap"><PlansAccepted /></div></section>
       <Band title="Questions first?" tour />
-    </>
-  );
-}
-
-export function Contact() {
-  const path = '/contact';
-  return (
-    <>
-      <Seo path={path} />
-      <Hero path={path} title="Contact Auvia Behavior Centers in Irving" aside={<LeadForm lang="en" />}>
-        <div className="card">
-          <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 12 }}>
-            <li><strong>Phone:</strong> <a className="prose-link" href={`tel:${PHONE_TEL}`}>{PHONE}</a> (tap to call)</li>
-            <li><strong>Email:</strong> <a className="prose-link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-            <li><strong>Address:</strong> {ADDRESS}</li>
-            <li><strong>Center hours:</strong> Monday to Friday, 8 AM to 4:30 PM; closed Saturday and Sunday</li>
-            <li><strong>In-home sessions:</strong> 8 AM to 8 PM, every day</li>
-          </ul>
-        </div>
-        <div className="card card-pink" style={{ marginTop: 16 }}><p style={{ display: 'flex', gap: 10 }}><CheckCircle2 aria-hidden="true" style={{ flex: 'none' }} />Prefer Spanish? Choose Español on the form.</p></div>
-        <p style={{ marginTop: 16 }}>Our team will reach out within 24 hours on business days.</p>
-        <div style={{ marginTop: 18 }}><CenterMap /></div>
-      </Hero>
     </>
   );
 }

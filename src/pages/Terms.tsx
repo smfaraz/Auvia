@@ -4,8 +4,10 @@ import { motion } from 'motion/react';
 import { FileText, Shield, AlertCircle, Phone, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../site/ui';
+import { LegalNote, useText } from '../site/i18n/text';
 
 export const Terms = () => {
+  const { tr, go } = useText();
   const sections = [
     {
       title: "1. Acceptance of Terms",
@@ -59,7 +61,7 @@ export const Terms = () => {
 
   return (
     <div className="legal-page inner-public-page public-page pt-20 lg:pt-24 pb-20 lg:pb-32 bg-[#FCFAF7] min-h-screen overflow-x-hidden">
-      <Seo path="/terms" />
+      <Seo path={go("/terms")} />
 
       {/* Background */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/15 top-[-5%] right-[-10%]" />
@@ -68,26 +70,27 @@ export const Terms = () => {
       <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="route-title-block mb-16"
         >
           <div className="legal-eyebrow inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-teal/10 text-brand-teal text-xs font-bold uppercase tracking-widest mb-6">
             <FileText strokeWidth={1.75} aria-hidden="true" size={14} />
-            Legal
+            {tr("Legal")}
           </div>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-6 leading-tight">
-            Terms of <span className="text-brand-teal italic">Service.</span>
+            {tr("Terms of")} <span className="text-brand-teal italic">{tr("Service.")}</span>
           </h1>
           <p className="text-lg text-brand-sage font-medium leading-relaxed">
-            Last updated: January 1, 2026. Please read these terms carefully before using our website or services.
+            {tr("Last updated: January 1, 2026. Please read these terms carefully before using our website or services.")}
           </p>
+          <LegalNote english="/terms" />
         </motion.div>
 
-        <nav aria-label="On this page" className="legal-toc">
+        <nav aria-label={tr("On this page")} className="legal-toc">
           <ul>
             {sections.map((section, index) => (
-              <li key={index}><a href={`#terms-section-${index + 1}`}>{section.title}</a></li>
+              <li key={index}><a href={`#terms-section-${index + 1}`}>{tr(section.title)}</a></li>
             ))}
           </ul>
         </nav>
@@ -98,21 +101,21 @@ export const Terms = () => {
             <motion.div
               key={index}
               id={`terms-section-${index + 1}`}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.04 }}
               className="legal-card bg-white rounded-[32px] p-8 border border-brand-teal/5 shadow-sm"
             >
-              <h2 className="text-xl font-kids font-bold text-brand-ink mb-4">{section.title}</h2>
-              <p className="text-brand-sage font-medium leading-relaxed">{section.content}</p>
+              <h2 className="text-xl font-kids font-bold text-brand-ink mb-4">{tr(section.title)}</h2>
+              <p className="text-brand-sage font-medium leading-relaxed">{tr(section.content)}</p>
             </motion.div>
           ))}
         </div>
 
         {/* Important Notice */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mt-12 legal-cta bg-brand-ink rounded-[32px] p-10 text-white"
@@ -120,9 +123,9 @@ export const Terms = () => {
           <div className="flex items-start gap-4">
             <AlertCircle strokeWidth={1.75} aria-hidden="true" size={24} className="text-brand-peach shrink-0 mt-1" />
             <div>
-              <h3 className="text-xl font-kids font-bold mb-3">Questions About These Terms?</h3>
+              <h3 className="text-xl font-kids font-bold mb-3">{tr("Questions About These Terms?")}</h3>
               <p className="text-white/70 mb-6 leading-relaxed">
-                Our team is happy to clarify any of our policies. We believe in full transparency with every family we serve.
+                {tr("Our team is happy to clarify any of our policies. We believe in full transparency with every family we serve.")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a href="tel:9457581087" className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-5 py-3 rounded-2xl transition-all font-bold text-sm">
@@ -138,11 +141,11 @@ export const Terms = () => {
 
         {/* Footer nav */}
         <div className="legal-footnav mt-12 pt-8 border-t border-brand-teal/10 flex flex-wrap gap-4 text-sm font-bold text-brand-sage">
-          <Link to="/privacy" className="hover:text-brand-teal transition-colors">Privacy Policy</Link>
+          <Link to={go("/privacy")} className="hover:text-brand-teal transition-colors">{tr("Privacy Policy")}</Link>
           <span className="text-brand-teal/30">·</span>
-          <Link to="/accessibility" className="hover:text-brand-teal transition-colors">Accessibility</Link>
+          <Link to={go("/accessibility")} className="hover:text-brand-teal transition-colors">{tr("Accessibility")}</Link>
           <span className="text-brand-teal/30">·</span>
-          <Link to="/contact" className="hover:text-brand-teal transition-colors">Contact Us</Link>
+          <Link to={go("/contact")} className="hover:text-brand-teal transition-colors">{tr("Contact Us")}</Link>
         </div>
       </div>
     </div>

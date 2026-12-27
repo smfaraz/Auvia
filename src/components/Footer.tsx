@@ -3,6 +3,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { LocationMap } from './LocationMap';
 import { LanguageSwitch } from '../site/lang';
+import { SOCIAL } from '../site/facts';
+
+const social = [
+  { name: 'Facebook', href: SOCIAL.facebook, Icon: Facebook },
+  { name: 'Instagram', href: SOCIAL.instagram, Icon: Instagram },
+  { name: 'LinkedIn', href: SOCIAL.linkedin, Icon: Linkedin },
+].filter((s) => s.href);
 
 // Footer text in both languages; Spanish pages (/es/...) show the Spanish column labels and links.
 const T = {
@@ -57,17 +64,15 @@ export const Footer = () => {
             <Link to={t.home} className="flex items-center gap-3 group">
               <img src="/brand/auvia-logo.webp" alt="Auvia" width={560} height={254} loading="lazy" className="h-12 w-auto" />
             </Link>
-            <div className="flex gap-4">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-2xl bg-brand-mint/30 text-brand-teal flex items-center justify-center hover:bg-brand-teal hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
-                <Facebook size={18} />
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-2xl bg-brand-mint/30 text-brand-teal flex items-center justify-center hover:bg-brand-teal hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
-                <Instagram size={18} />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-2xl bg-brand-mint/30 text-brand-teal flex items-center justify-center hover:bg-brand-teal hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
-                <Linkedin size={18} />
-              </a>
-            </div>
+            {social.length > 0 && (
+              <div className="flex gap-4">
+                {social.map(({ name, href, Icon }) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="w-10 h-10 rounded-2xl bg-brand-mint/30 text-brand-teal flex items-center justify-center hover:bg-brand-teal hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
+                    <Icon size={18} />
+                  </a>
+                ))}
+              </div>
+            )}
             <div className="flex items-center gap-3">
               <span className="text-xs font-bold uppercase tracking-widest text-brand-ink font-kids">{t.language}</span>
               <LanguageSwitch />
@@ -109,7 +114,7 @@ export const Footer = () => {
         </div>
 
         <div className="footer-map">
-          <LocationMap />
+          <LocationMap lang={t === T.es ? 'es' : 'en'} />
         </div>
 
         <div className="pt-12 border-t border-brand-teal/10 flex flex-col md:flex-row justify-between items-center gap-8 text-xs font-bold text-brand-sage font-kids">

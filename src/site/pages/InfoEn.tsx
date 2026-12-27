@@ -91,7 +91,7 @@ export function AutismDiagnosis() {
       <Story title="We can share diagnosis resources" id="resources" scene="letter" tone="sun">
         <p>Call <a className="prose-link" href={`tel:${PHONE_TEL}`}>{PHONE}</a> and we will share diagnosis resources near Irving, including options that accept Medicaid and options in Spanish.</p>
       </Story>
-      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }
@@ -120,7 +120,7 @@ export function First90() {
         </div>
         <p style={{ marginTop: 16 }}>Every child moves at their own pace; your BCBA will explain what progress looks like for your child.</p>
       </Section>
-      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }
@@ -157,7 +157,7 @@ export function About() {
         <div className="card"><h2 style={{ fontSize: '1.5rem' }}>Our team</h2><p style={{ marginTop: 8 }}>Every child’s plan is written and supervised by a Board Certified Behavior Analyst (BCBA), with RBTs and behavior technicians working one-on-one under their supervision.</p></div>
         <div className="card"><h2 style={{ fontSize: '1.5rem' }}>Our center</h2><p style={{ marginTop: 8 }}>3100 Premier Dr, Suite 208, Irving, TX 75063. <Link className="prose-link" to="/irving-aba-center">Visit our Irving center</Link>.</p></div>
       </div></div>
-      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }
@@ -180,7 +180,7 @@ export function Referrals() {
         </div>
         <p style={{ marginTop: 18, fontWeight: 600 }}>Our team responds to every referral within 24 hours on business days.</p>
       </Section>
-      <Section id="refer"><div style={{ maxWidth: 760 }}><ReferralForm lang="en" /></div></Section>
+      <Section id="refer"><div className="form-aside"><ReferralForm lang="en" /><Scene name="letter" /></div></Section>
       <Band title="Refer a family" text={`Call ${PHONE}.`} noStart />
     </>
   );
@@ -214,7 +214,7 @@ export function WhatIsAba() {
       </div></div>
       <section className="section-tight"><div className="wrap"><p>Ready to begin? Here is <Link className="prose-link" to="/get-started">how to start ABA at Auvia</Link>.</p></div></section>
       <Faqs items={whatIsAbaFaqs} title="Questions parents ask about ABA" />
-      <Band title="Have a question about ABA for your child?" text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Have a question about ABA for your child?" text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }
@@ -243,7 +243,7 @@ export function WhatIsAutism() {
       <Section title="How ABA therapy can help" id="aba"><div className="card"><p>ABA therapy helps children build communication, social, play and daily living skills in small steps, planned around their strengths and your family’s goals. Auvia provides ABA in Las Colinas, Irving, for children 18 months to 16 years.</p></div></Section>
       <Faqs items={whatIsAutismFaqs} title="Questions parents ask about autism" />
       <section className="section-tight" style={{ paddingTop: 0 }}><div className="wrap"><p className="note">This page is general information for parents and does not replace advice from your child’s doctor.</p></div></section>
-      <Band title="Call (945) 758-1087 or start the form" text="Our team will reach out within 24 hours on business days, in English or Spanish." />
+      <Band title="Call (945) 758-1087 or start the form" text="Our team will reach out within 24 hours on business days, in English or Spanish." />
     </>
   );
 }
@@ -257,7 +257,7 @@ export function Resources() {
       <Seo path={path} />
       <Hero path={path} title="Parent resources: guides and articles from Auvia"
         lead={<p>Clear, practical guides for families in Irving and nearby cities, from your first questions about autism to your first months of ABA therapy.</p>} />
-      <Section title="Start here" id="start">
+      <Section title="Get started" id="start">
         <div className="grid-3">
           <LinkCard scene="play" to="/what-is-aba" title="What is ABA therapy?" tone="yellow">How ABA works, who provides it and what to expect.</LinkCard>
           <LinkCard scene="search" to="/what-is-autism" title="Understanding autism" tone="green">Common signs, screening and next steps.</LinkCard>
@@ -318,7 +318,7 @@ export function AreasWeServe() {
         <LinkCard scene="card" to="/insurance" title="Insurance for families across the area" tone="sky">We accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process. We check your benefits for you.</LinkCard>
         <LinkCard scene="coach" to="/es" title="Help in English and Spanish" tone="yellow">Our intake team speaks Spanish, so you can call or fill out the form in Spanish.</LinkCard>
       </div></div>
-      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }

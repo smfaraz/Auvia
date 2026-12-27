@@ -21,25 +21,27 @@ export function pathIn(pathname: string, lang: Lang): string {
 }
 
 /**
- * Keeps the visitor in the language they chose:
- * - first page of a visit: if they chose another language before and this page has a twin, go to the twin;
+ * Remembers the visitor's language without overruling a link:
+ * - a link, ad or search result always opens in its own language;
+ * - only someone who comes straight to the English home page (typed address or bookmark) and used Spanish before goes to /es;
  * - every later page they open: remember that page's language.
  */
 export function LanguagePreference() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
-  const first = React.useRef(true);
+  const last = React.useRef<string | null>(null);
   React.useEffect(() => {
-    if (pathname.startsWith('/admin')) return;
+    if (pathname.startsWith('/admin') || last.current === pathname) return;
+    const first = last.current === null;
+    last.current = pathname;
     const pageLang = langOfPath(pathname);
-    if (first.current) {
-      first.current = false;
+    if (first) {
       const pref = readLangPref();
-      const twin = ROUTE_MAP[pathname]?.twin;
-      if (pref && pref !== pageLang && twin) { navigate(twin + hash, { replace: true }); return; }
+      if (pref === 'es' && pathname === '/' && !search && !document.referrer) { navigate('/es' + hash, { replace: true }); return; }
+      if (pref) return;
     }
     if (ROUTE_MAP[pathname]) saveLangPref(pageLang);
-  }, [pathname, hash, navigate]);
+  }, [pathname, search, hash, navigate]);
   return null;
 }
 

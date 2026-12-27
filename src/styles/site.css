@@ -54,6 +54,11 @@ a.card { color: inherit; transition: transform .28s cubic-bezier(.34,1.4,.64,1),
 .card p { color: var(--color-brand-sage); font-weight: 500; }
 .card h3 + p, .card p + p { margin-top: 8px; }
 .grid-2, .grid-3, .grid-4 { display: grid; gap: 26px; }
+/* A row of cards between colour bands: clear of the waves, with room for the card's own drop */
+.site-page > .wrap:has(> :is(.grid-2, .grid-3)) { padding-bottom: 40px; }
+.site-page > :is(.story, .hero, .day) + .wrap:has(> :is(.grid-2, .grid-3)) { padding-top: 40px; }
+/* A last card on its own sits in the middle */
+@media (min-width: 768px) { .grid-2 > .card:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); } .grid-3 > .card:last-child:nth-child(3n+1):not(:only-child) { grid-column: 2; } }
 @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -117,7 +122,7 @@ a.card { color: inherit; transition: transform .28s cubic-bezier(.34,1.4,.64,1),
 .band .btn-row { z-index: 1; }
 
 /* Reviewed line, notes, mascot */
-.reviewed { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #fff; border: 2px solid var(--color-brand-ink); font-size: .88rem; font-weight: 700; margin-top: 18px; position: relative; z-index: 2; color: var(--color-brand-ink); }
+.reviewed { width: fit-content; justify-self: start; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #fff; border: 2px solid var(--color-brand-ink); font-size: .88rem; font-weight: 700; margin-top: 18px; position: relative; z-index: 2; color: var(--color-brand-ink); }
 .note { font-size: 1.0625rem; color: var(--color-brand-sage); }
 .mascot { width: 120px; height: auto; }
 
@@ -143,7 +148,9 @@ a.card { color: inherit; transition: transform .28s cubic-bezier(.34,1.4,.64,1),
 .form-card--bare { background: transparent; border: 0; box-shadow: none; padding: 0; }
 .form-card h2, .form-card h3 { font-size: 1.7rem; }
 .form-grid { display: grid; gap: 18px; margin-top: 20px; }
-@media (min-width: 640px) { .form-grid .half { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } }
+.form-grid .half { display: grid; gap: 18px; }
+/* Side by side fields share their rows (label, box, message), so a label on two lines never pushes one box lower */
+@media (min-width: 640px) { .form-grid .half { grid-template-columns: 1fr 1fr; gap: 6px 18px; } .form-grid .half > .field { grid-row: span 3; grid-template-rows: subgrid; } .form-grid .half > .field > label { align-self: end; } }
 .field { display: grid; gap: 6px; }
 .field > label, .fieldset > legend { font-family: var(--font-kids); font-weight: 700; font-size: 1rem; }
 .req { font-weight: 500; color: var(--color-brand-sage); font-size: .82rem; font-family: var(--font-sans); }

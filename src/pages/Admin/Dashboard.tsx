@@ -1021,6 +1021,14 @@ export const AdminDashboard = () => {
                         <div className="lg:hidden text-[10px] font-extrabold text-brand-ink/60 uppercase tracking-[0.15em] mb-2">Center Location</div>
                         <div className="text-sm font-medium capitalize">{lead.center || '—'}</div>
                         <div className="text-xs text-brand-sage">ZIP {lead.zipCode || '—'}</div>
+                        {lead.interest === 'tour' && (
+                          <div className="text-[11px] font-bold mt-1.5 mr-1 px-2 py-0.5 inline-block rounded-full bg-[#ffe08a] text-brand-ink border-2 border-brand-ink">Wants a tour</div>
+                        )}
+                        {(lead.fromPage || lead.utmSource) && (
+                          <div className="text-xs text-brand-sage mt-1 break-words">
+                            {[lead.fromPage && `From ${lead.fromPage === '/' ? 'Home' : lead.fromPage}`, lead.utmSource && `Ad: ${lead.utmSource}`].filter(Boolean).join(' · ')}
+                          </div>
+                        )}
                         {lead.source && (
                           <div className="text-[11px] font-bold capitalize mt-1.5 px-2 py-0.5 inline-block rounded-full bg-[#c4f1dc] text-brand-ink border-2 border-brand-ink">
                             {lead.source.replace(/_/g, ' ')}
@@ -1700,6 +1708,20 @@ export const AdminDashboard = () => {
                           <span className="text-brand-sage font-bold">Source:</span>
                           <span className="col-span-2 text-brand-ink capitalize">{selectedLead.source ? selectedLead.source.replace(/_/g, ' ') : '—'}</span>
                         </div>
+                        {([
+                          ['Asked for', selectedLead.interest === 'tour' ? 'A tour' : ''],
+                          ['Came from', selectedLead.fromPage],
+                          ['First page', selectedLead.landingPage],
+                          ['Ad source', selectedLead.utmSource],
+                          ['Ad type', selectedLead.utmMedium],
+                          ['Campaign', selectedLead.utmCampaign],
+                          ['Website', selectedLead.referrer],
+                        ] as [string, string | undefined][]).filter(([, value]) => value).map(([label, value]) => (
+                          <div key={label} className="grid grid-cols-3">
+                            <span className="text-brand-sage font-bold">{label}:</span>
+                            <span className="col-span-2 break-all text-brand-ink">{value === '/' ? 'Home' : value}</span>
+                          </div>
+                        ))}
                         <div className="grid grid-cols-3">
                           <span className="text-brand-sage font-bold">Created:</span>
                           <span className="col-span-2 text-brand-ink font-mono">

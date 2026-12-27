@@ -8,8 +8,11 @@ import {
 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Seo } from '../site/ui';
+import { useText } from '../site/i18n/text';
 
-const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
+const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => {
+  const { tr, go } = useText();
+  return (
   <motion.span
     className={`bp-mark ${className}`}
     initial={{ backgroundSize: '0% 0.34em' }}
@@ -20,10 +23,12 @@ const Mark = ({ children, className = '' }: { children: React.ReactNode; classNa
     {children}
   </motion.span>
 );
+};
 
 const ribbonIcons = [Compass, Star, Home, Heart, Users, Sparkles, Utensils, Smile, BookOpen, Baby];
 
 export const Services = () => {
+  const { tr, go, lang } = useText();
   const navigate = useNavigate();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 const pillars = [
@@ -130,32 +135,32 @@ const pillars = [
   return (
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page bg-brand-cream min-h-screen relative overflow-x-hidden">
-      <Seo path="/aba-therapy" />
+      <Seo path={go("/aba-therapy")} />
 
       {/* 1. HERO SECTION: colour band with a shaped photo */}
       <section className="svc-hero relative pt-28 lg:pt-36 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 w-full grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-16 items-center">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="route-title-block max-w-4xl"
         >
           <h1 className="text-display font-kids font-bold text-brand-ink mb-6 lg:mb-8 leading-[0.95] tracking-tighter text-center lg:text-left">
-            ABA therapy for children <br className="hidden lg:block" />
-            <Mark className="text-brand-teal italic">in Irving.</Mark>
+            {tr("ABA therapy for children")} <br className="hidden lg:block" />
+            <Mark className="text-brand-teal italic">{tr("in Irving.")}</Mark>
           </h1>
 
           <p className="svc-hero__lead text-body-main font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0 text-center lg:text-left mb-6">
-            Applied Behavior Analysis (ABA) helps children with autism build communication, social, play and everyday skills, one small step at a time. At Auvia, every plan is written by a Board Certified Behavior Analyst (BCBA) after a full assessment, delivered by trained therapists (RBTs), and reviewed often so it keeps fitting your child. Learn <Link to="/what-is-aba" className="text-brand-teal underline underline-offset-4">what ABA therapy is</Link> and read <Link to="/clinical-standards" className="text-brand-teal underline underline-offset-4">our clinical standards</Link>.
+            {tr("Applied Behavior Analysis (ABA) helps children with autism build communication, social, play and everyday skills, one small step at a time. At Auvia, every plan is written by a Board Certified Behavior Analyst (BCBA) after a full assessment, delivered by trained therapists (RBTs), and reviewed often so it keeps fitting your child. Learn")}{lang === 'en' && <> <Link to="/what-is-aba" className="text-brand-teal underline underline-offset-4">what ABA therapy is</Link> and read <Link to="/clinical-standards" className="text-brand-teal underline underline-offset-4">our clinical standards</Link>.</>}
           </p>
           <div className="svc-hero__note p-4 rounded-2xl font-bold text-sm max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
-            No diagnosis yet? Most insurance plans need an autism diagnosis before ABA therapy. We will share diagnosis resources near Irving, including options that accept Medicaid.
+            {tr("No diagnosis yet? Most insurance plans need an autism diagnosis before ABA therapy. We will share diagnosis resources near Irving, including options that accept Medicaid.")}
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, rotate: -3 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="svc-hero__media"
@@ -195,7 +200,7 @@ const pillars = [
               return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -207,13 +212,13 @@ const pillars = [
                 <div className={`svc-program__body w-full text-left ${stacked ? '' : 'lg:w-1/2'}`}>
                   <div className="svc-program__age inline-flex items-center gap-3 px-5 lg:px-6 py-2.5 rounded-full text-xs lg:text-xs font-bold font-kids mb-5 lg:mb-6 tracking-widest">
                     {service.icon}
-                    {service.age}
+                    {tr(service.age)}
                   </div>
                   <h2 className="text-section font-kids font-bold text-brand-ink mb-4 lg:mb-5 leading-tight">
-                    {service.title}
+                    {tr(service.title)}
                   </h2>
                   <p className="svc-program__text text-body-main mb-5 lg:mb-8 leading-relaxed font-medium">
-                    {service.description}
+                    {tr(service.description)}
                   </p>
 
                   <div className="svc-features grid grid-cols-2 gap-2 sm:gap-3 mb-6 lg:mb-9 text-left">
@@ -222,21 +227,21 @@ const pillars = [
                         <div className="svc-feature__tick w-8 h-8 rounded-full flex items-center justify-center shrink-0">
                           <CheckCircle2 strokeWidth={2.25} aria-hidden="true" size={16} />
                         </div>
-                        {f}
+                        {tr(f)}
                       </div>
                     ))}
                   </div>
 
                   <div className="flex flex-col sm:flex-row flex-wrap gap-4 lg:gap-7 items-center justify-center sm:justify-start">
                     <button
-                      onClick={() => navigate('/contact')}
+                      onClick={() => navigate(go('/get-started#start-form'))}
                       className="w-full sm:w-auto bg-brand-ink text-white px-8 lg:px-9 py-3.5 font-kids font-bold text-base lg:text-lg hover:bg-brand-teal flex items-center justify-center gap-3"
                     >
-                      Start here <ArrowRight strokeWidth={2} aria-hidden="true" size={20} />
+                      {tr("Get started")} <ArrowRight strokeWidth={2} aria-hidden="true" size={20} />
                     </button>
                     <div className="svc-program__badge flex items-center gap-2 font-bold text-xs lg:text-xs uppercase tracking-widest">
                       <ShieldCheck strokeWidth={2} aria-hidden="true" size={18} />
-                      Medicaid welcome
+                      {tr("Medicaid welcome")}
                     </div>
                   </div>
                 </div>
@@ -245,7 +250,7 @@ const pillars = [
                   <div className="svc-program__photo relative z-10">
                     <img loading="lazy" decoding="async"
                       src={service.image}
-                      alt={service.title}
+                      alt={tr(service.title)}
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />
@@ -266,28 +271,28 @@ const pillars = [
         {/* HEADER AREA */}
         <div className="grid lg:grid-cols-2 gap-5 lg:gap-16 items-center lg:items-end mb-10 lg:mb-12 text-center lg:text-left">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
           >
             <span className="svc-focus__eyebrow text-xs lg:text-sm font-bold uppercase tracking-[0.2em] font-kids mb-3 lg:mb-4 block">
-              How ABA works at Auvia
+              {tr("How ABA works at Auvia")}
             </span>
             <h2 className="text-display font-kids font-bold text-brand-ink leading-tight">
-              Play-based, <br className="hidden lg:block" />
-              <Mark className="text-brand-teal italic">BCBA-led.</Mark>
+              {tr("Play-based,")} <br className="hidden lg:block" />
+              <Mark className="text-brand-teal italic">{tr("BCBA-led.")}</Mark>
             </h2>
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.08 }}
             className="svc-focus__lead text-lg lg:text-xl font-medium leading-relaxed max-w-lg mx-auto lg:mx-0"
           >
-            Sessions focus on exploring new things, building communication and enjoying time with others, so practice feels familiar and fun.
+            {tr("Sessions focus on exploring new things, building communication and enjoying time with others, so practice feels familiar and fun.")}
           </motion.p>
         </div>
 
@@ -296,33 +301,33 @@ const pillars = [
           {pillars.map((pillar, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               className={`svc-pillar svc-pillar--${idx} rounded-[28px] p-7 lg:p-9 flex flex-col h-full`}
             >
               <div className="svc-pillar__icon w-14 h-14 rounded-full flex items-center justify-center mb-5 lg:mb-6">
-                {React.cloneElement(pillar.icon as React.ReactElement, { size: 24 })}
+                {tr(React.cloneElement(pillar.icon as React.ReactElement, { size: 24 }))}
               </div>
 
-              <h3 className="text-small-heading font-kids font-bold text-brand-ink mb-3 lg:mb-4">{pillar.title}</h3>
-              <p className="svc-pillar__text text-base font-medium mb-5 leading-relaxed">{pillar.description}</p>
+              <h3 className="text-small-heading font-kids font-bold text-brand-ink mb-3 lg:mb-4">{tr(pillar.title)}</h3>
+              <p className="svc-pillar__text text-base font-medium mb-5 leading-relaxed">{tr(pillar.description)}</p>
 
               <div className="svc-pillar__list space-y-3 mb-6 flex-grow text-left">
                 {pillar.details.map((detail, dIdx) => (
                   <div key={dIdx} className="flex items-center gap-3 text-xs lg:text-sm font-bold text-brand-ink/80 font-kids">
                     <CheckCircle2 strokeWidth={1.75} aria-hidden="true" size={16} className="text-brand-teal shrink-0" />
-                    {detail}
+                    {tr(detail)}
                   </div>
                 ))}
               </div>
 
               <button
-                onClick={() => navigate('/what-is-aba')}
+                onClick={() => navigate(go('/what-is-aba'))}
                 className="svc-pillar__more mt-auto self-start flex items-center gap-2 font-bold font-kids group/btn"
               >
-                Learn More <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} className="group-hover/btn:translate-x-1 transition-transform" />
+                {tr("Learn More")} <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} className="group-hover/btn:translate-x-1 transition-transform" />
               </button>
             </motion.div>
           ))}
@@ -335,7 +340,7 @@ const pillars = [
       {/* 4. CLINICAL INTEGRITY: Large Quote Section */}
       <section className="svc-quote py-14 lg:py-20 px-6 lg:px-12 relative overflow-hidden">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -345,7 +350,7 @@ const pillars = [
             <span className="svc-quote__star"><Star strokeWidth={2} aria-hidden="true" size={26} /></span>
             <span className="svc-quote__chat" aria-hidden="true"><MessageCircle strokeWidth={2} size={22} /></span>
             <h3 className="svc-quote__text font-kids font-bold text-brand-ink italic">
-              BCBAs (Board Certified Behavior Analysts) design and supervise every plan. RBTs (Registered Behavior Technicians) and behavior technicians work one-on-one with your child under BCBA supervision.
+              {tr("BCBAs (Board Certified Behavior Analysts) design and supervise every plan. RBTs (Registered Behavior Technicians) and behavior technicians work one-on-one with your child under BCBA supervision.")}
             </h3>
           </div>
           <div className="svc-quote__by inline-flex flex-row items-center gap-3 sm:gap-4">
@@ -354,17 +359,18 @@ const pillars = [
               <source srcSet="/images/kids-team.webp" type="image/webp" />
               <img
                  src="/images/kids-team.webp"
-                 alt="Auvia care team"
+                 alt={tr("Auvia care team")}
                  className="w-14 h-14 lg:w-16 lg:h-16 rounded-full object-cover shrink-0"
                  loading="lazy"
                  decoding="async"
               />
             </picture>
             <div className="text-left">
-              <p className="font-bold text-brand-ink font-kids">Who provides care</p>
-              <p className="svc-quote__role text-xs lg:text-sm font-bold tracking-widest uppercase">Auvia does not provide speech or occupational therapy, but your child’s own speech and OT therapists are welcome to hold their sessions at our center.</p>
+              <p className="font-bold text-brand-ink font-kids">{tr("Who provides care")}</p>
+              <p className="svc-quote__role text-xs lg:text-sm font-bold tracking-widest uppercase">{tr("Auvia does not provide speech or occupational therapy, but your child’s own speech and OT therapists are welcome to hold their sessions at our center.")}</p>
             </div>
           </div>
+          {lang === 'es' && <p className="mt-8 text-lg font-bold text-brand-ink">Llame al <a href="tel:+19457581087" className="underline underline-offset-4">(945) 758-1087</a> o llene el formulario. Nuestro equipo se comunicará con usted dentro de 24 horas en días hábiles.</p>}
         </motion.div>
         <span className="svc-quote__flower" aria-hidden="true" />
       </section>

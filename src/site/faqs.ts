@@ -6,7 +6,7 @@ export const homeFaqs: Faq[] = [
   { q: 'Do you accept Medicaid?', a: 'Yes. We accept Texas Medicaid and BCBS Medicaid, as well as BCBS, Aetna and Curative. Cigna, Wellpoint and TRICARE are in process.' },
   { q: 'Does my child need a diagnosis first?', a: 'Most insurance plans require an autism diagnosis before ABA starts. If your child does not have one, we can share diagnosis resources near Irving.' },
   { q: 'Is there a waitlist?', a: 'Not right now. Once we check your benefits and your insurance approves your child’s plan, therapy can begin.' },
-  { q: 'How do I get started?', a: 'Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days, checks your insurance and sets up a tour.' },
+  { q: 'How do I get started?', a: 'Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days, checks your insurance and sets up a tour.' },
 ];
 
 export const siteFaqs: Faq[] = [
@@ -21,7 +21,7 @@ export const siteFaqs: Faq[] = [
   { q: 'How will I know my child is making progress?', a: 'Therapists record data every session. Your BCBA reviews it with you during your coaching sessions.', link: { text: 'Parent coaching', to: '/aba-therapy/parent-coaching' } },
   { q: 'Do you work with my child’s school or other therapists?', a: 'Yes. With your permission we coordinate with teachers, therapists and your pediatrician, and can help you prepare for IEP meetings. Auvia does not provide speech or occupational therapy, but your child’s own speech and OT therapists are welcome to hold sessions at our center.', link: { text: 'In-clinic ABA', to: '/aba-therapy/in-clinic' } },
   { q: 'Is ABA therapy safe and respectful?', a: 'Our clinicians follow the Behavior Analyst Certification Board (BACB) ethics code and put your child’s comfort and willingness to take part first.', link: { text: 'Our clinical standards', to: '/clinical-standards' } },
-  { q: 'How do I get started?', a: 'Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days, checks your insurance and sets up a tour.', link: { text: 'Get started', to: '/get-started' } },
+  { q: 'How do I get started?', a: 'Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days, checks your insurance and sets up a tour.', link: { text: 'Get started', to: '/get-started' } },
 ];
 
 export const siteFaqsEs: Faq[] = [
@@ -32,11 +32,11 @@ export const siteFaqsEs: Faq[] = [
   { q: '¿Cuántas horas por semana necesitará mi hijo?', a: 'Depende de sus necesidades y metas. Su BCBA recomienda las horas después de la evaluación, y su seguro las aprueba.' },
   { q: '¿Hay lista de espera?', a: 'Por ahora no. Cuando revisamos sus beneficios y su seguro aprueba el plan de su hijo, la terapia puede empezar.', link: { text: 'Cómo empezar', to: '/es/como-empezar' } },
   { q: '¿Me atienden en español?', a: 'Sí. Nuestro equipo de admisión habla español, así que puede llamarnos o llenar el formulario en español.' },
-  { q: '¿Cuál es su horario?', a: 'El centro abre de lunes a viernes, de 8 a. m. a 4:30 p. m., y cierra los fines de semana. Las sesiones en casa se pueden programar de 8 a. m. a 8 p. m., todos los días.', link: { text: 'Nuestro centro', to: '/es/centro-irving' } },
+  { q: '¿Cuál es su horario?', a: 'El centro abre de lunes a viernes, de 8 a. m. a 4:30 p. m., y cierra los fines de semana. Las sesiones en casa se pueden programar de 8 a. m. a 8 p. m., todos los días.', link: { text: 'Nuestro centro', to: '/es/centro-irving' } },
   { q: '¿Cómo sabré si mi hijo avanza?', a: 'Los terapeutas registran datos en cada sesión. Su BCBA los revisa con usted en las sesiones para padres.' },
   { q: '¿Trabajan con la escuela y otros terapeutas de mi hijo?', a: 'Sí. Con su permiso, coordinamos con maestros, terapeutas y su pediatra, y le ayudamos a preparar las reuniones del IEP. Auvia no ofrece terapia del habla ni ocupacional, pero los terapeutas de su hijo pueden dar sus sesiones en nuestro centro.' },
   { q: '¿La terapia ABA es segura y respetuosa?', a: 'Nuestros clínicos siguen el código de ética de la Junta de Certificación de Analistas de Conducta (BACB) y ponen primero la comodidad de su hijo y su disposición a participar.' },
-  { q: '¿Cómo empiezo?', a: 'Llame al (945) 758-1087 o llene el formulario. Nuestro equipo se comunica con usted dentro de 24 horas en días hábiles, revisa su seguro y agenda una visita.', link: { text: 'Cómo empezar', to: '/es/como-empezar' } },
+  { q: '¿Cómo empiezo?', a: 'Llame al (945) 758-1087 o llene el formulario. Nuestro equipo se comunica con usted dentro de 24 horas en días hábiles, revisa su seguro y agenda una visita.', link: { text: 'Cómo empezar', to: '/es/como-empezar' } },
 ];
 
 export const inClinicFaqs: Faq[] = [
@@ -55,7 +55,7 @@ export const inHomeFaqs: Faq[] = [
 
 export const inHomeFaqsEs: Faq[] = [
   { q: '¿Medicaid cubre la terapia ABA en casa?', a: 'Se puede autorizar cuando es parte del plan de su hijo. Revisamos sus beneficios y pedimos la autorización con usted.' },
-  { q: '¿Puede haber sesiones el fin de semana?', a: 'Sí. Las sesiones en casa se pueden programar de 8 a. m. a 8 p. m., todos los días.' },
+  { q: '¿Puede haber sesiones el fin de semana?', a: 'Sí. Las sesiones en casa se pueden programar de 8 a. m. a 8 p. m., todos los días.' },
   { q: '¿Tengo que estar en casa?', a: 'Sí. Un adulto debe estar en casa durante cada sesión.' },
 ];
 
@@ -87,7 +87,7 @@ export const inClinicFaqsEs: Faq[] = [
   { q: '¿Qué edades atienden en el centro?', a: 'La terapia ABA en el centro es para niños de 18 meses a 10 años. Para niños mayores, pregunte por la terapia ABA en casa, que atiende hasta los 16 años.' },
   { q: '¿Cuántas horas por semana asistirá mi hijo?', a: 'Su BCBA recomienda las horas después de la evaluación, según las metas de su hijo, y su seguro las aprueba.' },
   { q: '¿Mi hijo estará con otros niños?', a: 'La terapia es uno a uno, y el día incluye juego en grupo planeado para que su hijo practique habilidades sociales con otros niños.' },
-  { q: '¿Cuál es su horario?', a: 'De lunes a viernes, de 8 a. m. a 4:30 p. m. El centro cierra los fines de semana.' },
+  { q: '¿Cuál es su horario?', a: 'De lunes a viernes, de 8 a. m. a 4:30 p. m. El centro cierra los fines de semana.' },
 ];
 
 export const dailyLivingFaqsEs: Faq[] = [

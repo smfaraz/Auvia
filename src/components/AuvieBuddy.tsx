@@ -19,7 +19,7 @@ const POSE_LINE: Record<Exclude<Pose, 'none'>, { en: string; es: string }> = {
   clipboard: { en: 'Four easy steps!', es: '¡Cuatro pasos fáciles!' },
   card: { en: 'We check your plan for you!', es: '¡Revisamos su plan por usted!' },
   book: { en: 'Ooo, so much to learn!', es: '¡Ooo, cuánto aprender!' },
-  point: { en: 'Start here! 👈', es: '¡Empiece aquí! 👈' },
+  point: { en: 'Get started! 👈', es: '¡Empiece aquí! 👈' },
 };
 const SENT = { en: 'Yay! Talk soon! 🎉', es: '¡Yupi! ¡Hablamos pronto! 🎉' };
 const GAZE: Partial<Record<Pose, { x: number; y: number }>> = { book: { x: 0, y: 10 }, clipboard: { x: 6, y: 8 }, card: { x: 10, y: -2 }, point: { x: -10, y: 3 } };

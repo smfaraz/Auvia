@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Story, Trail, Scene, Discovery, DayAtHome, ROUTINE_SCENES } from '../story';
-import { Seo, Hero, Section, Faqs, Band, CallLink, StartLink, TourLink, LinkCard } from '../ui';
-import { LeadForm } from '../LeadForm';
+import { Seo, Hero, Section, Faqs, Band, CallLink, StartLink, TourLink, LinkCard, StartCard } from '../ui';
 import { CenterMap } from './Map';
 import { inClinicFaqs, inHomeFaqs, dailyLivingFaqs, parentCoachingFaqs } from '../faqs';
 import { ADDRESS, EMAIL, PHONE, PHONE_TEL } from '../facts';
@@ -54,9 +53,8 @@ export function IrvingCenter() {
         <div className="hero-grid">
           <div className="card card-green">
             <p>Visit the center, meet a BCBA and ask every question you have. Tours run Monday to Friday between 8 AM and 4:30 PM. Call <a className="prose-link" href={`tel:${PHONE_TEL}`}>{PHONE}</a> or use the form to pick a time.</p>
-            <div className="btn-row" style={{ marginTop: 18 }}><a className="btn btn-blue" href="#start-form">Book a tour</a><CallLink where="irving-tour" /></div>
           </div>
-          <LeadForm lang="en" />
+          <StartCard tour />
         </div>
       </Section>
     </>
@@ -96,7 +94,7 @@ export function AbaHub() {
         </div>
       </Section>
       <ServiceLinks />
-      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }
@@ -147,7 +145,7 @@ export function InClinic() {
       </div></div>
       <Faqs items={inClinicFaqs} title="Questions about in-clinic ABA" />
       <ServiceLinks />
-      <Band title="Book a tour of the Irving center." text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." tour />
+      <Band title="Book a tour of the Irving center." text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." tour />
     </>
   );
 }
@@ -190,7 +188,7 @@ export function InHome() {
       </Story>
       <Faqs items={inHomeFaqs} title="Questions about in-home ABA" />
       <ServiceLinks />
-      <Band title="Ask whether your home is in our area." text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Ask whether your home is in our area." text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }
@@ -219,7 +217,7 @@ export function DailyLiving() {
       </div></div>
       <Faqs items={dailyLivingFaqs} title="Questions about daily living skills" />
       <ServiceLinks />
-      <Band title="Tell us which routine matters most to your family." text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Tell us which routine matters most to your family." text="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }
@@ -254,7 +252,7 @@ export function ParentCoaching() {
       </div></div>
       <Faqs items={parentCoachingFaqs} title="Questions about parent coaching" />
       <ServiceLinks />
-      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
+      <Band title="Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days." />
     </>
   );
 }

@@ -4,11 +4,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { GraduationCap, Heart, Zap, Users, ArrowRight, Smile, Star, Shield, Coffee, Sun, X, CheckCircle, Send, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { db } from '../lib/firebase';
-import { collection, query, where, onSnapshot, orderBy, addDoc, serverTimestamp } from 'firebase/firestore';
 import { Seo } from '../site/ui';
+import { useText } from '../site/i18n/text';
 
-const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
+const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => {
+  const { tr, go } = useText();
+  return (
   <motion.span
     className={`bp-mark ${className}`}
     initial={{ backgroundSize: '0% 0.34em' }}
@@ -19,8 +20,10 @@ const Mark = ({ children, className = '' }: { children: React.ReactNode; classNa
     {children}
   </motion.span>
 );
+};
 
 export const Careers = () => {
+  const { tr, go, lang } = useText();
   const navigate = useNavigate();
   const [locationFilter, setLocationFilter] = useState('all');
   const [roleFilter, setRoleFilter] = useState('all');
@@ -90,8 +93,10 @@ export const Careers = () => {
     setIsSubmitting(true);
     setSubmitError(false);
     try {
+      const [{ db }, { addDoc, collection, serverTimestamp }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
       await addDoc(collection(db, 'job_applications'), {
         ...applyForm,
+        ...(lang === 'es' && { language: 'Spanish' }),
         jobId: selectedJobForApply.id,
         jobTitle: selectedJobForApply.title,
         status: 'applied',
@@ -113,14 +118,16 @@ export const Careers = () => {
   };
 
   useEffect(() => {
-    const q = query(
-      collection(db, 'jobs'),
-      where('isActive', '==', true),
-      orderBy('createdAt', 'desc')
-    );
-
+    let active = true;
+    let unsubscribe = () => {};
     const timeout = window.setTimeout(() => { setLoading(false); setJobsUnavailable(true); }, 8000);
-    const unsubscribe = onSnapshot(q, (snapshot) => {
+    const onFail = () => { clearTimeout(timeout); setLoading(false); setJobsUnavailable(true); };
+    // The jobs database code is downloaded after the page is on screen, so it doesn't slow the page down.
+    const listen = async () => {
+      const [{ db }, { collection, onSnapshot, orderBy, query, where }] = await Promise.all([import('../lib/firebase'), import('firebase/firestore')]);
+      if (!active) return;
+      const q = query(collection(db, 'jobs'), where('isActive', '==', true), orderBy('createdAt', 'desc'));
+      unsubscribe = onSnapshot(q, (snapshot) => {
       const jobsData = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
@@ -129,9 +136,11 @@ export const Careers = () => {
       setJobs(jobsData.filter((job: any) => !/^faf$/i.test(String(job.title || "").trim())));
       setJobsUnavailable(false);
       setLoading(false);
-    }, () => { clearTimeout(timeout); setLoading(false); setJobsUnavailable(true); });
+      }, onFail);
+    };
+    listen().catch(() => { if (active) onFail(); });
 
-    return () => { clearTimeout(timeout); unsubscribe(); };
+    return () => { active = false; clearTimeout(timeout); unsubscribe(); };
   }, []);
   const benefits = [
     {
@@ -174,6 +183,7 @@ export const Careers = () => {
       title: "Board Certified Behavior Analyst (BCBA)",
       location: "Irving, TX (Las Colinas)",
       type: "Full or part time",
+      category: "clinical",
       description: "Write and supervise each child’s plan, and coach parents, at our Las Colinas center.",
       color: "bg-brand-mint"
     },
@@ -181,6 +191,7 @@ export const Careers = () => {
       title: "Registered Behavior Technician (RBT)",
       location: "Irving, TX (Las Colinas)",
       type: "Full or part time",
+      category: "clinical",
       description: "Work one-on-one with children under BCBA supervision, at the center or in families’ homes.",
       color: "bg-brand-peach"
     },
@@ -188,10 +199,14 @@ export const Careers = () => {
       title: "Behavior Technician (BT)",
       location: "Irving, TX (Las Colinas)",
       type: "Full or part time",
+      category: "clinical",
       description: "Work one-on-one with children under BCBA supervision, with training to help you grow.",
       color: "bg-brand-lavender"
     }
   ];
+
+  // Both languages list these three approved roles until jobs are added in the admin area.
+  const listedJobs = jobs.length === 0 ? openings.map((opening, i) => ({ id: ['bcba', 'rbt', 'bt'][i], ...opening })) : jobs;
 
   const careersSchema = React.useMemo(() => {
     const allPostings = [
@@ -243,7 +258,7 @@ export const Careers = () => {
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page pt-24 lg:pt-28 pb-14 lg:pb-20 bg-gradient-to-br from-brand-sky via-brand-cream to-brand-peach/30 overflow-x-hidden relative min-h-screen">
       <Live>
-      <Seo path="/careers" />
+      <Seo path={go("/careers")} />
       </Live>
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <div className="blob-bg w-[700px] h-[700px] bg-brand-mint/30 bottom-[10%] right-[-10%]" />
@@ -255,17 +270,17 @@ export const Careers = () => {
         {/* Hero Section */}
         <div className="mb-12 lg:mb-20 relative z-10 text-center lg:text-left">
           <motion.div className="route-title-block car-hero"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-brand-teal text-xs md:text-sm font-bold uppercase tracking-widest mb-6 block font-kids">Careers at Auvia</span>
+            <span className="text-brand-teal text-xs md:text-sm font-bold uppercase tracking-widest mb-6 block font-kids">{tr("Careers at Auvia")}</span>
             <h1 className="text-display font-kids font-bold text-brand-ink mb-8 lg:mb-10 leading-tight">
-              BCBA, RBT and Behavior Technician jobs <br className="hidden lg:block" />
-              <Mark className="text-brand-teal italic">in Irving, Texas.</Mark>
+              {tr("BCBA, RBT and Behavior Technician jobs")} <br className="hidden lg:block" />
+              <Mark className="text-brand-teal italic">{tr("in Irving, Texas.")}</Mark>
             </h1>
             <p className="text-body-main text-brand-sage font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Join a new, growing ABA center in Las Colinas where clinicians have time to do great work and families are true partners.
+              {tr("Join a new, growing ABA center in Las Colinas where clinicians have time to do great work and families are true partners.")}
             </p>
             <div className="car-hero__stickers" aria-hidden="true">
               <span className="car-sticker car-sticker--0"><Smile strokeWidth={2} /></span>
@@ -285,7 +300,7 @@ export const Careers = () => {
           {benefits.map((benefit, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.07 }}
@@ -295,8 +310,8 @@ export const Careers = () => {
               <div className="bp-card__icon w-14 h-14 rounded-full flex items-center justify-center mb-5 relative z-10">
                 {benefit.icon}
               </div>
-              <h3 className="text-2xl font-kids font-bold text-brand-ink mb-6 relative z-10">{benefit.title}</h3>
-              <p className="bp-card__text leading-relaxed font-medium relative z-10 text-sm md:text-base">{benefit.text}</p>
+              <h3 className="text-2xl font-kids font-bold text-brand-ink mb-6 relative z-10">{tr(benefit.title)}</h3>
+              <p className="bp-card__text leading-relaxed font-medium relative z-10 text-sm md:text-base">{tr(benefit.text)}</p>
             </motion.div>
           ))}
         </div>
@@ -305,7 +320,7 @@ export const Careers = () => {
         <Unapproved>
         {/* Culture & Values */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
@@ -313,15 +328,15 @@ export const Careers = () => {
         >
           <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-16 items-center">
             <div>
-              <h2 className="text-section font-kids font-bold text-brand-ink mb-7 lg:mb-8 leading-tight">Our Culture is Rooted in <Mark className="text-brand-teal italic">Our Values.</Mark></h2>
+              <h2 className="text-section font-kids font-bold text-brand-ink mb-7 lg:mb-8 leading-tight">{tr("Our Culture is Rooted in")} <Mark className="text-brand-teal italic">{tr("Our Values.")}</Mark></h2>
               <div className="car-values grid grid-cols-2 gap-3 sm:gap-4">
                 {values.map((value, i) => (
                   <div key={i} className={`car-value car-value--${i} space-y-2 sm:space-y-3`}>
                     <div className="car-value__icon w-12 h-12 rounded-full flex items-center justify-center">
                       {value.icon}
                     </div>
-                    <h4 className="text-xl font-kids font-bold text-brand-ink">{value.title}</h4>
-                    <p className="car-culture__text font-medium text-sm leading-relaxed">{value.text}</p>
+                    <h4 className="text-xl font-kids font-bold text-brand-ink">{tr(value.title)}</h4>
+                    <p className="car-culture__text font-medium text-sm leading-relaxed">{tr(value.text)}</p>
                   </div>
                 ))}
               </div>
@@ -332,12 +347,12 @@ export const Careers = () => {
               <div className="car-culture__photo overflow-hidden">
                 <picture>
                   <source srcSet="/images/kids-team.webp" type="image/webp" />
-                  <img src="/images/kids-team.webp" alt="Team culture" className="w-full h-full object-cover" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                  <img src="/images/kids-team.webp" alt={tr("Team culture")} className="w-full h-full object-cover" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
                 </picture>
               </div>
               <div className="car-culture__note p-5 lg:p-6 rounded-[24px] max-w-xs">
-                <p className="text-brand-ink font-kids font-bold text-lg mb-1">Team First</p>
-                <p className="car-culture__notetext text-sm font-medium">We believe that taking care of our team is the first step in taking care of our families.</p>
+                <p className="text-brand-ink font-kids font-bold text-lg mb-1">{tr("Team First")}</p>
+                <p className="car-culture__notetext text-sm font-medium">{tr("We believe that taking care of our team is the first step in taking care of our families.")}</p>
               </div>
             </div>
           </div>
@@ -351,27 +366,27 @@ export const Careers = () => {
         <div className="car-jobs mb-12 lg:mb-16 relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-7 lg:mb-9 gap-5 lg:gap-8">
             <div className="max-w-2xl">
-              <h2 className="text-section font-kids font-bold text-brand-ink mb-3 leading-tight">Current Opportunities</h2>
-              <p className="text-brand-sage font-medium text-base lg:text-lg">Find your place in our growing family. Open roles at our Las Colinas center in Irving. Bilingual (English and Spanish) applicants are encouraged to apply.</p>
+              <h2 className="text-section font-kids font-bold text-brand-ink mb-3 leading-tight">{tr("Current Opportunities")}</h2>
+              <p className="text-brand-sage font-medium text-base lg:text-lg">{tr("Find your place in our growing family. Open roles at our Las Colinas center in Irving. Bilingual (English and Spanish) applicants are encouraged to apply.")}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <button type="button" aria-pressed={locationFilter === 'all' && roleFilter === 'all'} onClick={() => { setLocationFilter('all'); setRoleFilter('all'); }} className={`car-filter px-5 py-2 rounded-full font-bold text-xs border transition-all ${locationFilter === 'all' && roleFilter === 'all' ? 'bg-brand-teal text-white border-brand-teal' : 'bg-white text-brand-teal border-brand-teal/5 hover:border-brand-teal'}`}>All Locations</button>
-              <button type="button" aria-pressed={roleFilter === 'clinical'} onClick={() => setRoleFilter(roleFilter === 'all' ? 'clinical' : 'all')} className={`car-filter px-5 py-2 rounded-full font-bold text-xs border transition-all ${roleFilter === 'clinical' ? 'bg-brand-teal text-white border-brand-teal' : 'bg-white text-brand-teal border-brand-teal/5 hover:border-brand-teal'}`}>Clinical Roles</button>
+              <button type="button" aria-pressed={locationFilter === 'all' && roleFilter === 'all'} onClick={() => { setLocationFilter('all'); setRoleFilter('all'); }} className={`car-filter px-5 py-2 rounded-full font-bold text-xs border transition-all ${locationFilter === 'all' && roleFilter === 'all' ? 'bg-brand-teal text-white border-brand-teal' : 'bg-white text-brand-teal border-brand-teal/5 hover:border-brand-teal'}`}>{tr("All Locations")}</button>
+              <button type="button" aria-pressed={roleFilter === 'clinical'} onClick={() => setRoleFilter(roleFilter === 'all' ? 'clinical' : 'all')} className={`car-filter px-5 py-2 rounded-full font-bold text-xs border transition-all ${roleFilter === 'clinical' ? 'bg-brand-teal text-white border-brand-teal' : 'bg-white text-brand-teal border-brand-teal/5 hover:border-brand-teal'}`}>{tr("Clinical Roles")}</button>
             </div>
           </div>
 
           <div className="space-y-5">
             {loading ? (
-              <div className="text-center py-12 text-brand-sage font-medium">Loading open positions...</div>
-            ) : jobs.length === 0 ? (
+              <div className="text-center py-12 text-brand-sage font-medium">{tr("Loading open positions...")}</div>
+            ) : listedJobs.length === 0 ? (
               <div className="car-empty text-center py-10 lg:py-12 px-6 rounded-[32px] relative">
                 <span className="car-empty__shape car-empty__shape--a" aria-hidden="true" />
                 <span className="car-empty__shape car-empty__shape--b" aria-hidden="true"><Star strokeWidth={2} size={18} /></span>
                 <span className="car-empty__shape car-empty__shape--c" aria-hidden="true"><Sparkles strokeWidth={2} size={18} /></span>
                 <span className="car-empty__icon mx-auto mb-4"><Smile strokeWidth={2} aria-hidden="true" size={30} /></span>
-                <p className="car-empty__text font-medium max-w-xl mx-auto">{jobsUnavailable ? "Current opportunities are temporarily unavailable. Please contact our team about open roles." : "Our family is currently full, but please check back soon or send your resume below!"}</p>
+                <p className="car-empty__text font-medium max-w-xl mx-auto">{jobsUnavailable ? tr("Current opportunities are temporarily unavailable. Please contact our team about open roles.") : tr("Our family is currently full, but please check back soon or send your resume below!")}</p>
               </div>
-            ) : jobs
+            ) : listedJobs
                 .filter(job => {
                   if (roleFilter === 'clinical') return job.category?.toLowerCase().includes('clinical');
                   return true;
@@ -379,7 +394,7 @@ export const Careers = () => {
                 .map((job, i) => (
               <motion.div
                 key={job.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: Math.min(i, 4) * 0.05 }}
@@ -387,12 +402,12 @@ export const Careers = () => {
               >
                 <div className="lg:max-w-2xl relative z-10">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
-                    <h3 className="text-2xl font-kids font-bold text-brand-ink group-hover:text-brand-teal transition-colors duration-500">{job.title}</h3>
-                    <span className={`car-job__type px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest`}>{job.type}</span>
+                    <h3 className="text-2xl font-kids font-bold text-brand-ink group-hover:text-brand-teal transition-colors duration-500">{tr(job.title)}</h3>
+                    <span className={`car-job__type px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest`}>{tr(job.type)}</span>
                   </div>
-                  <p className="text-brand-sage font-medium mb-4 leading-relaxed">{job.description}</p>
+                  <p className="text-brand-sage font-medium mb-4 leading-relaxed">{tr(job.description)}</p>
                   <div className="flex gap-6 text-sm font-bold text-brand-sage font-kids">
-                    <span className="flex items-center gap-2"><Star strokeWidth={1.75} aria-hidden="true" size={14} className="text-brand-teal" /> {job.location}</span>
+                    <span className="flex items-center gap-2"><Star strokeWidth={1.75} aria-hidden="true" size={14} className="text-brand-teal" /> {tr(job.location)}</span>
                   </div>
                 </div>
                 <button
@@ -402,7 +417,7 @@ export const Careers = () => {
                   }}
                   className="btn-friendly-primary py-4 px-10 flex items-center justify-center gap-3 whitespace-nowrap"
                 >
-                  Apply Now <ArrowRight strokeWidth={1.75} aria-hidden="true" size={20} />
+                  {tr("Apply Now")} <ArrowRight strokeWidth={1.75} aria-hidden="true" size={20} />
                 </button>
               </motion.div>
             ))}
@@ -413,7 +428,7 @@ export const Careers = () => {
         <Unapproved>
         {/* Resume Drop */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
@@ -425,14 +440,14 @@ export const Careers = () => {
           <span className="car-resume__star car-resume__star--b" aria-hidden="true"><Heart strokeWidth={2} size={20} /></span>
           <div className="relative z-10 max-w-3xl mx-auto">
             <h2 className="text-section font-kids font-bold mb-5 leading-tight">
-              A Warm <br className="hidden lg:block" />
-              <span className="car-resume__squiggle text-brand-peach italic">Career Path.</span>
+              {tr("A Warm")} <br className="hidden lg:block" />
+              <span className="car-resume__squiggle text-brand-peach italic">{tr("Career Path.")}</span>
             </h2>
             <p className="car-resume__text text-body-main mb-8 font-medium">
-              If you don't see a role that matches your expertise, we invite you to share your resume for future roles at Auvia.
+              {tr("If you don't see a role that matches your expertise, we invite you to share your resume for future roles at Auvia.")}
             </p>
             <a href="mailto:admin@auviatherapy.com?subject=Resume%20Submission" className="car-resume__btn inline-flex items-center justify-center gap-3 px-9 lg:px-11 py-3.5 rounded-full font-kids font-bold text-base lg:text-lg">
-              Send Your Resume <Send strokeWidth={2} aria-hidden="true" size={18} />
+              {tr("Send Your Resume")} <Send strokeWidth={2} aria-hidden="true" size={18} />
             </a>
           </div>
         </motion.div>
@@ -451,13 +466,13 @@ export const Careers = () => {
               className="absolute inset-0 bg-brand-ink/60 backdrop-blur-sm"
             />
             <motion.div
-              ref={applyDialogRef} role="dialog" aria-modal="true" aria-label={`Apply for ${selectedJobForApply.title}`} initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              ref={applyDialogRef} role="dialog" aria-modal="true" aria-label={`${tr("Apply for")} ${tr(selectedJobForApply.title)}`} initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="relative w-full max-w-2xl bg-white rounded-[32px] shadow-2xl p-8 md:p-12 overflow-hidden max-h-[90vh] flex flex-col border border-brand-teal/5"
             >
               <button
-                type="button" aria-label="Close application form" onClick={() => setIsApplyModalOpen(false)}
+                type="button" aria-label={tr("Close application form")} onClick={() => setIsApplyModalOpen(false)}
                 className="absolute top-6 right-6 p-2 text-brand-ink hover:bg-brand-cream rounded-full transition-all"
               >
                 <X strokeWidth={1.75} aria-hidden="true" size={20} />
@@ -468,24 +483,24 @@ export const Careers = () => {
                   <div className="w-16 h-16 bg-brand-mint text-brand-teal rounded-full flex items-center justify-center shadow-inner">
                     <CheckCircle strokeWidth={1.75} aria-hidden="true" size={36} />
                   </div>
-                  <h3 className="text-2xl font-kids font-bold text-brand-ink">Application Submitted!</h3>
+                  <h3 className="text-2xl font-kids font-bold text-brand-ink">{tr("Application Submitted!")}</h3>
                   <p className="text-brand-sage text-sm max-w-sm">
-                    Thank you for applying for the <strong>{selectedJobForApply.title}</strong> role. Our clinical recruitment team will review your credentials and follow up soon.
+                    {tr("Thank you for applying for the")} <strong>{tr(selectedJobForApply.title)}</strong> {tr("role. Our clinical recruitment team will review your credentials and follow up soon.")}
                   </p>
                 </div>
               ) : (
                 <>
                   <div className="mb-8">
-                    <span className="text-xs font-bold text-brand-teal uppercase tracking-widest block font-kids mb-2">Job Application</span>
+                    <span className="text-xs font-bold text-brand-teal uppercase tracking-widest block font-kids mb-2">{tr("Job Application")}</span>
                     <h3 className="text-2xl md:text-3xl font-kids font-bold text-brand-ink leading-tight">
-                      Apply for <span className="text-brand-teal italic">{selectedJobForApply.title}</span>
+                      {tr("Apply for")} <span className="text-brand-teal italic">{tr(selectedJobForApply.title)}</span>
                     </h3>
                   </div>
 
                   <form aria-busy={isSubmitting} onSubmit={handleApplySubmit} className="space-y-5 overflow-y-auto pr-1 flex-1">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-1">
-                        <label htmlFor="careers-firstName" className="text-xs font-bold uppercase tracking-widest opacity-50">First Name</label>
+                        <label htmlFor="careers-firstName" className="text-xs font-bold uppercase tracking-widest opacity-50">{tr("First Name")}</label>
                         <input
                           type="text"
                           id="careers-firstName" autoComplete="given-name"
@@ -496,7 +511,7 @@ export const Careers = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label htmlFor="careers-lastName" className="text-xs font-bold uppercase tracking-widest opacity-50">Last Name</label>
+                        <label htmlFor="careers-lastName" className="text-xs font-bold uppercase tracking-widest opacity-50">{tr("Last Name")}</label>
                         <input
                           type="text"
                           id="careers-lastName" autoComplete="family-name"
@@ -510,7 +525,7 @@ export const Careers = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-1">
-                        <label htmlFor="careers-email" className="text-xs font-bold uppercase tracking-widest opacity-50">Email Address</label>
+                        <label htmlFor="careers-email" className="text-xs font-bold uppercase tracking-widest opacity-50">{tr("Email Address")}</label>
                         <input
                           type="email"
                           id="careers-email" autoComplete="email"
@@ -521,7 +536,7 @@ export const Careers = () => {
                         />
                       </div>
                       <div className="space-y-1">
-                        <label htmlFor="careers-phone" className="text-xs font-bold uppercase tracking-widest opacity-50">Phone Number</label>
+                        <label htmlFor="careers-phone" className="text-xs font-bold uppercase tracking-widest opacity-50">{tr("Phone Number")}</label>
                         <input
                           type="tel"
                           maxLength={20}
@@ -535,12 +550,12 @@ export const Careers = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="careers-resumeUrl" className="text-xs font-bold uppercase tracking-widest opacity-50">Resume Link (Google Drive, Dropbox, etc.)</label>
+                      <label htmlFor="careers-resumeUrl" className="text-xs font-bold uppercase tracking-widest opacity-50">{tr("Resume Link (Google Drive, Dropbox, etc.)")}</label>
                       <input
                         type="url"
                         id="careers-resumeUrl"
                         required
-                        placeholder="https://drive.google.com/..."
+                        placeholder={tr("https://drive.google.com/...")}
                         value={applyForm.resumeUrl}
                         onChange={e => setApplyForm({...applyForm, resumeUrl: e.target.value})}
                         className="w-full px-5 py-4 bg-brand-cream border border-brand-teal/10 rounded-2xl focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/5 outline-none font-medium font-mono"
@@ -548,20 +563,20 @@ export const Careers = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <label htmlFor="careers-message" className="text-xs font-bold uppercase tracking-widest opacity-50">Message / Cover Note</label>
+                      <label htmlFor="careers-message" className="text-xs font-bold uppercase tracking-widest opacity-50">{tr("Message / Cover Note")}</label>
                       <textarea
                         rows={3}
                         id="careers-message"
                         value={applyForm.message}
                         onChange={e => setApplyForm({...applyForm, message: e.target.value})}
-                        placeholder="Tell us briefly about your experience and why you want to join Auvia..."
+                        placeholder={tr("Tell us briefly about your experience and why you want to join Auvia...")}
                         className="w-full px-5 py-4 bg-brand-cream border border-brand-teal/10 rounded-2xl focus:border-brand-teal focus:ring-4 focus:ring-brand-teal/5 outline-none font-medium resize-none"
                       />
                     </div>
 
                     {submitError && (
                       <p role="alert" className="form-error">
-                        We couldn't send your application. Your answers are still here. Try again, or call (945) 758-1087.
+                        {tr("We couldn't send your application. Your answers are still here. Try again, or call (945) 758-1087.")}
                       </p>
                     )}
 
@@ -570,7 +585,7 @@ export const Careers = () => {
                       disabled={isSubmitting}
                       className="car-submit w-full py-4 bg-[#141414] hover:bg-brand-teal text-white rounded-full font-kids font-bold text-lg disabled:opacity-50"
                     >
-                      {isSubmitting ? 'Submitting...' : 'Submit Application'}
+                      {isSubmitting ? tr('Submitting...') : tr('Submit Application')}
                     </button>
                   </form>
                 </>
