@@ -49,14 +49,33 @@ export function CallLink({ className = 'btn btn-white', where, children, lang }:
   );
 }
 
-export function StartLink({ className = 'btn btn-blue', children, lang }: { className?: string; children?: React.ReactNode; lang?: Lang }) {
+/** Every button that leads to the enquiry form. The form is only on /get-started and /es/como-empezar. `tour` marks a tour request. */
+export function StartLink({ className = 'btn btn-blue', children, lang, tour }: { className?: string; children?: React.ReactNode; lang?: Lang; tour?: boolean }) {
   const l = lang ?? 'en';
-  return <Link to={l === 'es' ? '/es/como-empezar' : '/get-started'} className={className}>{children ?? (l === 'es' ? 'Empiece aquí' : 'Start here')}</Link>;
+  return <Link to={`${l === 'es' ? '/es/como-empezar' : '/get-started'}${tour ? '?for=tour' : ''}#start-form`} className={className}>{children ?? (l === 'es' ? 'Empiece aquí' : 'Get started')}</Link>;
+}
+
+/** Card that stands where a page used to repeat the form: it sends families to the one form. */
+export function StartCard({ lang = 'en', tour, bare, headingLevel = 2 }: { lang?: Lang; tour?: boolean; bare?: boolean; headingLevel?: 2 | 3 }) {
+  const es = lang === 'es';
+  const H = headingLevel === 3 ? 'h3' : 'h2';
+  return (
+    <div className={`form-card start-card${bare ? ' form-card--bare' : ''}`}>
+      <H>{es ? 'Empiece aquí' : 'Get started'}</H>
+      <p style={{ marginTop: 6 }}>{es ? 'Llámenos o llene un formulario corto, en español o en inglés.' : 'Call or fill out a short form, in English or Spanish.'}</p>
+      <Scene name={tour ? 'arrive' : 'phone'} />
+      <p>{es ? 'Nuestro equipo se comunicará con usted dentro de 24 horas en días hábiles.' : 'Our team will reach out within 24 hours on business days.'}</p>
+      <div className="btn-row">
+        <StartLink lang={lang} tour={tour}>{tour ? (es ? 'Agende una visita' : 'Book a tour') : undefined}</StartLink>
+        <CallLink where={tour ? 'tour-card' : 'start-card'} lang={lang} />
+      </div>
+    </div>
+  );
 }
 
 export function TourLink({ className = 'btn btn-white', lang, children }: { className?: string; lang?: Lang; children?: React.ReactNode }) {
   const l = lang ?? 'en';
-  return <Link to={l === 'es' ? '/es/centro-irving#visita' : '/irving-aba-center#book-a-tour'} className={className}>{children ?? (l === 'es' ? 'Visite el centro' : 'Book a tour')}</Link>;
+  return <Link to={l === 'es' ? '/es/como-empezar?for=tour#start-form' : '/get-started?for=tour#start-form'} className={className}>{children ?? (l === 'es' ? 'Visite el centro' : 'Book a tour')}</Link>;
 }
 
 export function Crumbs({ path }: { path: string }) {
@@ -172,7 +191,7 @@ export function Faqs({ items, title, id = 'faq' }: { items: Faq[]; title: string
   );
 }
 
-/** Closing band: black text on Bloop Blue with Call and Start here. */
+/** Closing band: black text on Bloop Blue with Call and Get started. */
 export function Band({ title, text, lang = 'en', tour, noStart }: { title: string; text?: React.ReactNode; lang?: Lang; tour?: boolean; noStart?: boolean }) {
   return (
     <section className="section-tight" style={{ paddingBottom: 48 }}>

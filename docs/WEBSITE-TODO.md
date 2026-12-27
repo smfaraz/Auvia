@@ -12,6 +12,8 @@ README and LAUNCH-SEO.md). Updated December 22, 2026.
 - [ ] Story behind the Auvia name (replaces "Our name" on /about) and the owner story.
 - [x] Fonts, as in the guide: headings use Fredoka until the Rabie files arrive, paragraphs are 17px (December 23, 2026). Small text, menus and forms use Inter so they are easy to read.
 - [ ] Real center photos: entrance, therapy room, calm room, play room, learning materials, in-home kit, coaching space, and the two blog images.
+- [ ] Auvia's own Facebook, Instagram and LinkedIn addresses (`src/site/facts.ts`, `SOCIAL`). The footer icons stay hidden until each address is added.
+- [ ] Approval of the 16 Spanish pages translated by the web team (the other 8 use Doctor Marketing's wording).
 - [ ] Google Business Profile map pin (latitude and longitude) for the clinic schema (`src/site/facts.ts`, `GEO`).
 - [ ] Job postings: real posting date and full or part time for each role (`src/site/routes.ts`, `JOBS_DATE_POSTED`, `JOB_ROLES`).
 - [ ] Parent coaching wording: "twice-monthly" vs "how often is set at the assessment".

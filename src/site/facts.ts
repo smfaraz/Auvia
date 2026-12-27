@@ -14,6 +14,8 @@ export const GEO: { latitude: number; longitude: number } | null = null;
 export const REVIEWED_DATE_ISO = '2026-12-13';
 export const REVIEWED_LINE_EN = 'Clinically reviewed by an Auvia BCBA · December 13, 2026';
 export const REVIEWED_LINE_ES = 'Revisado clínicamente por un BCBA de Auvia · 13 de diciembre de 2026';
+// Auvia's own social pages. Paste each full address here and its icon appears in the footer; empty ones stay hidden.
+export const SOCIAL: { facebook: string; instagram: string; linkedin: string } = { facebook: '', instagram: '', linkedin: '' };
 export const ACCEPTED_PLANS = ['Texas Medicaid', 'BCBS Medicaid', 'BCBS', 'Aetna', 'Curative'];
 export const IN_PROCESS_PLANS = ['Cigna', 'Wellpoint', 'TRICARE'];
 export const LOGO_PATH = '/brand/auvia-logo.png';

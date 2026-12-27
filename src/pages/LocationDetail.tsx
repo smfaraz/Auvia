@@ -13,9 +13,11 @@ import { knownCenters } from '../data/known-centers';
 import { centerAddress, centerSlug, normalizeCenter, type CenterRecord } from '../data/centers';
 import { REVIEW_MODE } from '../lib/review';
 import '../styles/locations.css';
+import { useText } from '../site/i18n/text';
 
 
 export const LocationDetail = () => {
+  const { tr, go, lang } = useText();
   const { locationSlug: slugParam } = useParams<{ locationSlug: string }>();
   const locationSlug = slugParam ?? 'irving-tx';
   const navigate = useNavigate();
@@ -126,7 +128,7 @@ export const LocationDetail = () => {
       <div className="min-h-screen bg-brand-cream flex items-center justify-center font-sans">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-brand-teal border-t-transparent rounded-full animate-spin" />
-          <p className="text-brand-sage font-bold text-sm">Loading clinic details...</p>
+          <p className="text-brand-sage font-bold text-sm">{tr("Loading clinic details...")}</p>
         </div>
       </div>
     );
@@ -135,12 +137,12 @@ export const LocationDetail = () => {
   if (!center) {
     return (
       <div className="auvia-location-soon auvia-location-missing min-h-screen bg-brand-cream flex flex-col items-center justify-center font-sans px-6 text-center">
-        <h2 className="text-3xl font-kids font-bold text-brand-ink mb-4">Location Not Found</h2>
+        <h2 className="text-3xl font-kids font-bold text-brand-ink mb-4">{tr("Location Not Found")}</h2>
         <p className="text-brand-sage max-w-md mb-8">
-          The requested clinic landing page does not exist or may have moved.
+          {tr("The requested clinic landing page does not exist or may have moved.")}
         </p>
-        <Link to="/irving-aba-center" className="btn-friendly-primary">
-          View All Active Centers
+        <Link to={go("/irving-aba-center")} className="btn-friendly-primary">
+          {tr("View All Active Centers")}
         </Link>
       </div>
     );
@@ -149,7 +151,7 @@ export const LocationDetail = () => {
   return (
     <div className="public-page auvia-location-detail bg-brand-cream min-h-screen font-sans flex flex-col overflow-x-hidden">
       <Live>
-      <Seo path="/irving-aba-center" />
+      <Seo path={go("/irving-aba-center")} />
       </Live>
 
       {/* BREADCRUMB */}
@@ -161,22 +163,22 @@ export const LocationDetail = () => {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <div className="route-title-block">
             <div className="loc-eyebrow inline-flex items-center gap-2 px-3 py-1 bg-brand-mint/30 text-brand-teal rounded-full text-xs font-bold uppercase tracking-wider mb-6">
-              <Sparkles size={14} /> Las Colinas, Irving
+              <Sparkles size={14} /> {tr("Las Colinas, Irving")}
             </div>
             <h1 className="text-4xl md:text-5xl font-kids font-bold text-brand-ink mb-6 leading-tight">
-              Auvia Behavior Centers, Irving – <span className="text-brand-teal italic">ABA therapy in Las Colinas</span>
+              {tr("Auvia Behavior Centers, Irving –")} <span className="text-brand-teal italic">{tr("ABA therapy in Las Colinas")}</span>
             </h1>
-      <nav aria-label="Breadcrumb" className="pt-0 pb-4">
+      <nav aria-label={tr("Breadcrumb")} className="pt-0 pb-4">
         <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-bold text-brand-sage uppercase tracking-wider">
-          <Link to="/" className="hover:text-brand-teal transition-colors">Home</Link>
+          <Link to={go("/")} className="hover:text-brand-teal transition-colors">{tr("Home")}</Link>
           <span>/</span>
-          <Link to="/irving-aba-center" className="hover:text-brand-teal transition-colors">Locations</Link>
+          <Link to={go("/irving-aba-center")} className="hover:text-brand-teal transition-colors">{tr("Locations")}</Link>
           <span>/</span>
-          <span aria-current="page" className="text-brand-teal">{center.city}</span>
+          <span aria-current="page" className="text-brand-teal">{tr(center.city)}</span>
         </div>
       </nav>
             <p className="text-brand-sage text-lg leading-relaxed mb-8 font-medium">
-              Our Irving center is at 3100 Premier Dr, Suite 208, in Las Colinas. We serve families from Irving, Coppell, Farmers Branch, Grapevine, Euless and northwest Dallas with in-clinic ABA and parent coaching. We also provide <Link to="/aba-therapy/in-home" className="text-brand-teal underline underline-offset-4">in-home ABA</Link> within about 10 miles of the center, with sessions from 8 AM to 8 PM, every day of the week. See all <Link to="/areas-we-serve" className="text-brand-teal underline underline-offset-4">areas we serve</Link>.
+              {tr("Our Irving center is at 3100 Premier Dr, Suite 208, in Las Colinas. We serve families from Irving, Coppell, Farmers Branch, Grapevine, Euless and northwest Dallas with in-clinic ABA and parent coaching. We also provide")} <Link to={go("/aba-therapy/in-home")} className="text-brand-teal underline underline-offset-4">{tr("in-home ABA")}</Link> {tr("within about 10 miles of the center, with sessions from 8 AM to 8 PM, every day of the week. See all")}{lang === 'en' && <> <Link to="/areas-we-serve" className="text-brand-teal underline underline-offset-4">areas we serve</Link>.</>}
             </p>
 
             <div className="space-y-4 mb-8">
@@ -185,8 +187,8 @@ export const LocationDetail = () => {
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">Address</h4>
-                  <p className="text-gray-600 text-sm mt-0.5">{center.address}</p>
+                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">{tr("Address")}</h4>
+                  <p className="text-gray-600 text-sm mt-0.5">{tr(center.address)}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -194,34 +196,43 @@ export const LocationDetail = () => {
                   <Phone size={20} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">Phone</h4>
+                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">{tr("Phone")}</h4>
                   {center.phone ? <a href={`tel:${center.phone.replace(/[^0-9]/g, '')}`} className="text-brand-teal text-sm mt-0.5 font-bold hover:underline">
-                    {center.phone}
-                  </a> : <Link to="/contact" className="text-brand-teal text-sm">Ask for contact details</Link>}
+                    {tr(center.phone)}
+                  </a> : <Link to={go("/contact")} className="text-brand-teal text-sm">{tr("Ask for contact details")}</Link>}
                 </div>
               </div>
+              {lang === 'es' && <div className="flex items-start gap-4">
+                <div className="loc-fact-icon w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-brand-teal shrink-0 border border-gray-100">
+                  <Mail size={20} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">Correo</h4>
+                  <a href="mailto:admin@auviatherapy.com" className="text-brand-teal text-sm mt-0.5 font-bold hover:underline">admin@auviatherapy.com</a>
+                </div>
+              </div>}
               <div className="flex items-start gap-4">
                 <div className="loc-fact-icon w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-brand-teal shrink-0 border border-gray-100">
                   <Clock size={20} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">Hours</h4>
-                  <p className="text-gray-600 text-sm mt-0.5">Center: Monday to Friday, 8 AM to 4:30 PM; closed Saturday and Sunday. In-home sessions: 8 AM to 8 PM, every day</p>
+                  <h4 className="font-bold text-brand-ink text-sm uppercase tracking-wider">{tr("Hours")}</h4>
+                  <p className="text-gray-600 text-sm mt-0.5">{tr("Center: Monday to Friday, 8 AM to 4:30 PM; closed Saturday and Sunday. In-home sessions: 8 AM to 8 PM, every day")}</p>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <Link to="/contact" className="btn-friendly-primary px-8 py-4 flex items-center gap-2">
-                Book a tour <ArrowRight size={18} />
+              <Link to={go("/get-started?for=tour#start-form")} className="btn-friendly-primary px-8 py-4 flex items-center gap-2">
+                {tr("Book a tour")} <ArrowRight size={18} />
               </Link>
               <a
-                href={center.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(centerAddress(center))}` : '/contact'}
+                href={center.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(centerAddress(center))}` : go('/contact')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="loc-directions px-8 py-4 bg-white hover:bg-gray-50 border border-gray-200 text-brand-ink rounded-[20px] font-bold transition-all flex items-center gap-2 shadow-sm"
               >
-                <Navigation size={18} /> Get Directions
+                <Navigation size={18} /> {tr("Get Directions")}
               </a>
             </div>
           </div>
@@ -231,7 +242,7 @@ export const LocationDetail = () => {
             <div className="location-image-frame rounded-[28px] overflow-hidden border-[6px] border-white relative z-10 aspect-[4/3]">
               <img
                 src={center.image || "/images/about-kids.webp"}
-                alt={`Auvia Behavior Centers in ${center.city}`}
+                alt={`Auvia Behavior Centers ${lang === 'es' ? 'en' : 'in'} ${center.city}`}
                 decoding="async" width={800} height={600}
                 className="w-full h-full object-cover"
               />
@@ -250,10 +261,10 @@ export const LocationDetail = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl font-kids font-bold text-brand-ink mb-4">
-              Center details
+              {tr("Center details")}
             </h2>
             <p className="text-brand-sage font-medium">
-              We are at 3100 Premier Dr in Las Colinas; look for Suite 208 on the door. If you need help finding us, call (945) 758-1087.
+              {tr("We are at 3100 Premier Dr in Las Colinas; look for Suite 208 on the door. If you need help finding us, call (945) 758-1087.")}
             </p>
           </div>
 
@@ -262,27 +273,27 @@ export const LocationDetail = () => {
               <div className="w-12 h-12 rounded-2xl bg-brand-sky flex items-center justify-center text-brand-teal">
                 <Blocks size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold text-brand-ink">Programs</h3>
+              <h3 className="text-xl font-bold text-brand-ink">{tr("Programs")}</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                In-clinic ABA, in-home ABA, daily living skills and parent coaching.
+                {tr("In-clinic ABA, in-home ABA, daily living skills and parent coaching.")}
               </p>
             </motion.div>
             <motion.div initial={{ y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.08 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-mint flex items-center justify-center text-brand-teal font-bold text-lg">
                 <GraduationCap size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold text-brand-ink">Ages</h3>
+              <h3 className="text-xl font-bold text-brand-ink">{tr("Ages")}</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                18 months to 16 years (by program): in-clinic ABA from 18 months to 10 years, in-home ABA from 18 months to 16 years.
+                {tr("18 months to 16 years (by program): in-clinic ABA from 18 months to 10 years, in-home ABA from 18 months to 16 years.")}
               </p>
             </motion.div>
             <motion.div initial={{ y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.16 }} className="loc-why-card p-8 rounded-[32px] bg-brand-cream/50 border border-brand-teal/5 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-brand-peach/80 flex items-center justify-center text-brand-ink font-bold text-lg">
                 <Users size={22} aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-bold text-brand-ink">Languages</h3>
+              <h3 className="text-xl font-bold text-brand-ink">{tr("Languages")}</h3>
               <p className="text-gray-600 text-sm leading-relaxed">
-                English and Spanish. Se habla español.
+                {tr("English and Spanish. Se habla español.")}
               </p>
             </motion.div>
           </div>
@@ -297,10 +308,10 @@ export const LocationDetail = () => {
           <div className="relative">
             <AuvieSpot pose="card" size={150} className="auvie-spot--perch" />
             <h2 className="text-3xl font-kids font-bold text-brand-ink mb-6">
-              Plans we accept
+              {tr("Plans we accept")}
             </h2>
             <p className="text-brand-sage text-base leading-relaxed mb-8 font-medium">
-              We check your benefits, explain them and request authorization for you. Cigna, Wellpoint and TRICARE are in process.
+              {tr("We check your benefits, explain them and request authorization for you. Cigna, Wellpoint and TRICARE are in process.")}
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-8">
@@ -309,18 +320,18 @@ export const LocationDetail = () => {
                   <div className="w-5 h-5 rounded-full bg-brand-teal flex items-center justify-center text-white shrink-0">
                     <Check size={12} />
                   </div>
-                  <span className="text-brand-ink font-bold text-sm">{ins}</span>
+                  <span className="text-brand-ink font-bold text-sm">{tr(ins)}</span>
                 </div>
               ))}
             </div>
 
             <p className="text-xs text-brand-sage font-medium italic">
-              Book a tour: visit the center, meet a BCBA and ask every question you have. Tours run Monday to Friday between 8 AM and 4:30 PM. Call (945) 758-1087 or use the form to pick a time.
+              {tr("Book a tour: visit the center, meet a BCBA and ask every question you have. Tours run Monday to Friday between 8 AM and 4:30 PM. Call (945) 758-1087 or use the form to pick a time.")}
             </p>
           </div>
 
           <div className="loc-map-frame rounded-3xl overflow-hidden border-4 border-white h-[350px] z-0">
-            <GoogleCenterMap name={center.name} address={center.address ? centerAddress(center) : ''} />
+            <GoogleCenterMap lang={lang} name={center.name} address={center.address ? centerAddress(center) : ''} />
             <motion.span aria-hidden="true" className="loc-pin-drop" initial={{ y: -80, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: 0.8 }} transition={{ type: 'spring', stiffness: 260, damping: 13, delay: 0.25 }}><i /></motion.span>
           </div>
         </div>
@@ -336,10 +347,10 @@ export const LocationDetail = () => {
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-kids font-bold text-brand-ink mb-4">
-              Frequently Asked Questions
+              {tr("Frequently Asked Questions")}
             </h2>
             <p className="text-brand-sage font-medium">
-              Common questions from parents about our Irving center.
+              {tr("Common questions from parents about our Irving center.")}
             </p>
           </div>
 
@@ -355,7 +366,7 @@ export const LocationDetail = () => {
                   onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
                   className="w-full flex items-center justify-between p-6 text-left outline-none"
                 >
-                  <span className="text-lg font-bold text-brand-ink">{faq.question}</span>
+                  <span className="text-lg font-bold text-brand-ink">{tr(faq.question)}</span>
                   <ChevronDown
                     size={20}
                     className={`text-brand-teal transition-transform duration-300 ${activeFaq === idx ? 'rotate-180' : ''}`}
@@ -363,7 +374,7 @@ export const LocationDetail = () => {
                 </button>
                 {activeFaq === idx && (
                   <div id={`location-answer-${idx}`} role="region" aria-labelledby={`location-question-${idx}`} className="px-6 pb-6 text-gray-600 text-sm leading-relaxed border-t border-gray-50/50 pt-4">
-                    {faq.answer}
+                    {tr(faq.answer)}
                   </div>
                 )}
               </motion.div>

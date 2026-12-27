@@ -137,17 +137,17 @@ export const Navbar = () => {
   };
 
   return (
-    <nav ref={navRef} aria-label="Main navigation" onKeyDown={(event) => { if (event.key === "Escape") { if (openDesktopDropdown) dropdownTriggerRefs.current[openDesktopDropdown]?.focus(); setOpenDesktopDropdown(null); setIsMobileMenuOpen(false); } }} className="auvia-navigation fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4">
+    <nav ref={navRef} aria-label={isEs ? "Navegación principal" : "Main navigation"} onKeyDown={(event) => { if (event.key === "Escape") { if (openDesktopDropdown) dropdownTriggerRefs.current[openDesktopDropdown]?.focus(); setOpenDesktopDropdown(null); setIsMobileMenuOpen(false); } }} className="auvia-navigation fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className={`auvia-navigation-shell relative flex items-center justify-between px-4 sm:px-8 py-3 sm:py-4 rounded-[24px] transition-all duration-500 ${isScrolled ? 'glass-panel is-scrolled' : ''}`}>
 
           {/* Logo */}
-          <Link to="/" aria-label="Auvia Behavior Centers home" className="auvia-logo flex items-center gap-3 group">
+          <Link to={isEs ? "/es" : "/"} aria-label={isEs ? "Auvia Behavior Centers, inicio" : "Auvia Behavior Centers home"} className="auvia-logo flex items-center gap-3 group">
             <img src="/brand/auvia-logo.webp" alt="Auvia" width={560} height={254} className="h-11 sm:h-12 w-auto" />
           </Link>
 
           {/* Desktop Nav */}
-          <div className="auvia-desktop-nav hidden xl:flex items-center gap-1.5">
+          <div className={`auvia-desktop-nav ${isEs ? "auvia-desktop-nav--es " : ""}hidden xl:flex items-center gap-1.5`}>
             {navItems.map((item) => (
               item.type === 'dropdown' ? (
                 <div
@@ -169,7 +169,7 @@ export const Navbar = () => {
                     <button
                       ref={(node) => { dropdownTriggerRefs.current[item.name] = node; }}
                       type="button"
-                      aria-label={`${openDesktopDropdown === item.name ? 'Hide' : 'Show'} ${item.name} submenu`}
+                      aria-label={`${openDesktopDropdown === item.name ? (isEs ? 'Ocultar' : 'Hide') : (isEs ? 'Mostrar' : 'Show')} ${isEs ? `submenú de ${item.name}` : `${item.name} submenu`}`}
                       aria-controls={`desktop-${item.href.slice(1)}`}
                       aria-expanded={openDesktopDropdown === item.name}
                       onClick={() => toggleDesktopDropdown(item.name)}
@@ -209,7 +209,7 @@ export const Navbar = () => {
             <a href="tel:+19457581087" onClick={() => trackCall("header-desktop")} className="auvia-header-phone hidden xl:inline-flex items-center gap-1.5 ml-3 text-sm font-kids font-bold text-brand-ink hover:text-brand-teal whitespace-nowrap"><Phone size={15} aria-hidden="true" />(945) 758-1087</a>
             <LanguageSwitch className="hidden xl:inline-flex ml-2" />
             <Link to={isEs ? "/es/como-empezar" : "/get-started"} className="auvia-find-care bg-brand-ink text-white py-2.5 px-5 rounded-2xl font-kids font-semibold text-sm hover:bg-slate-700 transition-colors shadow-md ml-3">
-              {isEs ? "Empiece aquí" : "Start here"} <ArrowUpRight size={16} aria-hidden="true" />
+              {isEs ? "Empiece aquí" : "Get started"} <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
@@ -258,7 +258,7 @@ export const Navbar = () => {
                     <div key={item.name} className="flex flex-col border-b border-gray-100">
                       <div className="flex items-center justify-between min-h-[52px]">
                         <Link to={item.href!} data-active={location.pathname === item.href || item.items?.some(subItem => subItem.href === location.pathname) || undefined} aria-current={location.pathname === item.href ? 'page' : undefined} onClick={() => setIsMobileMenuOpen(false)} className="auvia-mobile-link text-lg font-kids font-semibold text-brand-ink flex-1 py-3 px-2">{item.name}</Link>
-                        <button type="button" onClick={() => toggleMobileDropdown(item.name)} aria-controls={`mobile-${item.href.slice(1)}`} aria-label={`${openMobileDropdown === item.name ? 'Hide' : 'Show'} ${item.name} submenu`} aria-expanded={openMobileDropdown === item.name} className="auvia-submenu-toggle p-2 text-brand-teal"><ChevronDown size={18} /></button>
+                        <button type="button" onClick={() => toggleMobileDropdown(item.name)} aria-controls={`mobile-${item.href.slice(1)}`} aria-label={`${openMobileDropdown === item.name ? (isEs ? 'Ocultar' : 'Hide') : (isEs ? 'Mostrar' : 'Show')} ${isEs ? `submenú de ${item.name}` : `${item.name} submenu`}`} aria-expanded={openMobileDropdown === item.name} className="auvia-submenu-toggle p-2 text-brand-teal"><ChevronDown size={18} /></button>
                       </div>
                       <AnimatePresence initial={false}>
                         {openMobileDropdown === item.name && (
@@ -305,7 +305,7 @@ export const Navbar = () => {
               <div className="mt-auto pt-10">
                 <div className="auvia-menu-note"><Heart size={16} aria-hidden="true" /><span>A little support. A brighter tomorrow.</span></div>
                 <Link to={isEs ? "/es/como-empezar" : "/get-started"} className="auvia-find-care bg-brand-teal text-white w-full py-4 rounded-2xl font-kids font-bold text-xl flex justify-center shadow-xl shadow-brand-teal/20" onClick={() => setIsMobileMenuOpen(false)}>
-                  {isEs ? "Empiece aquí" : "Start here"} <ArrowUpRight size={20} aria-hidden="true" />
+                  {isEs ? "Empiece aquí" : "Get started"} <ArrowUpRight size={20} aria-hidden="true" />
                 </Link>
               </div>
             </motion.div>

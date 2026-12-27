@@ -1,0 +1,43 @@
+import { InSpanish } from '../text';
+import { shared } from './shared';
+import { ParentGuide } from '../../../pages/ParentGuide';
+
+const words = {
+  ...shared,
+  'Before start': 'Antes de empezar',
+  'Getting ready': 'Preparación',
+  'Benefits check, tour, BCBA assessment, and your child’s plan sent to your insurance for authorization.': 'Revisión de beneficios, visita, evaluación del BCBA y envío del plan de su hijo al seguro para su autorización.',
+  'Share reports': 'Comparta reportes',
+  'Tell us your top goals': 'Díganos sus metas principales',
+  'Weeks 1–2': 'Semanas 1–2',
+  'Getting to know each other': 'Conocerse',
+  'Your child meets their therapist, with lots of play so they feel safe.': 'Su hijo conoce a su terapeuta, con mucho juego para que se sienta seguro.',
+  'Share what your child loves': 'Cuéntenos lo que le encanta a su hijo',
+  'Ask questions': 'Haga preguntas',
+  'Weeks 3–4': 'Semanas 3–4',
+  'Teaching begins': 'Empieza la enseñanza',
+  'Teaching begins on the first goals, and data collection starts.': 'Empieza la enseñanza de las primeras metas y el registro de datos.',
+  'Your first parent coaching session': 'Su primera sesión para padres',
+  'Weeks 5–8': 'Semanas 5–8',
+  'Routines settle': 'Las rutinas se asientan',
+  'Routines settle; your BCBA reviews the data and adjusts the plan.': 'Las rutinas se asientan; su BCBA revisa los datos y ajusta el plan.',
+  'Practice one strategy at home each week': 'Practique una estrategia en casa cada semana',
+  'Weeks 9–12': 'Semanas 9–12',
+  'Progress review': 'Revisión de avances',
+  'A progress review with you, and next goals agreed together.': 'Revisión de avances con usted; se acuerdan juntos las próximas metas.',
+  'Second-month coaching': 'Sesión del segundo mes',
+  'Tell us what has changed at home': 'Cuéntenos qué cambió en casa',
+  'Ongoing': 'Después',
+  'Growing together': 'Seguimos creciendo juntos',
+  'Regular plan updates and reauthorization with your insurance.': 'Actualizaciones del plan y nueva autorización con su seguro.',
+  'Keep sharing wins and worries': 'Siga compartiendo logros y preocupaciones',
+  'New Family Guide': 'Guía para familias nuevas',
+  'What to expect in your child’s': 'Qué esperar en los primeros',
+  'first 90 days of ABA': '90 días de terapia ABA',
+  'What to expect in your child’s first 90 days of ABA, week by week, and how you take part. Every child moves at their own pace; your BCBA will explain what progress looks like for your child.': 'Semana a semana, lo que pasa en la terapia de su hijo y lo que usted puede hacer. Cada niño avanza a su propio ritmo; su BCBA le explicará cómo se ven los avances para su hijo.',
+  'Your 90-Day Roadmap': 'Semana a semana',
+  'What happens, and what you do, from before the first session through the first 90 days.': 'Qué pasa y qué hace usted, desde antes de la primera sesión hasta los primeros 90 días.',
+  'Ready to Begin?': '¿Listo para empezar?',
+  'Our team will reach out within 24 hours on business days.': 'Nuestro equipo se comunicará con usted dentro de 24 horas en días hábiles.',
+};
+export const Primeros90 = () => <InSpanish words={words}><ParentGuide /></InSpanish>;

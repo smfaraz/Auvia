@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../site/ui';
+import { useText } from '../site/i18n/text';
 
 export const ParentHelpCenter = () => {
+  const { tr, go, lang } = useText();
   const resources = [
     {
       title: "Understanding autism",
@@ -43,7 +45,7 @@ export const ParentHelpCenter = () => {
       title: "How to start ABA at Auvia",
       description: "Four steps from first call to first session.",
       icon: <ClipboardList strokeWidth={1.75} aria-hidden="true" />,
-      link: "/contact",
+      link: "/get-started",
       bgColor: "lp-c-coral"
     }
   ];
@@ -67,7 +69,7 @@ export const ParentHelpCenter = () => {
     <MotionConfig reducedMotion="user">
     <div className="lp inner-public-page public-page pt-28 lg:pt-36 pb-20 lg:pb-24 relative overflow-x-hidden min-h-screen">
       <Live>
-      <Seo path="/faq" />
+      <Seo path={go("/faq")} />
       </Live>
       {/* Background Ornaments */}
       <div className="blob-bg w-[500px] h-[500px] bg-brand-mint/20 top-[-10%] right-[-10%]" />
@@ -83,7 +85,7 @@ export const ParentHelpCenter = () => {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-teal/10 text-brand-teal text-xs font-bold uppercase tracking-widest mb-6"
           >
             <BookOpen strokeWidth={1.75} aria-hidden="true" size={14} />
-            Parent resources
+            {tr("Parent resources")}
           </motion.div>
           <motion.h1
             initial={false}
@@ -91,16 +93,16 @@ export const ParentHelpCenter = () => {
             transition={{ delay: 0.1 }}
             className="text-display font-kids font-bold text-brand-ink mb-8 leading-tight"
           >
-            ABA therapy questions <span className="lp-squig text-brand-teal italic">from Irving parents</span>
+            {tr("ABA therapy questions")} <span className="lp-squig text-brand-teal italic">{tr("from Irving parents")}</span>
           </motion.h1>
-          <motion.p
+          {lang === 'en' && <motion.p
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
             className="text-lg md:text-xl lp-text font-medium leading-relaxed"
           >
-            Clear, practical guides for families in Irving and nearby cities, from your first questions about autism to your first months of ABA therapy.
-          </motion.p>
+            {tr("Clear, practical guides for families in Irving and nearby cities, from your first questions about autism to your first months of ABA therapy.")}
+          </motion.p>}
         </div>
         </Live>
 
@@ -115,20 +117,20 @@ export const ParentHelpCenter = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.08, duration: 0.45 }}
             >
-              <Link to={item.link} className={`lp-block lp-block--lift lp-block--clip ${item.bgColor} flex flex-col !p-7`}>
+              <Link to={go(item.link)} className={`lp-block lp-block--lift lp-block--clip ${item.bgColor} flex flex-col !p-7`}>
                 <span aria-hidden="true" className="lp-flower" style={{ '--c': '#ffffff', '--s': '130px', right: '-36px', top: '-40px', opacity: 0.45 } as React.CSSProperties} />
                 <span aria-hidden="true" className="lp-num" />
                 <div className="lp-chip relative mb-5">
-                  {React.cloneElement(item.icon as React.ReactElement, { size: 26 })}
+                  {tr(React.cloneElement(item.icon as React.ReactElement, { size: 26 }))}
                 </div>
                 <h3 className="lp-h3 relative font-kids font-bold text-brand-ink mb-3">
-                  {item.title}
+                  {tr(item.title)}
                 </h3>
                 <p className="relative font-medium leading-relaxed mb-5">
-                  {item.description}
+                  {tr(item.description)}
                 </p>
                 <div className="relative mt-auto flex items-center gap-2 text-brand-ink font-bold text-sm">
-                  Learn more <span className="lp-go"><ArrowRight strokeWidth={2} aria-hidden="true" size={16} /></span>
+                  {tr("Learn more")} <span className="lp-go"><ArrowRight strokeWidth={2} aria-hidden="true" size={16} /></span>
                 </div>
               </Link>
             </motion.div>
@@ -146,23 +148,23 @@ export const ParentHelpCenter = () => {
                 <div aria-hidden="true" className="lp-photo lp-photo--circle lp-peek lp-sh-grape">
                   <img src="/images/kids-diagnosis.webp" alt="" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="text-section font-kids font-bold text-brand-ink mb-5 relative pr-20 md:pr-28 md:min-h-[84px]">What is Autism Like?</h2>
+                <h2 className="text-section font-kids font-bold text-brand-ink mb-5 relative pr-20 md:pr-28 md:min-h-[84px]">{tr("What is Autism Like?")}</h2>
                 <p className="text-lg mb-7 leading-relaxed relative">
-                  Autism affects how a child communicates, plays and experiences the world. Every child with autism is different, with their own strengths and needs.
+                  {tr("Autism affects how a child communicates, plays and experiences the world. Every child with autism is different, with their own strengths and needs.")}
                 </p>
                 <ul className="lp-bullets mb-7" style={{ '--dot': 'var(--grape)' } as React.CSSProperties}>
                   <li>
-                    Common signs parents notice
+                    {tr("Common signs parents notice")}
                   </li>
                   <li>
-                    Screening at 18 and 24 months
+                    {tr("Screening at 18 and 24 months")}
                   </li>
                   <li>
-                    How diagnosis works
+                    {tr("How diagnosis works")}
                   </li>
                 </ul>
-                <Link to="/what-is-autism" className="lp-link">
-                  Understanding autism <ArrowRight strokeWidth={2} aria-hidden="true" size={16} />
+                <Link to={go("/what-is-autism")} className="lp-link">
+                  {tr("Understanding autism")} <ArrowRight strokeWidth={2} aria-hidden="true" size={16} />
                 </Link>
               </div>
             </motion.div>
@@ -173,23 +175,23 @@ export const ParentHelpCenter = () => {
                 <div aria-hidden="true" className="lp-photo lp-photo--circle lp-peek lp-sh-coral">
                   <img src="/images/kids-Therapy.webp" alt="" loading="lazy" decoding="async" />
                 </div>
-                <h2 className="text-section font-kids font-bold text-brand-ink mb-5 relative pr-20 md:pr-28 md:min-h-[84px]">What is ABA Therapy Like?</h2>
+                <h2 className="text-section font-kids font-bold text-brand-ink mb-5 relative pr-20 md:pr-28 md:min-h-[84px]">{tr("What is ABA Therapy Like?")}</h2>
                 <p className="text-lg mb-7 leading-relaxed relative">
-                  At Auvia, ABA is play-based and planned by a BCBA around your child’s goals. Your child works one-on-one with a trained therapist, and you get BCBA coaching in every plan.
+                  {tr("At Auvia, ABA is play-based and planned by a BCBA around your child’s goals. Your child works one-on-one with a trained therapist, and you get BCBA coaching in every plan.")}
                 </p>
                 <ul className="lp-bullets mb-7">
                   <li>
-                    Play-based sessions
+                    {tr("Play-based sessions")}
                   </li>
                   <li>
-                    Progress measured every session
+                    {tr("Progress measured every session")}
                   </li>
                   <li>
-                    Parents are part of the team
+                    {tr("Parents are part of the team")}
                   </li>
                 </ul>
-                <Link to="/what-is-aba" className="lp-link">
-                  What is ABA therapy? <ArrowRight strokeWidth={2} aria-hidden="true" size={16} />
+                <Link to={go("/what-is-aba")} className="lp-link">
+                  {tr("What is ABA therapy?")} <ArrowRight strokeWidth={2} aria-hidden="true" size={16} />
                 </Link>
               </div>
             </motion.div>
@@ -207,14 +209,14 @@ export const ParentHelpCenter = () => {
             <div>
               <div className="lp-tag mb-5">
                 <FileText strokeWidth={1.75} aria-hidden="true" size={14} />
-                New Family Guide
+                {tr("New Family Guide")}
               </div>
-              <h2 className="text-section font-kids font-bold mb-5">What to expect in your <span className="text-brand-teal italic">first 90 days.</span></h2>
+              <h2 className="text-section font-kids font-bold mb-5">{tr("What to expect in your")} <span className="text-brand-teal italic">{tr("first 90 days.")}</span></h2>
               <p className="text-lg mb-8 leading-relaxed max-w-xl">
-                What happens week by week in your child’s first 90 days of ABA therapy at Auvia, and how you take part.
+                {tr("What happens week by week in your child’s first 90 days of ABA therapy at Auvia, and how you take part.")}
               </p>
-              <Link to="/first-90-days" className="lp-btn lp-btn--teal">
-                View Family Guide <ArrowRight strokeWidth={1.75} aria-hidden="true" />
+              <Link to={go("/first-90-days")} className="lp-btn lp-btn--teal">
+                {tr("View Family Guide")} <ArrowRight strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
             <div className="relative">
@@ -225,8 +227,8 @@ export const ParentHelpCenter = () => {
                       <Users strokeWidth={1.75} aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="lp-strong font-bold text-lg">Family Success Roadmap</p>
-                      <p className="text-sm">Week 1: Initial Assessment & Observation</p>
+                      <p className="lp-strong font-bold text-lg">{tr("Family Success Roadmap")}</p>
+                      <p className="text-sm">{tr("Week 1: Initial Assessment & Observation")}</p>
                     </div>
                   </div>
                   <div className="flex gap-4 items-center">
@@ -234,8 +236,8 @@ export const ParentHelpCenter = () => {
                       <MessageCircle strokeWidth={1.75} aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="lp-strong font-bold text-lg">Personalized Matching</p>
-                      <p className="text-sm">Week 2: BCBA & RBT Introduction</p>
+                      <p className="lp-strong font-bold text-lg">{tr("Personalized Matching")}</p>
+                      <p className="text-sm">{tr("Week 2: BCBA & RBT Introduction")}</p>
                     </div>
                   </div>
                 </div>
@@ -249,10 +251,10 @@ export const ParentHelpCenter = () => {
         <section id="common-questions" className="max-w-4xl mx-auto">
           <div className="lp-head">
             <Live>
-            <h2 className="text-section font-kids font-bold text-brand-ink">Common Questions</h2>
+            <h2 className="text-section font-kids font-bold text-brand-ink">{tr("Common Questions")}</h2>
             </Live>
             <Unapproved>
-            <p className="text-brand-sage font-medium">Quick answers to help you navigate your options.</p>
+            <p className="text-brand-sage font-medium">{tr("Quick answers to help you navigate your options.")}</p>
             </Unapproved>
           </div>
           <Live>
@@ -266,11 +268,12 @@ export const ParentHelpCenter = () => {
                 transition={{ delay: index * 0.08 }}
                 className="lp-faq lp-qa"
               >
-                <h4 className="text-xl font-kids font-bold text-brand-ink mb-3">{faq.q}</h4>
-                <p className="font-medium leading-relaxed">{faq.a}</p>
+                <h4 className="text-xl font-kids font-bold text-brand-ink mb-3">{tr(faq.q)}</h4>
+                <p className="font-medium leading-relaxed">{tr(faq.a)}</p>
               </motion.div>
             ))}
           </div>
+          {lang === 'es' && <p className="mt-10 text-center text-lg font-medium"><strong>¿Tiene otra pregunta?</strong> Llame al <a href="tel:+19457581087" className="font-bold underline underline-offset-4">(945) 758-1087</a>. Le atendemos en español.</p>}
           </Live>
         </section>
       </div>

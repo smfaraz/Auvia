@@ -4,8 +4,11 @@ import { motion, MotionConfig } from 'motion/react';
 import { Heart, Users, Star, Sparkles, ShieldCheck, ArrowRight, Award, Compass } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Seo } from '../site/ui';
+import { useText } from '../site/i18n/text';
 
-const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
+const Mark = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => {
+  const { tr, go } = useText();
+  return (
   <motion.span
     className={`bp-mark ${className}`}
     initial={{ backgroundSize: '0% 0.34em' }}
@@ -16,13 +19,15 @@ const Mark = ({ children, className = '' }: { children: React.ReactNode; classNa
     {children}
   </motion.span>
 );
+};
 
 export const About = () => {
+  const { tr, go } = useText();
   const navigate = useNavigate();
   return (
     <MotionConfig reducedMotion="user">
     <div className="inner-public-page public-page pt-24 lg:pt-28 pb-14 lg:pb-20 bg-gradient-to-br from-brand-sky/40 via-white to-brand-peach/20 overflow-x-hidden relative min-h-screen">
-      <Seo path="/about" />
+      <Seo path={go("/about")} />
       <div className="absolute inset-0 w-full h-full pointer-events-none">
         <div className="blob-bg w-[800px] h-[800px] bg-brand-mint/30 top-[-10%] right-[-10%]" />
         <div className="blob-bg w-[600px] h-[600px] bg-brand-peach/30 bottom-[-10%] left-[-10%]" />
@@ -31,12 +36,12 @@ export const About = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
 
         <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="route-title-block abt-hero mb-16 lg:mb-24 relative z-10">
-          <span className="text-brand-teal text-sm font-bold uppercase tracking-widest mb-6 block font-kids">About Auvia Behavior Centers</span>
+          <span className="text-brand-teal text-sm font-bold uppercase tracking-widest mb-6 block font-kids">{tr("About Auvia Behavior Centers")}</span>
           <h1 className="text-display font-kids font-bold text-brand-ink mb-10 leading-tight">
-            About <Mark className="text-brand-teal italic">Auvia Behavior Centers</Mark>
+            {tr("About")} <Mark className="text-brand-teal italic">{tr("Auvia Behavior Centers")}</Mark>
           </h1>
           <p className="text-xl text-brand-sage font-medium leading-relaxed max-w-2xl">
-            Auvia was founded in Irving with one goal: make it simple for families to start quality ABA therapy, whatever their insurance and whatever language they speak at home.
+            {tr("Auvia was founded in Irving with one goal: make it simple for families to start quality ABA therapy, whatever their insurance and whatever language they speak at home.")}
           </p>
           <div className="abt-hero__collage" aria-hidden="true">
             <span className="abt-hero__disc" />
@@ -88,8 +93,8 @@ export const About = () => {
               <div className="bp-card__icon w-12 h-12 rounded-full flex items-center justify-center mb-5 relative z-10">
                 {value.icon}
               </div>
-              <h3 className="text-2xl font-kids font-bold text-brand-ink mb-6 relative z-10">{value.title}</h3>
-              <p className="bp-card__text leading-relaxed font-medium relative z-10 text-sm md:text-base">{value.text}</p>
+              <h3 className="text-2xl font-kids font-bold text-brand-ink mb-6 relative z-10">{tr(value.title)}</h3>
+              <p className="bp-card__text leading-relaxed font-medium relative z-10 text-sm md:text-base">{tr(value.text)}</p>
             </motion.div>
           ))}
         </div>
@@ -111,20 +116,20 @@ export const About = () => {
         >
           <div className="lg:w-[55%]">
             <h2 className="text-section font-kids font-bold text-brand-ink mb-5 leading-tight">
-              Our team <br /><Mark className="italic text-brand-teal">and our center.</Mark>
+              {tr("Our team")} <br /><Mark className="italic text-brand-teal">{tr("and our center.")}</Mark>
             </h2>
             <p className="abt-sanctuary__text mb-5 leading-relaxed font-medium text-base lg:text-lg">
-              Every child’s plan is written and supervised by a Board Certified Behavior Analyst (BCBA), with RBTs and behavior technicians working one-on-one under their supervision.
+              {tr("Every child’s plan is written and supervised by a Board Certified Behavior Analyst (BCBA), with RBTs and behavior technicians working one-on-one under their supervision.")}
             </p>
             <p className="abt-sanctuary__text mb-8 leading-relaxed font-medium text-base lg:text-lg">
-              Our name: the “Au” in Auvia is the sound of wonder: “Ooo!” Our mascot Auvie is a curious little explorer, like the children we work with. Visit our calm, welcoming center at 3100 Premier Dr, Suite 208, in Las Colinas.
+              {tr("Our name: the “Au” in Auvia is the sound of wonder: “Ooo!” Our mascot Auvie is a curious little explorer, like the children we work with. Visit our calm, welcoming center at 3100 Premier Dr, Suite 208, in Las Colinas.")}
             </p>
             <div className="flex flex-wrap gap-4">
-              <button onClick={() => navigate('/aba-therapy')} className="btn-friendly-primary flex items-center gap-2">
-                Explore Our Programs <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} />
+              <button onClick={() => navigate(go('/aba-therapy'))} className="btn-friendly-primary flex items-center gap-2">
+                {tr("Explore Our Programs")} <ArrowRight strokeWidth={1.75} aria-hidden="true" size={18} />
               </button>
-              <button onClick={() => navigate('/contact')} className="btn-friendly-outline">
-                Book a tour
+              <button onClick={() => navigate(go('/get-started?for=tour#start-form'))} className="btn-friendly-outline">
+                {tr("Book a tour")}
               </button>
             </div>
           </div>
@@ -135,7 +140,7 @@ export const About = () => {
                 <source srcSet="/images/about-kids.webp" type="image/webp" />
                 <img
                   src="/images/about-kids.webp"
-                  alt="Auvia Behavior Centers clinical therapy environment"
+                  alt={tr("Auvia Behavior Centers clinical therapy environment")}
                   className="w-full h-full object-cover"
                   loading="lazy"
                   decoding="async"

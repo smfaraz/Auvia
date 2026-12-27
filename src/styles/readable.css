@@ -53,3 +53,9 @@ main .field select { font-size: 1rem; padding-left: 12px; padding-right: 4px; le
 /* Phone numbers stay on one line inside buttons */
 main a[href^='tel:'][class*='rounded'], main a[href^='tel:'][class*='btn'] { white-space: nowrap; }
 .ic-panel--teal div:has(> a[href^='tel:']) { flex-wrap: wrap; }
+
+/* Step numbers: dark on coral reads clearly */
+.home-interest .home-interest__steps li > span { color: var(--color-brand-ink); }
+.ic-page .ic-btn-ghost, .ic-page .ic-btn-sun { font-family: var(--font-sans); font-weight: 600; }
+/* Comfortable to tap on phones */
+@media (max-width: 767px) { main nav[aria-label] ol a, main nav[aria-label='Breadcrumb'] a, main nav[aria-label='Ruta de navegación'] a { display: inline-flex; align-items: center; min-height: 32px; } }

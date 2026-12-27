@@ -20,5 +20,6 @@ export function render(url: string) {
   return { html };
 }
 
+export { missingWords } from './site/i18n/text';
 export { ROUTES, canonicalOf, hreflangOf, schemaOf, isPublished } from './site/routes';
-export { LEGACY_REDIRECTS, preloadAllPages } from './site/SiteRoutes';
+export { LEGACY_REDIRECTS, preloadAllPages, styleRouteOf } from './site/SiteRoutes';

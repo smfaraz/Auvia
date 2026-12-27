@@ -4,7 +4,7 @@ import { Phone } from 'lucide-react';
 import { PHONE_TEL } from './facts';
 import { trackCall } from './analytics';
 
-/** Phone-only "Call" and "Start here" bar (Get Started guide). Hidden while a form field is in use. */
+/** Phone-only "Call" and "Get started" bar (Get Started guide). Hidden while a form field is in use. */
 export function StickyBar() {
   const { pathname } = useLocation();
   const es = pathname === '/es' || pathname.startsWith('/es/');
@@ -27,7 +27,7 @@ export function StickyBar() {
   return (
     <div className="sticky-bar" role="region" aria-label={es ? 'Llamar o empezar' : 'Call or start'}>
       <a href={`tel:${PHONE_TEL}`} className="btn btn-white" onClick={() => trackCall('sticky-bar')}><Phone size={18} aria-hidden="true" />{es ? 'Llamar' : 'Call'}</a>
-      <Link to={es ? '/es/como-empezar#start-form' : '/get-started#start-form'} className="btn btn-blue" onClick={goToForm}>{es ? 'Empiece aquí' : 'Start here'}</Link>
+      <Link to={es ? '/es/como-empezar#start-form' : '/get-started#start-form'} className="btn btn-blue" onClick={goToForm}>{es ? 'Empiece aquí' : 'Get started'}</Link>
     </div>
   );
 }

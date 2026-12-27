@@ -65,14 +65,14 @@ export const MagicMascot = ({ noChat = false }: { noChat?: boolean }) => {
     }
     // 4. Contact Info
     if (query.includes('contact') || query.includes('phone') || query.includes('call') || query.includes('number') || query.includes('email')) {
-      return "You can reach our care coordination team at (945) 758-1087, email admin@auviatherapy.com, or submit a request on our /contact page.";
+      return "You can reach our care coordination team at (945) 758-1087, email admin@auviatherapy.com, or fill out the form on our /get-started page.";
     }
     // 5. ABA / Autism / Clinical
     if (query.includes('aba') || query.includes('therapy') || query.includes('autism') || query.includes('treatment') || query.includes('clinical')) {
       return "We provide play-based ABA therapy for children with autism from 18 months to 16 years, at our Las Colinas center and at home. Check out detailed clinical resources: /what-is-aba or learn about autism: /what-is-autism.";
     }
 
-    return "I'd love to help you! You can ask about our clinical locations, insurance, ABA therapy, careers, or submit a message to our intake team at: /contact.";
+    return "I'd love to help you! You can ask about our clinical locations, insurance, ABA therapy, careers, or submit a message to our intake team at: /get-started.";
   };
 
   const handleSendMessage = async (textToSend: string) => {

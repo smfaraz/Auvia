@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { heroToneOf } from './ui';
+import { ROUTE_MAP } from './routes';
 import { page, type PageComponent } from './page';
 import { NotFoundSite } from './pages/NotFoundSite';
 
@@ -47,14 +48,14 @@ const Resources = page(loadInfoEn, 'Resources');
 const AreasWeServe = page(loadInfoEn, 'AreasWeServe');
 const ClinicalStandards = page(loadInfoEn, 'ClinicalStandards');
 const loadSpanishPages = () => import('./pages/SpanishPages');
-const HomeEs = page(loadSpanishPages, 'HomeEs');
-const CentroIrving = page(loadSpanishPages, 'CentroIrving');
-const TerapiaAba = page(loadSpanishPages, 'TerapiaAba');
+const HomeEs = page(() => import('./i18n/es/Home'), 'HomeEs');
+const CentroIrving = page(() => import('./i18n/es/LocationDetail'), 'CentroIrving');
+const TerapiaAba = page(() => import('./i18n/es/Services'), 'TerapiaAba');
 const TerapiaEnCasa = page(loadSpanishPages, 'TerapiaEnCasa');
-const SeguroMedicaid = page(loadSpanishPages, 'SeguroMedicaid');
+const SeguroMedicaid = page(() => import('./i18n/es/Insurance'), 'SeguroMedicaid');
 const ComoEmpezar = page(loadSpanishPages, 'ComoEmpezar');
 const DiagnosticoAutismo = page(loadSpanishPages, 'DiagnosticoAutismo');
-const PreguntasFrecuentes = page(loadSpanishPages, 'PreguntasFrecuentes');
+const PreguntasFrecuentes = page(() => import('./i18n/es/ParentHelpCenter'), 'PreguntasFrecuentes');
 const loadBlog = () => import('./pages/Blog');
 const BlogMedicaidEn = page(loadBlog, 'BlogMedicaidEn');
 const BlogMedicaidEs = page(loadBlog, 'BlogMedicaidEs');
@@ -66,19 +67,19 @@ const loadSpanishMore = () => import('./pages/SpanishMore');
 const EnElCentro = page(loadSpanishMore, 'EnElCentro');
 const RutinasDiarias = page(loadSpanishMore, 'RutinasDiarias');
 const SesionesPadres = page(loadSpanishMore, 'SesionesPadres');
-const Primeros90 = page(loadSpanishMore, 'Primeros90');
-const Nosotros = page(loadSpanishMore, 'Nosotros');
+const Primeros90 = page(() => import('./i18n/es/ParentGuide'), 'Primeros90');
+const Nosotros = page(() => import('./i18n/es/About'), 'Nosotros');
 const Referencias = page(loadSpanishMore, 'Referencias');
-const Contacto = page(loadSpanishMore, 'Contacto');
-const Empleos = page(loadSpanishMore, 'Empleos');
-const QueEsAba = page(loadSpanishMore, 'QueEsAba');
-const QueEsAutismo = page(loadSpanishMore, 'QueEsAutismo');
+const Contacto = page(() => import('./i18n/es/Contact'), 'Contacto');
+const Empleos = page(() => import('./i18n/es/Careers'), 'Empleos');
+const QueEsAba = page(() => import('./i18n/es/WhatIsABA'), 'QueEsAba');
+const QueEsAutismo = page(() => import('./i18n/es/WhatIsAutism'), 'QueEsAutismo');
 const Recursos = page(loadSpanishMore, 'Recursos');
 const AreasAtendemos = page(loadSpanishMore, 'AreasAtendemos');
 const EstandaresClinicos = page(loadSpanishMore, 'EstandaresClinicos');
-const Privacidad = page(loadSpanishMore, 'Privacidad');
-const Terminos = page(loadSpanishMore, 'Terminos');
-const Accesibilidad = page(loadSpanishMore, 'Accesibilidad');
+const Privacidad = page(() => import('./i18n/es/Legal'), 'Privacidad');
+const Terminos = page(() => import('./i18n/es/Legal'), 'Terminos');
+const Accesibilidad = page(() => import('./i18n/es/Legal'), 'Accesibilidad');
 
 // Address, page, and whether it uses the wrapper for pages added from the Doctor Marketing handoff.
 const PAGES: [path: string, Page: PageComponent, wrapped?: boolean][] = [
@@ -109,30 +110,30 @@ const PAGES: [path: string, Page: PageComponent, wrapped?: boolean][] = [
   ['/blog/texas-medicaid-aba-therapy', BlogMedicaidEn, true],
   ['/blog/after-autism-diagnosis-next-steps', BlogDiagnosisEn, true],
   ['/unapproved-sections', UnapprovedSections, true],
-  ['/es', HomeEs, true],
-  ['/es/centro-irving', CentroIrving, true],
-  ['/es/terapia-aba', TerapiaAba, true],
+  ['/es', HomeEs],
+  ['/es/centro-irving', CentroIrving],
+  ['/es/terapia-aba', TerapiaAba],
   ['/es/terapia-en-casa', TerapiaEnCasa, true],
-  ['/es/seguro-medicaid', SeguroMedicaid, true],
+  ['/es/seguro-medicaid', SeguroMedicaid],
   ['/es/como-empezar', ComoEmpezar, true],
   ['/es/diagnostico-autismo', DiagnosticoAutismo, true],
-  ['/es/preguntas-frecuentes', PreguntasFrecuentes, true],
+  ['/es/preguntas-frecuentes', PreguntasFrecuentes],
   ['/es/terapia-en-el-centro', EnElCentro, true],
   ['/es/rutinas-diarias', RutinasDiarias, true],
   ['/es/sesiones-para-padres', SesionesPadres, true],
-  ['/es/primeros-90-dias', Primeros90, true],
-  ['/es/nosotros', Nosotros, true],
+  ['/es/primeros-90-dias', Primeros90],
+  ['/es/nosotros', Nosotros],
   ['/es/referencias', Referencias, true],
-  ['/es/contacto', Contacto, true],
-  ['/es/empleos', Empleos, true],
-  ['/es/que-es-aba', QueEsAba, true],
-  ['/es/que-es-autismo', QueEsAutismo, true],
+  ['/es/contacto', Contacto],
+  ['/es/empleos', Empleos],
+  ['/es/que-es-aba', QueEsAba],
+  ['/es/que-es-autismo', QueEsAutismo],
   ['/es/recursos', Recursos, true],
   ['/es/areas-que-atendemos', AreasAtendemos, true],
   ['/es/estandares-clinicos', EstandaresClinicos, true],
-  ['/es/privacidad', Privacidad, true],
-  ['/es/terminos', Terminos, true],
-  ['/es/accesibilidad', Accesibilidad, true],
+  ['/es/privacidad', Privacidad],
+  ['/es/terminos', Terminos],
+  ['/es/accesibilidad', Accesibilidad],
   ['/es/blog/medicaid-texas-terapia-aba', BlogMedicaidEs, true],
   ['/es/blog/despues-del-diagnostico-de-autismo', BlogDiagnosisEs, true],
 ];
@@ -188,4 +189,10 @@ const STYLE_ROUTE: Record<string, string> = {
   '/faq': '/parent-help-center',
   '/first-90-days': '/parent-guide',
 };
-export const styleRouteOf = (pathname: string) => STYLE_ROUTE[pathname] ?? pathname;
+// Spanish versions of the original pages are the same page, so they use its styles too.
+const SAME_PAGE = new Set(['/', '/aba-therapy', '/irving-aba-center', '/about', '/careers', '/contact', '/insurance', '/what-is-aba', '/what-is-autism', '/faq', '/first-90-days', '/privacy', '/terms', '/accessibility']);
+export const styleRouteOf = (pathname: string) => {
+  const twin = ROUTE_MAP[pathname]?.lang === 'es' ? ROUTE_MAP[pathname].twin : undefined;
+  const page = twin && SAME_PAGE.has(twin) ? twin : pathname;
+  return STYLE_ROUTE[page] ?? page;
+};

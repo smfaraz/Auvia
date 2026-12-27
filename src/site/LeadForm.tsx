@@ -1,17 +1,18 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { PHONE, PHONE_TEL } from './facts';
 import type { Lang } from './routes';
 import { trackLead } from './analytics';
+import { visitFields } from './source';
 import { REVIEW_MODE } from '../lib/review';
 import { Turnstile, turnstileEnabled, notifyLead } from './notify';
-import { announceLeadSent, AuvieSpot } from '../components/auvie/Auvie';
+import { announceLeadSent } from '../components/auvie/Auvie';
 
-// One form for the whole site (Get Started guide, "The form"). Approved fields only; no child name or date of birth,
+// One form for the whole site (Get Started guide, "The form"), only on /get-started and /es/como-empezar. Approved fields only; no child name or date of birth,
 // no free-text medical box, no uploads.
 const T = {
   en: {
-    title: 'Start here',
+    title: 'Get started',
     sub: 'Our team will reach out within 24 hours on business days.',
     name: 'Parent or guardian name', phone: 'Phone', email: 'Email', zip: 'ZIP code', lang: 'Preferred language',
     age: 'Child’s age', agePh: 'Choose an age range', ins: 'Insurance', insPh: 'Choose your plan',
@@ -21,7 +22,7 @@ const T = {
     plans: ['Texas Medicaid', 'BCBS Medicaid', 'BCBS', 'Aetna', 'Curative', 'Cigna (in process)', 'Wellpoint (in process)', 'TRICARE (in process)', 'Other', 'Not sure'],
     dxOpts: ['Yes', 'No', 'Evaluation scheduled'], abaOpts: ['Yes, getting ABA now', 'No, still looking'], times: ['Morning', 'Midday', 'Afternoon'],
     dxLink: 'Getting an autism diagnosis', dxTo: '/autism-diagnosis',
-    submit: 'Start here', sending: 'Sending…',
+    submit: 'Get started', sending: 'Sending…',
     thanks: 'Thank you for your interest in Auvia; our team will reach out to you within 24 hours during business days.',
     fail: `Something went wrong. Please call ${PHONE}.`,
     errName: 'Please enter your name.', errPhone: 'Please enter a phone number we can call.', errEmail: 'Please enter an email address, like name@example.com.',
@@ -75,14 +76,12 @@ function splitName(full: string) {
 
 function sourceFields(lang: Lang) {
   if (typeof window === 'undefined') return {};
-  const q = new URLSearchParams(window.location.search);
+  const tour = new URLSearchParams(window.location.search).get('for') === 'tour';
   return {
     pageLanguage: lang,
     pageUrl: `${window.location.origin}${window.location.pathname}`.slice(0, 300),
-    utmSource: (q.get('utm_source') ?? '').slice(0, 100),
-    utmMedium: (q.get('utm_medium') ?? '').slice(0, 100),
-    utmCampaign: (q.get('utm_campaign') ?? '').slice(0, 100),
-    referrer: (document.referrer ?? '').slice(0, 300),
+    interest: tour ? 'tour' : 'therapy',
+    ...visitFields(),
   };
 }
 
@@ -105,8 +104,6 @@ function Choices({ formId, name, legend, options, values, value, onChange, error
 }
 
 export function LeadForm({ lang, id = 'start-form', headingLevel = 2, bare = false }: { lang: Lang; id?: string; headingLevel?: 2 | 3; bare?: boolean }) {
-  const { pathname } = useLocation();
-  const spot = pathname !== '/get-started' && pathname !== '/es/como-empezar' && <AuvieSpot pose="point" size={140} className="auvie-spot--form" />;
   const cardClass = bare ? 'form-card form-card--bare' : 'form-card';
   const t = T[lang];
   const [s, setS] = React.useState<State>({ name: '', phone: '', email: '', zip: '', language: lang === 'es' ? 'Spanish' : 'English', age: '', insurance: '', diagnosis: '', aba: '', time: '', consent: false, company: '' });
@@ -179,7 +176,6 @@ export function LeadForm({ lang, id = 'start-form', headingLevel = 2, bare = fal
   if (status === 'done') {
     return (
       <div className={cardClass} id={id}>
-        {spot}
         <div className="form-thanks" ref={thanksRef} tabIndex={-1} role="status">{t.thanks}</div>
       </div>
     );
@@ -209,7 +205,6 @@ export function LeadForm({ lang, id = 'start-form', headingLevel = 2, bare = fal
 
   return (
     <form className={cardClass} id={id} onSubmit={onSubmit} noValidate aria-labelledby={`${id}-title`} lang={lang}>
-      {spot}
       <H id={`${id}-title`}>{t.title}</H>
       <p style={{ marginTop: 6 }}>{t.sub}</p>
       <div className="form-grid">

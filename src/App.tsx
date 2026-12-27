@@ -15,6 +15,7 @@ import { SiteRoutes, preloadPage, styleRouteOf } from './site/SiteRoutes';
 import { StickyBar } from './site/StickyBar';
 import { LanguagePreference } from './site/lang';
 import { initAnalytics, trackPageView } from './site/analytics';
+import { rememberPage } from './site/source';
 const AdminLogin = React.lazy(() => import('./pages/Admin/Login').then(m => ({ default: m.AdminLogin })));
 const AdminDashboard = React.lazy(() => import('./pages/Admin/Dashboard').then(m => ({ default: m.AdminDashboard })));
 import { NotFoundSite } from './site/pages/NotFoundSite';
@@ -106,7 +107,7 @@ export const AppContent = () => {
   React.useEffect(() => preloadOnIntent(), []);
   const isAdminPage = location.pathname.startsWith('/admin');
   React.useEffect(() => { initAnalytics(); }, []);
-  React.useEffect(() => { trackPageView(location.pathname); }, [location.pathname]);
+  React.useEffect(() => { trackPageView(location.pathname); rememberPage(location.pathname); }, [location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col" onSubmitCapture={preventReviewSubmission}>

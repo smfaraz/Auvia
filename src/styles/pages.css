@@ -51,3 +51,13 @@
 @media (max-width: 400px) {
   main[data-route='/insurance'] .grid[class~='grid-cols-2'] { grid-template-columns: minmax(0, 1fr); }
 }
+/* The turning flower beside a page title keeps clear of long (Spanish) titles */
+@media (min-width: 1280px) { main:is([data-route='/parent-guide'], [data-route='/parent-help-center']) .inner-public-page .route-title-block:not(section .route-title-block)::after { right: -72px; } }
+/* Phones: the Contact flower never covers the title, and Auvie's bubble gets its own space under the Insurance text */
+@media (max-width: 767px) {
+  main:is([data-route='/contact'], [data-route='/insurance']) .inner-public-page .ic-hero-grid > .route-title-block:not(section .route-title-block)::after { width: 56px; right: -10px; top: auto; bottom: -34px; }
+  main[data-route='/insurance'] .inner-public-page .ic-hero-grid > .route-title-block:not(section .route-title-block)::after { display: none; }
+  .ic-page a[href^='mailto:'] { font-size: .95rem; letter-spacing: -.01em; white-space: nowrap; }
+}
+.ic-page a:is([href^='tel:'], [href^='mailto:']) { font-family: var(--font-sans); font-weight: 600; }
+@media (max-width: 1023px) { main[data-route='/insurance'] .ic-page .ic-hero-grid { padding-bottom: 72px !important; } }

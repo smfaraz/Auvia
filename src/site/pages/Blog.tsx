@@ -94,7 +94,7 @@ export function BlogMedicaidEn() {
         <li>You tour our Irving center and meet a BCBA, who completes your child’s evaluation.</li>
         <li>Therapy begins once the plan is approved.</li>
       </ol>
-      <p>Ready to ask about your child’s coverage? <Link to="/get-started">Start here</Link> or see the plans we accept on our <Link to="/insurance">insurance page</Link>.</p>
+      <p>Ready to ask about your child’s coverage? <Link to="/get-started">Get started</Link> or see the plans we accept on our <Link to="/insurance">insurance page</Link>.</p>
       <p className="note">Coverage rules can change. This article reflects Texas Medicaid policy as of January 2027 and is general information, not a coverage decision for your child.</p>
       <p className="note">Sources: Texas Administrative Code, Title 1, Chapter 354, Subchapter P (Autism Services); Texas Medicaid Provider Procedures Manual, Children’s Services Handbook, Autism Services section; Blue Cross and Blue Shield of Texas Medicaid provider notice on ABA (effective February 1, 2022).</p>
     </Post>
@@ -208,7 +208,7 @@ export function BlogDiagnosisEn() {
         <li>Parent coaching with a BCBA in every plan</li>
         <li>Insurance help: we check your benefits and request authorization with you, and we accept Texas Medicaid, BCBS Medicaid, BCBS, Aetna and Curative</li>
       </ul>
-      <p>There is no waitlist right now. Call {tel} or <Link to="/get-started">start here</Link>, and our team will reach out within 24 hours on business days, in English or Spanish.</p>
+      <p>There is no waitlist right now. Call {tel} or <Link to="/get-started">get started</Link>, and our team will reach out within 24 hours on business days, in English or Spanish.</p>
       <p className="note">This article is general information for parents. Talk with your child’s doctor and care team about decisions for your child.</p>
       <p className="note">Sources: Texas Health and Human Services, Early Childhood Intervention: how to make a referral; Texas Education Agency, Early Childhood Intervention and Early Childhood Special Education guidance; Texas Administrative Code, Title 1, Chapter 354, Subchapter P (Autism Services).</p>
     </Post>

@@ -1,0 +1,41 @@
+import { InSpanish } from '../text';
+import { shared } from './shared';
+import { LocationDetail } from '../../../pages/LocationDetail';
+
+const words = {
+  ...shared,
+  '3100 Premier Dr, Suite 208': '3100 Premier Dr, Suite 208, Irving, TX 75063',
+  'Loading clinic details...': 'Cargando los datos del centro...',
+  'Location Not Found': 'No encontramos este centro',
+  'The requested clinic landing page does not exist or may have moved.': 'La página que busca no existe o cambió de lugar.',
+  'View All Active Centers': 'Vea nuestro centro',
+  'Las Colinas, Irving': 'Las Colinas, Irving',
+  'Auvia Behavior Centers, Irving –': 'Nuestro centro en',
+  'ABA therapy in Las Colinas': 'Las Colinas, Irving',
+  'Breadcrumb': 'Ruta de navegación',
+  'Home': 'Inicio',
+  'Locations': 'Centros',
+  'Our Irving center is at 3100 Premier Dr, Suite 208, in Las Colinas. We serve families from Irving, Coppell, Farmers Branch, Grapevine, Euless and northwest Dallas with in-clinic ABA and parent coaching. We also provide': 'Nuestro centro está en 3100 Premier Dr, Suite 208, en Las Colinas. Atendemos a familias de Irving, Coppell, Farmers Branch, Grapevine, Euless y el noroeste de Dallas con terapia ABA en el centro y sesiones para padres. También ofrecemos',
+  'in-home ABA': 'terapia ABA en casa',
+  'within about 10 miles of the center, with sessions from 8 AM to 8 PM, every day of the week. See all': 'a unas 10 millas del centro, de 8 a. m. a 8 p. m., todos los días.',
+  'areas we serve': 'las áreas que atendemos',
+  'Address': 'Dirección',
+  'Phone': 'Teléfono',
+  'Email': 'Correo',
+  'Ask for contact details': 'Pídanos los datos de contacto',
+  'Hours': 'Horario',
+  'Center: Monday to Friday, 8 AM to 4:30 PM; closed Saturday and Sunday. In-home sessions: 8 AM to 8 PM, every day': 'Centro: lunes a viernes, de 8 a. m. a 4:30 p. m.; cerrado sábado y domingo. Terapia en casa: de 8 a. m. a 8 p. m., todos los días.',
+  'Get Directions': 'Cómo llegar',
+  'Center details': 'Datos del centro',
+  'We are at 3100 Premier Dr in Las Colinas; look for Suite 208 on the door. If you need help finding us, call (945) 758-1087.': 'Estamos en 3100 Premier Dr, en Las Colinas; busque la Suite 208 en la puerta. Si necesita ayuda para encontrarnos, llame al (945) 758-1087.',
+  'Programs': 'Programas',
+  'In-clinic ABA, in-home ABA, daily living skills and parent coaching.': 'Terapia ABA en el centro y en casa, rutinas diarias, sesiones para padres',
+  'Ages': 'Edades',
+  '18 months to 16 years (by program): in-clinic ABA from 18 months to 10 years, in-home ABA from 18 months to 16 years.': 'De 18 meses a 16 años (según el programa)',
+  'Languages': 'Idiomas',
+  'English and Spanish. Se habla español.': 'Español e inglés',
+  'Plans we accept': 'Planes que aceptamos',
+  'We check your benefits, explain them and request authorization for you. Cigna, Wellpoint and TRICARE are in process.': 'Revisamos sus beneficios, le explicamos con palabras sencillas lo que cubre su plan y pedimos la autorización por usted, sin costo y sin compromiso. Cigna, Wellpoint y TRICARE están en proceso.',
+  'Book a tour: visit the center, meet a BCBA and ask every question you have. Tours run Monday to Friday between 8 AM and 4:30 PM. Call (945) 758-1087 or use the form to pick a time.': 'Agende una visita. Visite el centro, conozca a un BCBA y haga todas sus preguntas. Las visitas son de lunes a viernes, entre 8 a. m. y 4:30 p. m. Llame al (945) 758-1087 o use el formulario para elegir una hora.',
+};
+export const CentroIrving = () => <InSpanish words={words}><LocationDetail /></InSpanish>;

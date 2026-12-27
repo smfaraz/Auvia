@@ -10,12 +10,26 @@ const dist = path.join(__dirname, 'dist');
 const ssrEntry = path.join(__dirname, 'dist-ssr', 'entry-server.js');
 const SITE = 'https://www.auviatherapy.com';
 
-const { render, ROUTES, canonicalOf, hreflangOf, schemaOf, isPublished, preloadAllPages } = await import(pathToFileURL(ssrEntry).href);
+const { render, missingWords, ROUTES, canonicalOf, hreflangOf, schemaOf, isPublished, preloadAllPages, styleRouteOf } = await import(pathToFileURL(ssrEntry).href);
 await preloadAllPages();
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
+// Each lazy page keeps its own stylesheet. Without a link in the HTML the page shows unstyled until its script arrives.
+const cssFile = (name) => {
+  const file = fs.readdirSync(path.join(dist, 'assets')).find((f) => f.startsWith(`${name}-`) && f.endsWith('.css'));
+  if (!file) throw new Error(`stylesheet missing from the build: ${name}`);
+  return `<link rel="stylesheet" crossorigin href="/assets/${file}">`;
+};
+const PAGE_CSS = [
+  [/^\/$/, cssFile('Home')],
+  [/^\/locations\/irving-tx$/, cssFile('LocationDetail')],
+  [/^\/(services|insurance|about|careers|contact|parent-help-center|parent-guide|what-is-aba|what-is-autism|privacy|terms|accessibility)$/, cssFile('pages')],
+];
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const now = new Date();
+// The same escaping React uses for text.
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
 const live = ROUTES.filter((r) => isPublished(r, now));
 let ok = 0;
 const failed = [];
@@ -25,12 +39,16 @@ for (const meta of live) {
   const preloads = [];
   try {
     // React 19 hoists Helmet tags into the rendered body; the head copies are written below, so drop these.
+    missingWords.clear();
     body = render(meta.path).html
       .replace(/<title[^>]*>[\s\S]*?<\/title>/g, '')
       .replace(/<meta [^>]*>/g, '')
       .replace(/<link rel="(canonical|alternate)"[^>]*>/g, '')
       .replace(/^(<link rel="preload"[^>]*>)+/, (links) => { preloads.push(links); return ''; });
     // The schema stays where React draws it in the body: moving it would make the browser redraw the whole page.
+    // Shared pages: any English still showing on the Spanish page stops the build. Text in hidden sections does not count.
+    const untranslated = [...missingWords].filter((words) => body.includes(escapeHtml(words)));
+    if (untranslated.length) throw new Error(`no Spanish for: ${untranslated.join(' | ')}`);
     if (schemaOf(meta).length && !body.includes('application/ld+json')) throw new Error('schema missing from the page');
   } catch (err) {
     failed.push(`${meta.path}: ${err.message}`);
@@ -56,9 +74,13 @@ for (const meta of live) {
     .replace('<!--app-head-->', head)
     .replace('data-page=""', `data-page="${meta.path}"`)
     .replace('<!--app-html-->', () => body);
+  const pageCss = PAGE_CSS.find(([route]) => route.test(styleRouteOf(meta.path)))?.[1];
+  // After the main stylesheet, the same order the browser uses when it adds the file itself.
+  const styled = pageCss ? html.replace(/<link rel="stylesheet"[^>]*href="\/assets\/index-[^>]*>/, (link) => `${link}\n  ${pageCss}`) : html;
+  if (pageCss && styled === html) { failed.push(`${meta.path}: page stylesheet not linked`); continue; }
   const outDir = meta.path === '/' ? dist : path.join(dist, meta.path.slice(1));
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'index.html'), html);
+  fs.writeFileSync(path.join(outDir, 'index.html'), styled);
   ok++;
 }
 

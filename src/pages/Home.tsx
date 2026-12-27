@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useId } from 'react';
 import { Live, Unapproved } from '../site/review';
-import { LeadForm } from '../site/LeadForm';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'motion/react';
 import { Collapse } from '../components/Collapse';
 import {
@@ -11,12 +10,14 @@ import {
 import { Link, useNavigate } from 'react-router-dom';
 import { REVIEW_MODE } from '../lib/review';
 import { DevelopmentalTimeline } from '../components/DevelopmentalTimeline';
-import { Seo } from '../site/ui';
+import { Seo, StartCard } from '../site/ui';
 import { AuvieSpot } from '../components/auvie/Auvie';
 import '../styles/home.css';
+import { useText } from '../site/i18n/text';
 
 // Define the FAQItem component with proper prop types
 const FAQItem = ({ faq, variants }: { key?: number; faq: { q: string; a: string }; variants: any }) => {
+  const { tr, go } = useText();
   const [isOpen, setIsOpen] = useState(false);
   const answerId = useId();
 
@@ -37,7 +38,7 @@ const FAQItem = ({ faq, variants }: { key?: number; faq: { q: string; a: string 
       >
         <h3 className={`text-xl font-bold transition-colors duration-300 ${isOpen ? "text-brand-teal" : "text-brand-ink"
           }`}>
-          {faq.q}
+          {tr(faq.q)}
         </h3>
         <motion.div
           animate={{
@@ -54,7 +55,7 @@ const FAQItem = ({ faq, variants }: { key?: number; faq: { q: string; a: string 
       <Collapse open={isOpen} id={answerId}>
             <div className="px-8 pb-8 text-brand-sage text-lg leading-relaxed max-w-3xl">
               <div className="pt-4 border-t border-gray-50">
-                {faq.a}
+                {tr(faq.a)}
               </div>
             </div>
       </Collapse>
@@ -64,6 +65,7 @@ const FAQItem = ({ faq, variants }: { key?: number; faq: { q: string; a: string 
 
 // Hand-drawn marker stroke that draws itself under a key heading word.
 const Marker = ({ children, className = '', tone = 'sun' }: { children: React.ReactNode; className?: string; tone?: 'sun' | 'coral' }) => {
+  const { tr, go } = useText();
   const reduce = useReducedMotion();
   return (
     <motion.span
@@ -89,6 +91,7 @@ const homeFaqs = [
 ];
 
 export const Home = () => {
+  const { tr, go, lang } = useText();
   const navigate = useNavigate();
   const [activeWord, setActiveWord] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -96,15 +99,6 @@ export const Home = () => {
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
   const [newsletterError, setNewsletterError] = useState(false);
-
-  // Form state for the interest form
-  const [interestForm, setInterestForm] = useState({
-    firstName: '', lastName: '', email: '', phone: '',
-    childDob: '', childName: '', zip: '', insuranceProvider: '', center: '', consent: false
-  });
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formSubmitting, setFormSubmitting] = useState(false);
-  const [formError, setFormError] = useState(false);
 
   const transitionSettings = {
     duration: 0.55,
@@ -123,10 +117,6 @@ export const Home = () => {
       clearInterval(timer);
     };
   }, [words.length, reduceMotion]);
-
-  const goToInterestForm = () => {
-    document.getElementById('interest-form')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-  };
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -154,45 +144,6 @@ export const Home = () => {
     } finally {
       setNewsletterSubmitting(false);
     }
-  };
-
-  const handleInterestFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (REVIEW_MODE || formSubmitting) return;
-    setFormSubmitting(true);
-    setFormError(false);
-    try {
-      const [{ db }, { collection, addDoc, serverTimestamp }] = await Promise.all([
-        import('../lib/firebase'),
-        import('firebase/firestore')
-      ]);
-      await addDoc(collection(db, 'leads'), {
-        ...interestForm,
-        smsConsent: Boolean(interestForm.consent),
-        status: 'new',
-        source: 'home_interest_form',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
-      setFormSubmitted(true);
-      setInterestForm({
-        firstName: '', lastName: '', email: '', phone: '',
-        childDob: '', childName: '', zip: '', insuranceProvider: '', center: '', consent: false
-      });
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      setFormError(true);
-    } finally {
-      setFormSubmitting(false);
-    }
-  };
-
-  const handleInterestChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value, type } = e.target;
-    setInterestForm(prev => ({
-      ...prev,
-      [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value
-    }));
   };
 
   const containerVariants = {
@@ -248,7 +199,7 @@ export const Home = () => {
     <MotionConfig reducedMotion="user">
     <div className="home-page bg-[#FCFAF7] selection:bg-brand-teal/20 text-brand-ink font-sans">
       <Live>
-      <Seo path="/" />
+      <Seo path={go("/")} />
       </Live>
       <Live first>
       <section className="home-hero">
@@ -260,22 +211,22 @@ export const Home = () => {
             className="home-hero__copy"
           >
             <h1 className="font-kids font-semibold tracking-tight text-brand-ink">
-              ABA therapy in Irving that starts with <span className="text-brand-teal">one simple call</span>
+              {tr("ABA therapy in Irving that starts with")} <span className="text-brand-teal">{tr("one simple call")}</span>
             </h1>
 
             <p className="home-hero__lead">
-              Auvia Behavior Centers is an ABA therapy center in Las Colinas, Irving for children with autism from 18 months to 16 years. Our BCBAs and therapists build a plan around your child’s strengths, and we coach you along the way so progress continues at home. Medicaid welcome. No waitlist right now. Se habla español.
+              {tr("Auvia Behavior Centers is an ABA therapy center in Las Colinas, Irving for children with autism from 18 months to 16 years. Our BCBAs and therapists build a plan around your child’s strengths, and we coach you along the way so progress continues at home. Medicaid welcome. No waitlist right now. Se habla español.")}
             </p>
             <div className="home-hero__actions">
-              <button type="button" onClick={goToInterestForm} className="btn-friendly-primary">
-                Start here <ArrowRight size={18} />
-              </button>
-              <Link to="/irving-aba-center" className="btn-friendly-outline">
-                <MapPin size={18} /> Book a tour
+              <Link to={go("/get-started#start-form")} className="btn-friendly-primary">
+                {tr("Get started")} <ArrowRight size={18} />
+              </Link>
+              <Link to={go("/get-started?for=tour#start-form")} className="btn-friendly-outline">
+                <MapPin size={18} /> {tr("Book a tour")}
               </Link>
             </div>
             <a href="tel:+19457581087" className="home-hero__call">
-              <Phone size={16} /> Call (945) 758-1087
+              <Phone size={16} /> {tr("Call (945) 758-1087")}
             </a>
           </motion.div>
 
@@ -289,7 +240,7 @@ export const Home = () => {
               <source srcSet="/images/hero-main.webp" type="image/webp" />
               <img
                 src="/images/hero-main.webp"
-                alt="Auvia Behavior Centers in Las Colinas, Irving"
+                alt={tr("Auvia Behavior Centers in Las Colinas, Irving")}
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"
@@ -300,7 +251,7 @@ export const Home = () => {
             <AuvieSpot pose="wave" size={170} className="home-hero__auvie" />
             <div className="home-hero__badge">
               <span><Zap size={18} fill="currentColor" /></span>
-              No waitlist right now
+              {tr("No waitlist right now")}
             </div>
           </motion.div>
         </div>
@@ -310,13 +261,13 @@ export const Home = () => {
       {/* Insurance Trust Bar */}
       <section className="home-insurance py-16 bg-[#FCFAF7] border-y border-brand-teal/5">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="text-center text-label-custom text-brand-sage uppercase tracking-[0.3em] mb-10">Medicaid and BCBS Medicaid welcome</p>
+          <p className="text-center text-label-custom text-brand-sage uppercase tracking-[0.3em] mb-10">{tr("Medicaid and BCBS Medicaid welcome")}</p>
         </div>
         <div className="home-marquee">
           <ul className="home-marquee__track">
             {[0, 1, 2, 3, 4, 5].map(copy => insurers.map((p, i) => (
               <li key={`${copy}-${p}`} aria-hidden={copy > 0 || undefined} className={`home-chip home-chip--${i % 5} font-kids`}>
-                <ShieldCheck size={18} aria-hidden="true" /> {p}
+                <ShieldCheck size={18} aria-hidden="true" /> {tr(p)}
               </li>
             )))}
           </ul>
@@ -329,12 +280,12 @@ export const Home = () => {
             transition={{ duration: 0.4 }}
             className="home-insurance__all"
           >
-            <Link to="/insurance">
-              <span className="text-brand-teal font-bold text-body-normal-normal hover:underline">+ See all plans we accept</span>
+            <Link to={go("/insurance")}>
+              <span className="text-brand-teal font-bold text-body-normal-normal hover:underline">{tr("+ See all plans we accept")}</span>
             </Link>
           </motion.div>
           <p className="text-center text-xs text-brand-sage/70 font-medium mt-4 max-w-2xl mx-auto">
-            No waitlist right now · Se habla español · 3100 Premier Dr, Suite 208, Irving
+            {tr("No waitlist right now · Se habla español · 3100 Premier Dr, Suite 208, Irving")}
           </p>
         </div>
       </section>
@@ -349,10 +300,10 @@ export const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">Why Irving families choose <Marker className="text-brand-teal">Auvia</Marker></h2>
-            <p className="text-body-normal-normal-main text-brand-sage max-w-3xl mx-auto">
+            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">{tr("Why Irving families choose")} <Marker className="text-brand-teal">{tr("Auvia")}</Marker></h2>
+            {lang === 'en' && <p className="text-body-normal-normal-main text-brand-sage max-w-3xl mx-auto">
               Medicaid welcome. No waitlist right now. Se habla español.
-            </p>
+            </p>}
           </motion.div>
 
           <motion.div
@@ -374,15 +325,15 @@ export const Home = () => {
               <div className="w-14 h-14 bg-brand-mint/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <Zap size={28} fill="currentColor" />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">A calm, welcoming center in Las Colinas</h3>
+              <h3 className="text-small-heading font-kids font-bold mb-4">{tr("A calm, welcoming center in Las Colinas")}</h3>
               <p className="text-brand-sage mb-6 font-medium text-body-normal-normal-sm">
-                Close to SH-114, open Monday to Friday, 8 AM to 4:30 PM.
+                {lang === 'es' && <><strong>Horario</strong><br /></>}{tr("Close to SH-114, open Monday to Friday, 8 AM to 4:30 PM.")}
               </p>
               <button
-                onClick={() => navigate('/irving-aba-center')}
-                className="bg-brand-teal text-white w-full py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-brand-teal-light transition-colors text-body-normal-normal-sm shadow-md"
+                onClick={() => navigate(go('/irving-aba-center'))}
+                className="bg-brand-teal text-white w-full px-4 py-3 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-brand-teal-light transition-colors text-body-normal-normal-sm shadow-md"
               >
-                Book a tour of the Irving center <ArrowRight size={18} />
+                <span className="text-balance">{tr("Book a tour of the Irving center")}</span> <ArrowRight size={18} className="shrink-0" />
               </button>
               <span className="home-tile__photo" aria-hidden="true">
                 <img src="/images/kids-hero.webp" alt="" loading="lazy" decoding="async" />
@@ -393,48 +344,48 @@ export const Home = () => {
               <div className="w-14 h-14 bg-brand-peach/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <ShieldCheck size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Parents are part of the team</h3>
-              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">BCBA parent coaching in every plan, so you have strategies for real life at home.</p>
-              <button onClick={() => navigate('/aba-therapy')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">Parent coaching <ArrowRight size={18} /></button>
+              <h3 className="text-small-heading font-kids font-bold mb-4">{tr("Parents are part of the team")}</h3>
+              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">{tr("BCBA parent coaching in every plan, so you have strategies for real life at home.")}</p>
+              <button onClick={() => navigate(go('/aba-therapy'))} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">{tr("Parent coaching")} <ArrowRight size={18} /></button>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(-1)} className="home-tile home-tile--grape p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-lavender/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <FileText size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Medicaid families welcome</h3>
-              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">We <Link to="/insurance" className="text-brand-teal underline underline-offset-4">accept Texas Medicaid</Link> and BCBS Medicaid, plus major commercial plans.</p>
-              <button onClick={() => navigate('/insurance')} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">See plans we accept <ArrowRight size={18} /></button>
+              <h3 className="text-small-heading font-kids font-bold mb-4">{tr("Medicaid families welcome")}</h3>
+              <p className="text-brand-sage mb-6 text-body-normal-normal-sm">{tr("We")} <Link to={go("/insurance")} className="text-brand-teal underline underline-offset-4">{tr("accept Texas Medicaid")}</Link> {tr("and BCBS Medicaid, plus major commercial plans.")}</p>
+              <button onClick={() => navigate(go('/insurance'))} className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-sm">{tr("See plans we accept")} <ArrowRight size={18} /></button>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(1)} className="home-tile home-tile--leaf p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-mint/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <Activity size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Your child’s other therapists are welcome</h3>
-              <p className="text-brand-sage text-body-normal-normal-sm">Already seeing a speech or occupational therapist? They can hold their sessions at our center, so your child’s care stays in one familiar place.</p>
+              <h3 className="text-small-heading font-kids font-bold mb-4">{tr("Your child’s other therapists are welcome")}</h3>
+              <p className="text-brand-sage text-body-normal-normal-sm">{tr("Already seeing a speech or occupational therapist? They can hold their sessions at our center, so your child’s care stays in one familiar place.")}</p>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(-1)} className="home-tile home-tile--sky p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-peach/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <Users size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Care for older kids too</h3>
-              <p className="text-brand-sage text-body-normal-normal-sm">In-home therapy up to age 16.</p>
+              <h3 className="text-small-heading font-kids font-bold mb-4">{tr("Care for older kids too")}</h3>
+              <p className="text-brand-sage text-body-normal-normal-sm">{tr("In-home therapy up to age 16.")}</p>
             </motion.div>
 
             <motion.div variants={itemVariants} whileHover={tileHover(0.4)} className="home-tile home-tile--banner p-8 rounded-[40px] glass-panel card-friendly">
               <div className="w-14 h-14 bg-brand-lavender/60 rounded-2xl flex items-center justify-center text-brand-teal mb-6 shadow-sm">
                 <HeartHandshake size={28} />
               </div>
-              <h3 className="text-small-heading font-kids font-bold mb-4">Se habla español</h3>
-              <p className="text-brand-sage text-body-normal-normal-sm">Call or fill out a short form, in English or Spanish.</p>
+              <h3 className="text-small-heading font-kids font-bold mb-4">{tr("Se habla español")}</h3>
+              <p className="text-brand-sage text-body-normal-normal-sm">{lang === 'es' ? 'Nuestro equipo de admisión habla español, así que puede llamarnos o llenar el formulario en español.' : 'Call or fill out a short form, in English or Spanish.'}</p>
             </motion.div>
           </motion.div>
 
           {/* Mobile swipe indicator */}
           <div className="flex md:hidden items-center justify-center gap-2 mt-4 text-xs font-bold text-brand-teal uppercase tracking-wider">
-            <span>Swipe cards</span>
+            <span>{tr("Swipe cards")}</span>
             <ArrowRight size={14} className="animate-pulse" />
           </div>
         </div>
@@ -451,8 +402,8 @@ export const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-24"
           >
-            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">Starting is <Marker tone="coral" className="text-brand-sage italic">simpler than you think</Marker></h2>
-            <p className="text-body-normal-normal-main font-medium text-brand-sage">Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days.</p>
+            <h2 className="text-section font-kids font-bold text-brand-ink mb-6">{tr("Starting is")} <Marker tone="coral" className="text-brand-sage italic">{tr("simpler than you think")}</Marker></h2>
+            <p className="text-body-normal-normal-main font-medium text-brand-sage">{tr("Call (945) 758-1087 or fill out the form. Our team reaches out within 24 hours on business days.")}</p>
           </motion.div>
 
           <svg className="home-fork" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -469,29 +420,29 @@ export const Home = () => {
               className="home-step home-step--sun p-12 rounded-[60px] bg-[#FCFAF7] border border-brand-teal/10 flex flex-col h-full"
             >
               <div className="home-bubble inline-flex items-center gap-3 text-brand-teal font-bold mb-8 text-small-heading">
-                <Search size={24} /> No diagnosis yet? Start here too.
+                <Search size={24} /> {tr("No diagnosis yet? Get started here too.")}
               </div>
 
               <div className="flex-1 space-y-10">
                 <div>
-                  <h4 className="font-bold text-brand-ink mb-4 flex items-center gap-2 text-small-heading"><Stethoscope className="text-brand-teal" /> Diagnosis resources near Irving</h4>
+                  <h4 className="font-bold text-brand-ink mb-4 flex items-center gap-2 text-small-heading"><Stethoscope className="text-brand-teal" /> {tr("Diagnosis resources near Irving")}</h4>
                   <p className="text-brand-sage text-body-normal-normal-main">
-                    If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask.
+                    {tr("If your child does not have one, we will share diagnosis resources near Irving, including options that accept Medicaid, and help you know what to ask.")}
                   </p>
                 </div>
 
                 <div className="p-8 bg-brand-peach/5 rounded-3xl border-2 border-dashed border-brand-peach/20">
                   <p className="text-brand-sage font-medium italic text-body-normal-normal">
-                    Most insurance plans need an autism diagnosis before ABA therapy.
+                    {tr("Most insurance plans need an autism diagnosis before ABA therapy.")}
                   </p>
                 </div>
               </div>
 
               <button
-                onClick={() => navigate('/autism-diagnosis')}
+                onClick={() => navigate(lang === 'es' ? '/es/como-empezar' : '/autism-diagnosis')}
                 className="w-full py-5 bg-white border-2 border-brand-teal text-brand-teal rounded-3xl font-kids font-bold text-small-heading hover:bg-brand-teal hover:text-white transition-all"
               >
-                Getting an autism diagnosis
+                {tr("Getting an autism diagnosis")}
               </button>
             </motion.div>
 
@@ -504,24 +455,24 @@ export const Home = () => {
               className="home-step home-step--teal p-12 rounded-[60px] bg-brand-teal text-white flex flex-col h-full shadow-2xl"
             >
               <div className="home-bubble inline-flex items-center gap-3 font-bold mb-8 text-small-heading">
-                <Heart size={24} fill="white" /> My child has an autism diagnosis.
+                <Heart size={24} fill="white" /> {tr("My child has an autism diagnosis.")}
               </div>
 
               <div className="flex-1 space-y-8">
                 <ol className="text-white/90 text-body-normal-normal-main space-y-3 list-decimal pl-5">
-                  <li><strong>Tell us about your child.</strong> Call or fill out a short form, in English or Spanish.</li>
-                  <li><strong>We check your insurance.</strong> We contact your plan, explain your benefits and request authorization for you.</li>
-                  <li><strong>Meet us.</strong> Tour the center and meet a BCBA, who completes your child’s assessment.</li>
-                  <li><strong>Begin care.</strong> Your child starts therapy once your plan approves it.</li>
+                  <li><strong>{tr("Tell us about your child.")}</strong> {tr("Call or fill out a short form, in English or Spanish.")}</li>
+                  <li><strong>{tr("We check your insurance.")}</strong> {tr("We contact your plan, explain your benefits and request authorization for you.")}</li>
+                  <li><strong>{tr("Meet us.")}</strong> {tr("Tour the center and meet a BCBA, who completes your child’s assessment.")}</li>
+                  <li><strong>{tr("Begin care.")}</strong> {tr("Your child starts therapy once your plan approves it.")}</li>
                 </ol>
               </div>
 
-              <button
-                onClick={goToInterestForm}
-                className="w-full py-6 bg-white text-brand-teal rounded-3xl font-kids font-bold text-small-heading hover:bg-brand-peach hover:text-white hover:scale-[1.02] active:scale-95 transition-all shadow-lg mt-10"
+              <Link
+                to={go("/get-started#start-form")}
+                className="block text-center w-full py-6 bg-white text-brand-teal rounded-3xl font-kids font-bold text-small-heading hover:bg-brand-peach hover:text-white hover:scale-[1.02] active:scale-95 transition-all shadow-lg mt-10"
               >
-                Start here
-              </button>
+                {tr("Get started")}
+              </Link>
               <span className="home-shape home-shape--flower home-step__flower" aria-hidden="true" />
             </motion.div>
           </div>
@@ -547,22 +498,22 @@ export const Home = () => {
               className="home-interest__intro"
             >
               <h2 className="text-section font-kids font-bold text-brand-ink mb-4 tracking-tight">
-                Ready <Marker>when you are</Marker>.
+                {tr("Ready")} <Marker>{tr("when you are")}</Marker>.
               </h2>
               <p className="text-body-normal-normal-main text-brand-sage font-medium">
-                Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days.
+                {tr("Call (945) 758-1087 or start the form, and our team will reach out within 24 hours on business days.")}
               </p>
 
               <ol className="home-interest__steps">
-                <li><span>1</span>Tell us about your child. Call or fill out a short form, in English or Spanish.</li>
-                <li><span>2</span>We check your insurance. We contact your plan, explain your benefits and request authorization for you.</li>
-                <li><span>3</span>Meet us. Tour the center and meet a BCBA, who completes your child’s assessment.</li>
-                <li><span>4</span>Begin care. Your child starts therapy once your plan approves it.</li>
+                <li><span>1</span>{tr("Tell us about your child. Call or fill out a short form, in English or Spanish.")}</li>
+                <li><span>2</span>{tr("We check your insurance. We contact your plan, explain your benefits and request authorization for you.")}</li>
+                <li><span>3</span>{tr("Meet us. Tour the center and meet a BCBA, who completes your child’s assessment.")}</li>
+                <li><span>4</span>{tr("Begin care. Your child starts therapy once your plan approves it.")}</li>
               </ol>
 
               <div className="home-interest__meta">
                 <a href="tel:+19457581087"><Phone size={18} /> (945) 758-1087</a>
-                <Link to="/privacy"><ShieldCheck size={18} /> Your Privacy Matters</Link>
+                <Link to={go("/privacy")}><ShieldCheck size={18} /> {tr("Your Privacy Matters")}</Link>
               </div>
             </motion.div>
 
@@ -572,7 +523,7 @@ export const Home = () => {
               viewport={{ once: true }}
               className="bg-white p-6 sm:p-10 rounded-[32px] sm:rounded-[48px] shadow-2xl border border-brand-teal/5"
             >
-              <LeadForm lang="en" id="start-form" headingLevel={3} bare />
+              <StartCard lang={lang} headingLevel={3} bare />
             </motion.div>
           </div>
         </div>
@@ -584,7 +535,7 @@ export const Home = () => {
       <section className="home-development pt-8 pb-16 md:pt-12 md:pb-20 bg-white">
         <span className="home-shape home-shape--flower home-development__flower" aria-hidden="true" />
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-section font-kids font-bold mb-8 sm:mb-12 tracking-tight">Celebrate Your <Marker tone="coral" className="text-brand-teal italic">Big Moments.</Marker></h2>
+          <h2 className="text-section font-kids font-bold mb-8 sm:mb-12 tracking-tight">{tr("Celebrate Your")} <Marker tone="coral" className="text-brand-teal italic">{tr("Big Moments.")}</Marker></h2>
           <DevelopmentalTimeline />
         </div>
       </section>
@@ -603,24 +554,24 @@ export const Home = () => {
               transition={{ duration: 0.45 }}
             >
               <h2 className="text-section font-kids font-bold text-brand-ink mb-8">
-                Care that fits your child <br /> and <Marker className="text-brand-teal">your family</Marker>
+                {tr("Care that fits your child")} <br /> {tr("and")} <Marker className="text-brand-teal">{tr("your family")}</Marker>
               </h2>
               <div className="space-y-6 text-body-normal-normal-main text-brand-sage">
                 <p>
-                  <strong className="text-brand-ink"><Link to="/aba-therapy/in-clinic" className="text-brand-teal underline underline-offset-4">In-clinic ABA</Link> (18 months to 10 years):</strong> one-on-one play-based therapy in our Las Colinas center.
+                  <strong className="text-brand-ink"><Link to={go("/aba-therapy/in-clinic")} className="text-brand-teal underline underline-offset-4">{tr("In-clinic ABA")}</Link> {tr("(18 months to 10 years):")}</strong> {tr("one-on-one play-based therapy in our Las Colinas center.")}
                 </p>
                 <p>
-                  <strong className="text-brand-ink"><Link to="/aba-therapy/in-home" className="text-brand-teal underline underline-offset-4">In-home ABA</Link> (18 months to 16 years):</strong> therapy in your home, built into real routines like meals and bedtime.
+                  <strong className="text-brand-ink"><Link to={go("/aba-therapy/in-home")} className="text-brand-teal underline underline-offset-4">{tr("In-home ABA")}</Link> {tr("(18 months to 16 years):")}</strong> {tr("therapy in your home, built into real routines like meals and bedtime.")}
                 </p>
                 <p>
-                  <strong className="text-brand-ink"><Link to="/aba-therapy/daily-living-skills" className="text-brand-teal underline underline-offset-4">Daily living skills</Link>:</strong> potty training, dressing, hygiene and bedtime routines.
+                  <strong className="text-brand-ink"><Link to={go("/aba-therapy/daily-living-skills")} className="text-brand-teal underline underline-offset-4">{tr("Daily living skills")}</Link>:</strong> {tr("potty training, dressing, hygiene and bedtime routines.")}
                 </p>
                 <p>
-                  <strong className="text-brand-ink"><Link to="/aba-therapy/parent-coaching" className="text-brand-teal underline underline-offset-4">Parent coaching</Link>:</strong> a BCBA coaches you as part of every plan, on a schedule set at the assessment. We welcome <Link to="/areas-we-serve" className="text-brand-teal underline underline-offset-4">families from Coppell, Farmers Branch and nearby cities</Link>.
+                  <strong className="text-brand-ink"><Link to={go("/aba-therapy/parent-coaching")} className="text-brand-teal underline underline-offset-4">{tr("Parent coaching")}</Link>:</strong> {tr("a BCBA coaches you as part of every plan, on a schedule set at the assessment. We welcome")}{lang === 'en' && <> <Link to="/areas-we-serve" className="text-brand-teal underline underline-offset-4">families from Coppell, Farmers Branch and nearby cities</Link>.</>}
                 </p>
               </div>
-              <Link to="/aba-therapy" className="mt-10 group flex items-center gap-3 text-brand-teal font-kids font-bold text-h3">
-                Explore our ABA programs
+              <Link to={go("/aba-therapy")} className="mt-10 group flex items-center gap-3 text-brand-teal font-kids font-bold text-h3">
+                {tr("Explore our ABA programs")}
                 <span className="w-12 h-12 rounded-full border-2 border-brand-teal flex items-center justify-center group-hover:bg-brand-teal group-hover:text-white transition-all">
                   <ArrowRight />
                 </span>
@@ -636,14 +587,14 @@ export const Home = () => {
             >
               <div className="home-collage">
                 <span className="home-collage__tile home-collage__tile--sky" aria-hidden="true" />
-                <img src="/images/kids-team.webp" alt="ABA therapy session with a child and therapist" loading="lazy" decoding="async" />
+                <img src="/images/kids-team.webp" alt={tr("ABA therapy session with a child and therapist")} loading="lazy" decoding="async" />
                 <span className="home-collage__tile home-collage__tile--sun" aria-hidden="true" />
                 <img src="/images/kids-diagnosis.webp" alt="" loading="lazy" decoding="async" />
                 <span className="home-collage__tile home-collage__tile--coral" aria-hidden="true" />
                 <img src="/images/autism-therapy.webp" alt="" loading="lazy" decoding="async" />
               </div>
               <div className="home-image-caption absolute -bottom-10 -left-10 bg-brand-peach p-8 rounded-[40px] text-white shadow-xl max-w-xs rotate-3">
-                <p className="font-kids font-bold text-body-normal-normal-main italic">Say “Ooo” to new discoveries!</p>
+                <p className="font-kids font-bold text-body-normal-normal-main italic">{tr("Say “Ooo” to new discoveries!")}</p>
               </div>
             </motion.div>
           </div>
@@ -663,9 +614,9 @@ export const Home = () => {
             className="flex justify-between items-end mb-16"
           >
             <div>
-              <h2 className="text-section font-kids font-bold text-brand-ink mb-4">Questions parents ask us</h2>
-              <Link to="/faq" className="text-brand-teal font-bold flex items-center gap-2 hover:underline text-body-normal-normal-main">
-                See all questions <ArrowRight size={20} />
+              <h2 className="text-section font-kids font-bold text-brand-ink mb-4">{tr("Questions parents ask us")}</h2>
+              <Link to={go("/faq")} className="text-brand-teal font-bold inline-flex min-h-11 items-center gap-2 hover:underline text-body-normal-normal-main">
+                {tr("See all questions")} <ArrowRight size={20} />
               </Link>
             </div>
           </motion.div>
@@ -701,9 +652,9 @@ export const Home = () => {
 
             <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
               <div className="max-w-xl text-center lg:text-left">
-                <h2 className="text-section font-kids font-bold mb-6">Auvia Parent Newsletter</h2>
+                <h2 className="text-section font-kids font-bold mb-6">{tr("Auvia Parent Newsletter")}</h2>
                 <p className="text-body-normal-normal-main text-white/70">
-                  Join our community of families and receive expert tips, evidence-based developmental strategies, and inspiring family stories delivered straight to your inbox.
+                  {tr("Join our community of families and receive expert tips, evidence-based developmental strategies, and inspiring family stories delivered straight to your inbox.")}
                 </p>
               </div>
 
@@ -718,8 +669,8 @@ export const Home = () => {
                       className="home-newsletter-success bg-white/10 p-8 rounded-[32px] border border-white/20 text-center min-w-full sm:min-w-[400px] lg:min-w-[450px]"
                     >
                       <CheckCircle2 size={48} className="mx-auto mb-4 text-brand-mint" />
-                      <p className="font-kids font-bold text-small-heading">You're on the list.</p>
-                      <p className="text-white/60 text-body-normal-normal mt-2">We saved your email for the Auvia Parent Newsletter.</p>
+                      <p className="font-kids font-bold text-small-heading">{tr("You're on the list.")}</p>
+                      <p className="text-white/60 text-body-normal-normal mt-2">{tr("We saved your email for the Auvia Parent Newsletter.")}</p>
                     </motion.div>
                   ) : (
                     <motion.form
@@ -731,27 +682,27 @@ export const Home = () => {
                     >
                       <input
                         type="email"
-                        aria-label="Email address for the parent newsletter"
+                        aria-label={tr("Email address for the parent newsletter")}
                         autoComplete="email"
-                        placeholder="Enter your email"
+                        placeholder={tr("Enter your email")}
                         value={newsletterEmail}
                         onChange={(e) => setNewsletterEmail(e.target.value)}
                         required
                         className="flex-1 bg-transparent px-6 py-4 outline-none text-body-normal-normal-main font-medium placeholder:text-white/30"
                       />
                       <button type="submit" disabled={newsletterSubmitting} className="bg-brand-teal hover:bg-[#3d7a6f] text-white px-8 sm:px-10 py-4 rounded-[24px] font-kids font-bold text-small-heading sm:text-h3 transition-all whitespace-nowrap shadow-lg active:scale-95">
-                        {newsletterSubmitting ? 'Joining...' : 'Join Parent Newsletter'}
+                        {newsletterSubmitting ? tr('Joining...') : tr('Join Parent Newsletter')}
                       </button>
                     </motion.form>
                   )}
                 </AnimatePresence>
                 {newsletterError && (
                   <p role="alert" className="form-error form-error--dark">
-                    We couldn't save your email. It is still in the box. Try again.
+                    {tr("We couldn't save your email. It is still in the box. Try again.")}
                   </p>
                 )}
                 <p className="text-small text-white/40 mt-4 text-center lg:text-left px-4">
-                  By subscribing, you agree to our Privacy Policy and consent to receive marketing updates.
+                  {tr("By subscribing, you agree to our Privacy Policy and consent to receive marketing updates.")}
                 </p>
               </div>
             </div>
